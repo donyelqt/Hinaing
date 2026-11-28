@@ -52,17 +52,22 @@ function BaguioTeamsPill() {
 function DataScientistBadge() {
   return (
     <div className="w-full">
-      <div className="inline-flex -rotate-1 items-center gap-3 rounded-sm border-2 border-brand-from/70 px-3 py-1.5 motion-reduce:rotate-0">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-from/70 font-mono text-xs font-bold tabular-nums text-brand-from">
-          19
-        </span>
-        <span className="flex flex-col">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-from">
-            Civic Agent Harness
+      <div className="inline-flex -rotate-1 flex-col gap-1 rounded-sm border-2 border-brand-from/70 px-3 py-2 motion-reduce:rotate-0">
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-from/70 font-mono text-xs font-bold tabular-nums text-brand-from">
+            19
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-widest text-brand-from/60">
-            Autonomous data scientists
+          <span className="flex flex-col">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-from">
+              Civic Agent Harness
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-widest text-brand-from/60">
+              Autonomous data scientists
+            </span>
           </span>
+        </div>
+        <span className="border-t border-brand-from/25 pt-1 font-mono text-[9px] uppercase tracking-widest text-brand-from/70">
+          Hire your 1st AI team for good governance
         </span>
       </div>
     </div>
