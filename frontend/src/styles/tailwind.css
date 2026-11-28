@@ -213,10 +213,19 @@
 }
 
 /* Hover lifts are gated to real pointers. A tap on a touch device fires
-   hover, so an ungated lift sticks after the finger leaves. */
+   hover, so an ungated lift sticks after the finger leaves.
+
+   Touch gets the same feedback on :active instead, so a press answers with
+   motion rather than only a colour change. */
 @media (hover: hover) and (pointer: fine) {
   .motion-lift:hover {
     transform: translateY(-4px);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .motion-lift:active {
+    transform: translateY(-2px);
   }
 }
 
