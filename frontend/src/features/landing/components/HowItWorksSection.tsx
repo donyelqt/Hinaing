@@ -54,7 +54,7 @@ export function HowItWorksSection() {
               return (
                 <Card
                   key={step.title}
-                  className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${style.tilt}`}
+                  className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 ${style.tilt}`}
                 >
                   {/* Gradient Gloss Effect upon Hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
