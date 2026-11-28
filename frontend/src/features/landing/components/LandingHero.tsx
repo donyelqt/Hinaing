@@ -182,9 +182,9 @@ export function LandingHero() {
               Hinaing turns noisy Web, Facebook, and Reddit conversations into clear, actionable briefings so Baguio City
               decision-makers can respond faster and plan better.
             </p>
-            <div className="flex items-center gap-2.5">
-              <span className="h-5 w-px shrink-0 bg-brand-from" aria-hidden="true" />
-              <p className="text-[12px] font-bold uppercase leading-relaxed tracking-[0.2em] text-brand-from/80">
+            <div className="flex items-stretch gap-2.5">
+              <span className="w-px shrink-0 bg-brand-from" aria-hidden="true" />
+              <p className="max-w-lg text-[12px] font-bold uppercase leading-relaxed tracking-[0.2em] text-brand-from/80">
                 The agentic AI that actually works for your better future — not just hard-coded logic
               </p>
             </div>
