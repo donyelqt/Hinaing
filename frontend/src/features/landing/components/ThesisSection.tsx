@@ -14,9 +14,6 @@ export function ThesisSection() {
 
   return (
     <section id="thesis" className="relative bg-slate-50 bg-grid-pattern py-24 border-t border-slate-200 overflow-hidden">
-      {/* Ambient Background Glow */}
-      <div className="absolute top-0 right-0 -mt-20 -mr-20 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         {/* Header Section */}
