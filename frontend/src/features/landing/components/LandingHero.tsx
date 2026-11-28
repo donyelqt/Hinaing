@@ -2,7 +2,7 @@
 
 import { DispatchCard } from "./DispatchCard";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, MessageSquare, MapPin, Share2, Sparkles, Command, Eye } from "lucide-react";
+import { Sparkles, Command, Eye } from "lucide-react";
 import { KeyboardButton } from "@/components/ui/keyboard-button";
 import { ParticleCurve } from "./ParticleCurve";
 
@@ -117,29 +117,32 @@ export function LandingHero() {
               </p>
             </div>
 
-            <div className="grid gap-2.5 sm:grid-cols-3 pt-2">
-              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
-                <div className="mb-1.5 inline-flex rounded-lg bg-violet-100 p-1.5 text-brand-from transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                  <MessageSquare className="h-3 w-3" />
-                </div>
-                <p className="text-lg font-bold text-slate-900">4.3k+</p>
-                <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Conversations</p>
+            <dl className="grid grid-cols-3 divide-x divide-slate-300 border-y border-slate-300">
+              <div className="py-2.5 pl-0 pr-4">
+                <dd className="font-mono text-xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">
+                  4.3k+
+                </dd>
+                <dt className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-500">
+                  Conversations
+                </dt>
               </div>
-              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
-                <div className="mb-1.5 inline-flex rounded-lg bg-blue-100 p-1.5 text-blue-600 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                  <MapPin className="h-3 w-3" />
-                </div>
-                <p className="text-lg font-bold text-slate-900">40+</p>
-                <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Barangays</p>
+              <div className="px-4 py-2.5">
+                <dd className="font-mono text-xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">
+                  40+
+                </dd>
+                <dt className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-500">
+                  Barangays
+                </dt>
               </div>
-              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
-                <div className="mb-1.5 inline-flex rounded-lg bg-cyan-100 p-1.5 text-cyan-600 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                  <Share2 className="h-3 w-3" />
-                </div>
-                <p className="text-lg font-bold text-slate-900">3</p>
-                <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Major Channels</p>
+              <div className="py-2.5 pl-4 pr-0">
+                <dd className="font-mono text-xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">
+                  3
+                </dd>
+                <dt className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-500">
+                  Major channels
+                </dt>
               </div>
-            </div>
+            </dl>
             <DataScientistBadge />
           </div>
 
