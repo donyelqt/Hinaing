@@ -1,46 +1,50 @@
 "use client";
 
 const DISTRIBUTION = [
-  { label: "Negative", value: 52, bar: "bg-rose-400", dot: "bg-rose-400" },
-  { label: "Neutral", value: 31, bar: "bg-slate-300", dot: "bg-slate-300" },
-  { label: "Positive", value: 17, bar: "bg-emerald-400", dot: "bg-emerald-400" },
+  { label: "Negative", value: 52, bar: "bg-rose-400" },
+  { label: "Neutral", value: 31, bar: "bg-slate-300" },
+  { label: "Positive", value: 17, bar: "bg-emerald-400" },
 ];
 
 const SECTIONS = [
-  {
-    theme: "Infrastructure",
-    dot: "bg-rose-400",
-    text: "text-slate-700",
-    line: "Bypass Road segment targets chronic congestion on Kennon and Session.",
-  },
-  {
-    theme: "Public Safety",
-    dot: "bg-amber-400",
-    text: "text-slate-700",
-    line: "Slope monitoring urged after the Guisad Surong landslide.",
-  },
-  {
-    theme: "Environment",
-    dot: "bg-emerald-400",
-    text: "text-slate-700",
-    line: "Tree cutting linked to falling air quality and lost pine cover.",
-  },
+  { theme: "Infrastructure", line: "Bypass Road segment targets chronic congestion on Kennon and Session." },
+  { theme: "Public Safety", line: "Slope monitoring urged after the Guisad Surong landslide." },
+  { theme: "Environment", line: "Tree cutting linked to falling air quality and lost pine cover." },
 ];
 
-/* Dispatch.
-   The snapshot as a printed field report. Monospace metadata, dashed rules,
-   a perforated tear line, and a received stamp. The paper metaphor carries
-   the provenance claim: a briefing you can table at coordination. */
+/* The tear edge repeats every 3% across the width, so it stays even whatever
+   the card measures. 6px is the tooth depth. */
+const TEAR = `polygon(
+  0 0, 100% 0,
+  100% calc(100% - 6px),
+  97% 100%, 94% calc(100% - 6px), 91% 100%, 88% calc(100% - 6px),
+  85% 100%, 82% calc(100% - 6px), 79% 100%, 76% calc(100% - 6px),
+  73% 100%, 70% calc(100% - 6px), 67% 100%, 64% calc(100% - 6px),
+  61% 100%, 58% calc(100% - 6px), 55% 100%, 52% calc(100% - 6px),
+  49% 100%, 46% calc(100% - 6px), 43% 100%, 40% calc(100% - 6px),
+  37% 100%, 34% calc(100% - 6px), 31% 100%, 28% calc(100% - 6px),
+  25% 100%, 22% calc(100% - 6px), 19% 100%, 16% calc(100% - 6px),
+  13% 100%, 10% calc(100% - 6px), 7% 100%, 4% calc(100% - 6px),
+  0 100%
+)`;
+
+/* Thermal.
+   The snapshot as a grocery thermal roll. Pure white stock, no frame, a torn
+   bottom edge, monospace throughout. The stock carries the metaphor, so the
+   border and the radius go. */
 export function DispatchCard() {
   return (
-    <figure className="relative w-full max-w-[440px] rounded-lg border border-slate-300 bg-white shadow-card">
-      <div className="flex items-center justify-between border-b border-dashed border-slate-300 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
+    <figure
+      className="relative w-full max-w-[440px] bg-white pb-1.5 shadow-card"
+      style={{ clipPath: TEAR }}
+    >
+      <div className="flex items-center justify-between border-b border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
         <span>Snapshot 6h</span>
         <span>1 platform</span>
       </div>
 
       <div className="px-5 py-5">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-brand-from">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
           Overall sentiment
         </p>
         <p className="mt-2 text-xl font-semibold leading-snug tracking-tight text-slate-900">
@@ -58,36 +62,27 @@ export function DispatchCard() {
         <dl className="mt-2.5 grid grid-cols-3 gap-2">
           {DISTRIBUTION.map((d) => (
             <div key={d.label} className="flex items-baseline gap-1.5">
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${d.dot}`} aria-hidden="true" />
               <dd className="font-mono text-sm font-semibold tabular-nums text-slate-900">{d.value}%</dd>
               <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{d.label}</dt>
             </div>
           ))}
         </dl>
 
-        <div className="mt-5 space-y-3 border-t border-dashed border-slate-300 pt-4">
+        <div className="mt-5 space-y-3 border-t border-dashed border-slate-200 pt-4">
           {SECTIONS.map((s) => (
             <div key={s.theme}>
-              <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-700">
-                <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden="true" />
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-800">
                 {s.theme}
               </p>
-              <p className={`mt-1 text-pretty text-[13px] leading-relaxed ${s.text}`}>{s.line}</p>
+              <p className="mt-1 text-pretty text-[13px] leading-relaxed text-slate-600">{s.line}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="relative border-t border-dashed border-slate-300 px-5 py-3">
-        <figcaption className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
-          <span className="inline-flex items-center gap-1.5 text-emerald-700">
-            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            13/13 verified
-          </span>
-          <span className="text-slate-400">0 hallucinations</span>
-        </figcaption>
+      <div className="flex items-center justify-between border-t border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
+        <span className="text-slate-800">13/13 verified</span>
+        <span>0 hallucinations</span>
       </div>
     </figure>
   );
