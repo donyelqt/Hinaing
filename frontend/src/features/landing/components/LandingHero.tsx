@@ -244,6 +244,8 @@ export function LandingHero() {
           <div className="relative w-full max-w-[440px] group">
             <div className={`relative transform transition-transform duration-300 ease-out motion-reduce:transition-none ${hoveredElement === 'card' ? 'scale-[1.02] rotate-1' : 'scale-100 rotate-0'
               }`}>
+              {/* Animated Rainbow Border - Subtle Glow */}
+              <div className="absolute -inset-[6px] rounded-[2.2rem] bg-gradient-to-r from-brand-from via-blue-600 to-brand-to opacity-30 blur-lg animate-rainbow-border motion-reduce:animate-none" />
 
               {/* Gradient Border Wrapper */}
               <div className="relative rounded-[2rem] brand-gradient p-[1.5px]">
@@ -270,79 +272,83 @@ export function LandingHero() {
                   </div>
                 </div>
                 <Card
-                  className="relative h-full w-full rounded-[1.9rem] border-0 bg-white p-6 shadow-card"
+                  className="relative h-full w-full rounded-[1.9rem] border-0 bg-white/90 p-6 shadow-2xl shadow-slate-200/50 backdrop-blur-xl"
                   onMouseEnter={() => handleMouseEnter('card')}
                   onMouseLeave={handleMouseLeave}
                 >
+                  <div className="absolute inset-0 rounded-[1.9rem] bg-gradient-to-br from-white/50 to-white/0 pointer-events-none" />
 
                   <div className="relative z-10">
                     <div className="mb-5 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-                        <span className="relative flex h-2 w-2">
-                          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500" />
+                      <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-600">
+                        <span className="relative flex h-2.5 w-2.5">
+                          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75 motion-reduce:animate-none"></span>
+                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
                         </span>
                         Live Snapshot
                       </span>
-                      <span className="text-[11px] font-medium text-slate-500">Just now</span>
+                      <span className="text-xs font-medium text-slate-500">Just now</span>
                     </div>
 
                     <div className="space-y-5">
                       <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Overall Sentiment</p>
                         <p className="text-xl font-bold text-slate-900 tracking-tight">Cautious but engaged</p>
                         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                           Infrastructure and transport issues dominate, but support remains high for cleanup and tourism efforts.
                         </p>
                       </div>
 
-                      <div>
-                        <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                          <span className="bg-rose-400" style={{ width: '52%' }} />
-                          <span className="bg-slate-300" style={{ width: '31%' }} />
-                          <span className="bg-emerald-400" style={{ width: '17%' }} />
+                      <div className="grid grid-cols-3 gap-2">
+                        <div
+                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'negative' || hoveredElement === 'card'
+                            ? 'bg-rose-100'
+                            : 'bg-rose-50'
+                            }`}
+                          onMouseEnter={() => handleMouseEnter('negative')}
+                          onMouseLeave={handleMouseLeave}
+                        >
+                          <p className="text-lg font-bold text-rose-600">52%</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-rose-700/70">Negative</p>
                         </div>
-                        <dl className="mt-2.5 grid grid-cols-3 gap-2">
-                          <div
-                            className={`rounded-lg px-2 py-1.5 transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'negative' || hoveredElement === 'card' ? 'bg-rose-50' : ''}`}
-                            onMouseEnter={() => handleMouseEnter('negative')}
-                            onMouseLeave={handleMouseLeave}
-                          >
-                            <dd className="text-sm font-bold tabular-nums text-slate-900">52%</dd>
-                            <dt className="text-[11px] font-medium text-slate-500">Negative</dt>
-                          </div>
-                          <div
-                            className={`rounded-lg px-2 py-1.5 transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'neutral' || hoveredElement === 'card' ? 'bg-slate-100' : ''}`}
-                            onMouseEnter={() => handleMouseEnter('neutral')}
-                            onMouseLeave={handleMouseLeave}
-                          >
-                            <dd className="text-sm font-bold tabular-nums text-slate-900">31%</dd>
-                            <dt className="text-[11px] font-medium text-slate-500">Neutral</dt>
-                          </div>
-                          <div
-                            className={`rounded-lg px-2 py-1.5 transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'positive' || hoveredElement === 'card' ? 'bg-emerald-50' : ''}`}
-                            onMouseEnter={() => handleMouseEnter('positive')}
-                            onMouseLeave={handleMouseLeave}
-                          >
-                            <dd className="text-sm font-bold tabular-nums text-slate-900">17%</dd>
-                            <dt className="text-[11px] font-medium text-slate-500">Positive</dt>
-                          </div>
-                        </dl>
+                        <div
+                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'neutral' || hoveredElement === 'card'
+                            ? 'bg-slate-100'
+                            : 'bg-slate-50'
+                            }`}
+                          onMouseEnter={() => handleMouseEnter('neutral')}
+                          onMouseLeave={handleMouseLeave}
+                        >
+                          <p className="text-lg font-bold text-slate-700">31%</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600/70">Neutral</p>
+                        </div>
+                        <div
+                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'positive' || hoveredElement === 'card'
+                            ? 'bg-emerald-100'
+                            : 'bg-emerald-50'
+                            }`}
+                          onMouseEnter={() => handleMouseEnter('positive')}
+                          onMouseLeave={handleMouseLeave}
+                        >
+                          <p className="text-lg font-bold text-emerald-600">17%</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700/70">Positive</p>
+                        </div>
                       </div>
 
-                      <div>
-                        <p className="text-xs font-semibold text-slate-500 mb-3">Tonight's Highlights</p>
+                      <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Tonight's Highlights</p>
                         <ul className="space-y-2.5">
                           <li className="flex items-start gap-2.5 text-sm text-slate-600">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true" />
-                            <span className="text-pretty">Rising complaints on evening traffic in Session Road.</span>
+                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 flex-shrink-0" />
+                            Rising complaints on evening traffic in Session Road.
                           </li>
                           <li className="flex items-start gap-2.5 text-sm text-slate-600">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
-                            <span className="text-pretty">Persistent chatter on water reliability in barangays.</span>
+                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-amber-400 flex-shrink-0" />
+                            Persistent chatter on water reliability in barangays.
                           </li>
                           <li className="flex items-start gap-2.5 text-sm text-slate-600">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
-                            <span className="text-pretty">Strong positive sentiment around cleanup efforts.</span>
+                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
+                            Strong positive sentiment around cleanup efforts.
                           </li>
                         </ul>
                       </div>
