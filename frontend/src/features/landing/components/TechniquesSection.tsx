@@ -134,10 +134,10 @@ export function TechniquesSection() {
           <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-violet-100 bg-white p-1 shadow-sm">
             <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">System Architecture</span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             <span className="brand-gradient bg-clip-text text-transparent">Agentic AI Engineering</span> for Civic Intelligence
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-pretty text-lg text-slate-600 leading-relaxed">
             Hinaing combines hierarchical multi-agent orchestration with temporal-aware context engineering to transform unstructured social media noise into structured, actionable civic intelligence.
           </p>
         </div>

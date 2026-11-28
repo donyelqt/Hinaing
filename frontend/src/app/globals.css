@@ -45,3 +45,41 @@ a {
 .animate-spin-slow {
   animation: spin-slow 12s linear infinite;
 }
+
+/* perspective-1000 is used by the hero and the preview card. Tailwind v3 has
+   no perspective utility and no 3d plugin is installed, so the class was a
+   no-op and both scenes rendered flat. */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Brand-tinted selection. The browser default is blue and fights the
+   violet-to-indigo palette on every highlighted word. */
+::selection {
+  background: rgb(var(--brand-from-rgb) / 0.16);
+  color: rgb(15 23 42);
+}
+
+/* Anchor targets are section headings. The header is sticky at 56px, then
+   64px from sm up, so an unoffset anchor lands the heading under the bar. */
+@media (min-width: 640px) {
+  :root {
+    --anchor-offset: 4.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --anchor-offset: 4rem;
+  }
+}
+
+[id] {
+  scroll-margin-top: var(--anchor-offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -6,10 +6,10 @@ export function FAQSection() {
     <section id="faq" className="relative bg-white bg-grid-pattern py-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 text-center space-y-4">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Frequently asked
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-pretty text-lg text-slate-600 leading-relaxed">
             A quick overview of what the prototype does today and how teams can think about using it.
           </p>
         </div>
