@@ -186,3 +186,47 @@
 .animate-dash-flow {
   animation: dash-flow 1s linear infinite;
 }
+
+/* Landing motion floor.
+
+   The landing page animates on load, on hover and on scroll. Users who ask for
+   reduced motion get the same content with the movement removed. Opacity and
+   colour changes stay, because they carry the state change. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin-slow,
+  .animate-rainbow-border,
+  .animate-dash-flow,
+  .hero-glow-ping,
+  .hero-glow-pulse,
+  .animate-fade-up-soft {
+    animation: none;
+  }
+
+  .motion-lift,
+  .motion-lift:hover,
+  .motion-card,
+  .motion-card:hover {
+    transform: none;
+  }
+}
+
+/* Hover lifts are gated to real pointers. A tap on a touch device fires
+   hover, so an ungated lift sticks after the finger leaves. */
+@media (hover: hover) and (pointer: fine) {
+  .motion-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Shared press feedback. Any pressable surface that opts in gets an
+   immediate answer, which is the difference between a UI that listens and
+   one that only reacts. */
+.motion-press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.motion-press:active {
+  transform: scale(0.97);
+}

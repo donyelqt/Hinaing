@@ -47,6 +47,13 @@ const config: Config = {
       borderRadius: {
         xl: "1rem",
       },
+      transitionTimingFunction: {
+        // Strong curves. The built-in CSS easings are too weak to read as
+        // intentional at UI durations.
+        out: "cubic-bezier(0.23, 1, 0.32, 1)",
+        "in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+        drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
+      },
       keyframes: {
         fadeIn: {
           "0%": { opacity: "0", transform: "translateY(10px)" },

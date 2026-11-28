@@ -144,7 +144,7 @@ export function TechniquesSection() {
 
         <div className="mb-10 flex flex-wrap items-center justify-center gap-4">
           <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-600 backdrop-blur-sm">
-            <Sparkles className="h-3 w-3 animate-pulse" />
+            <Sparkles className="h-3 w-3 animate-pulse motion-reduce:animate-none" />
             <span>9 Novel Research Contributions</span>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-600 backdrop-blur-sm">
@@ -168,10 +168,10 @@ export function TechniquesSection() {
             return (
               <Card
                 key={technique.id}
-                className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-all duration-500 hover:z-20 hover:-translate-y-2 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:rotate-0 hover:scale-[1.02] ${technique.tilt} ${shouldCenter ? 'lg:col-start-2 lg:col-span-2 lg:mx-auto lg:w-full' : ''}`}
+                className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${technique.tilt} ${shouldCenter ? 'lg:col-start-2 lg:col-span-2 lg:mx-auto lg:w-full' : ''}`}
               >
                 {/* Gradient Gloss Effect upon Hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
 
                 {/* ID & Badge Tags */}
                 <div className="absolute top-4 right-4 z-10 flex flex-col items-end gap-1">
@@ -180,23 +180,23 @@ export function TechniquesSection() {
                   </span>
                   <div className="flex flex-col items-end gap-1">
                     {technique.isNovel && (
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-tighter text-emerald-600 ring-1 ring-inset ring-emerald-600/20 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                      <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-tighter text-emerald-600 ring-1 ring-inset ring-emerald-600/20 transition-colors duration-150 ease-out group-hover:bg-emerald-500 group-hover:text-white motion-reduce:transition-none">
                         <Sparkles className="h-2 w-2" />
                         Novel
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1 rounded bg-blue-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-tighter text-blue-600 ring-1 ring-inset ring-blue-600/20 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                    <span className="inline-flex items-center gap-1 rounded bg-blue-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-tighter text-blue-600 ring-1 ring-inset ring-blue-600/20 transition-colors duration-150 ease-out group-hover:bg-blue-500 group-hover:text-white motion-reduce:transition-none">
                       <Award className="h-2 w-2" />
                       Completed
                     </span>
                   </div>
                 </div>
 
-                <div className={`relative z-10 mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border shadow-sm transition-all duration-300 group-hover:border-brand-to/40 group-hover:brand-gradient group-hover:text-white group-hover:scale-110 group-hover:rotate-6 ${technique.color}`}>
+                <div className={`relative z-10 mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border shadow-sm transition-[transform,border-color,background-color,color] duration-200 ease-out group-hover:border-brand-to/40 group-hover:brand-gradient group-hover:text-white group-hover:scale-110 group-hover:rotate-6 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${technique.color}`}>
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
 
-                <h3 className="relative z-10 text-base font-bold text-slate-900 mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-brand-from group-hover:to-brand-to transition-all">
+                <h3 className="relative z-10 text-base font-bold text-slate-900 mb-2 transition-colors duration-200 ease-out group-hover:text-brand-from motion-reduce:transition-none">
                   {technique.title}
                 </h3>
                 <p className="relative z-10 text-sm leading-relaxed text-slate-500 group-hover:text-brand-from">
@@ -261,7 +261,7 @@ export function TechniquesSection() {
           <div className="flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 backdrop-blur px-4 py-1.5 text-[10px] font-mono font-semibold text-brand-from shadow-sm">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               SYSTEM_STATUS: ONLINE // 99.9% UPTIME
