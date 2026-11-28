@@ -244,8 +244,6 @@ export function LandingHero() {
           <div className="relative w-full max-w-[440px] group">
             <div className={`relative transform transition-transform duration-300 ease-out motion-reduce:transition-none ${hoveredElement === 'card' ? 'scale-[1.02] rotate-1' : 'scale-100 rotate-0'
               }`}>
-              {/* Animated Rainbow Border - Subtle Glow */}
-              <div className="absolute -inset-[6px] rounded-[2.2rem] bg-gradient-to-r from-brand-from via-blue-600 to-brand-to opacity-30 blur-lg animate-rainbow-border motion-reduce:animate-none" />
 
               {/* Gradient Border Wrapper */}
               <div className="relative rounded-[2rem] brand-gradient p-[1.5px]">
@@ -272,11 +270,10 @@ export function LandingHero() {
                   </div>
                 </div>
                 <Card
-                  className="relative h-full w-full rounded-[1.9rem] border-0 bg-white/90 p-6 shadow-2xl shadow-slate-200/50 backdrop-blur-xl"
+                  className="relative h-full w-full rounded-[1.9rem] border-0 bg-white p-6 shadow-card ring-1 ring-slate-900/5"
                   onMouseEnter={() => handleMouseEnter('card')}
                   onMouseLeave={handleMouseLeave}
                 >
-                  <div className="absolute inset-0 rounded-[1.9rem] bg-gradient-to-br from-white/50 to-white/0 pointer-events-none" />
 
                   <div className="relative z-10">
                     <div className="mb-5 flex items-center justify-between">
