@@ -37,11 +37,6 @@ function BaguioTeamsPill() {
   return (
     <div className="group relative inline-flex cursor-default">
       <div
-        className={`pointer-events-none absolute -inset-4 rounded-full brand-gradient opacity-[0.18] blur-xl transition-opacity duration-300 ease-out group-hover:opacity-30 ${isAutoPulse ? "opacity-25" : "opacity-0"
-          }`}
-        aria-hidden="true"
-      />
-      <div
         className={`relative z-10 inline-flex items-center gap-2 rounded-full brand-gradient px-4 py-1.5 text-xs font-medium text-white shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.35)] ring-1 ring-white/10 transition-[filter,box-shadow] duration-200 ease-out hover:brightness-[1.04] hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.35)] ${isAutoPulse ? "brightness-[1.04]" : ""
           }`}
       >
@@ -73,11 +68,6 @@ function DataScientistBadge() {
 
   return (
     <div className="group relative w-full">
-      {/* Hover glow — premium */}
-      <div
-        className="pointer-events-none absolute -inset-2 rounded-2xl brand-gradient opacity-[0.12] blur-lg transition-opacity duration-300 ease-out group-hover:opacity-20"
-        aria-hidden="true"
-      />
       {/* Gradient border wrapper — full width */}
       <div className="relative w-full rounded-2xl brand-gradient p-[1.5px] shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.25)] transition-shadow duration-200 ease-out">
         {/* Inner content */}
@@ -160,11 +150,6 @@ export function LandingHero() {
 
   return (
     <section className="relative overflow-hidden bg-slate-50 bg-grid-pattern">
-      {/* Abstract Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-gradient-to-br from-violet-200/30 via-blue-200/30 to-transparent blur-3xl animate-fade-in" />
-        <div className="absolute top-[10%] -right-[10%] w-[60%] h-[60%] rounded-full bg-gradient-to-bl from-cyan-200/30 via-emerald-100/30 to-transparent blur-3xl animate-fade-in" style={{ animationDelay: '0.5s' }} />
-      </div>
 
       {/* Particle curve, ported from omp.sh. Flipped on Y so the arc sweeps
           from the lower left up to the upper right, like the reference. */}
@@ -253,10 +238,6 @@ export function LandingHero() {
 
         {/* Right Content (3D Card) */}
         <div className="relative lg:flex-1 w-full perspective-1000 flex items-center justify-center lg:justify-end">
-          <div
-            className="absolute -right-20 -top-20 h-[500px] w-[500px] rounded-full bg-gradient-to-br from-violet-400/20 to-blue-400/20 blur-[100px]"
-            aria-hidden="true"
-          />
 
           <div className="relative w-full max-w-[440px] group">
             <div className={`relative transform transition-transform duration-300 ease-out motion-reduce:transition-none ${hoveredElement === 'card' ? 'scale-[1.02] rotate-1' : 'scale-100 rotate-0'

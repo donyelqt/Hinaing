@@ -110,8 +110,6 @@ export function PartnerBadges() {
         <div className="flex flex-col items-center w-full sm:w-auto">
           {/* Medal Badge Container */}
           <div className="group relative">
-            {/* Outer glow effect - Vibrant blue */}
-            <div className="absolute -inset-1 rounded-2xl bg-blue-500/40 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
             
             {/* Main Badge - Vibrant blue background */}
             <div className="relative flex items-center gap-2 sm:gap-3 rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-[2px] shadow-xl shadow-blue-600/30 w-full sm:w-auto">
@@ -119,7 +117,6 @@ export function PartnerBadges() {
               <div className="flex items-center gap-2 sm:gap-3 rounded-[10px] bg-gradient-to-br from-blue-500 to-blue-700 px-3 sm:px-4 py-2 sm:py-3 w-full sm:w-auto">
                 {/* Shield Icon with white/cyan accent */}
                 <div className="relative flex-shrink-0">
-                  <div className="absolute inset-0 rounded-lg bg-cyan-300/40 blur-md" />
                   <div className="relative flex h-8 sm:h-10 w-8 sm:w-10 items-center justify-center rounded-lg bg-white shadow-lg shadow-blue-900/20">
                     <Shield className="h-4 sm:h-5 w-4 sm:w-5 text-blue-600 fill-blue-100" aria-hidden="true" />
                   </div>

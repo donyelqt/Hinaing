@@ -7,11 +7,6 @@ export function LivePreviewSection() {
       id="live-preview"
       className="relative overflow-hidden bg-slate-50 bg-grid-pattern py-24"
     >
-      {/* Background Gradients */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-violet-100/50 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-blue-100/50 to-transparent rounded-full blur-3xl" />
-      </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="grid gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center">
@@ -45,10 +40,6 @@ export function LivePreviewSection() {
           </div>
 
           <div className="relative perspective-1000">
-            <div
-              className="pointer-events-none absolute -inset-10 rounded-[3rem] bg-gradient-to-br from-brand-from/20 via-brand-from/20 to-brand-to/20 blur-2xl"
-              aria-hidden="true"
-            />
 
             {/* Preserved Card Content */}
             <Card className="relative rounded-3xl bg-white/95 p-5 shadow-card shadow-hinaing-blue-900/10 backdrop-blur-sm border-0 ring-1 ring-slate-100/50 transition-transform duration-300 ease-out lg:[transform:rotateY(-6deg)_rotateX(2deg)] lg:hover:[transform:rotateY(-2deg)_rotateX(0deg)] motion-reduce:transition-none motion-reduce:lg:[transform:none]">
