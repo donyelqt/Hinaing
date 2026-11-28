@@ -34,10 +34,21 @@ const TEAR = `polygon(
    border and the radius go. */
 export function DispatchCard() {
   return (
-    <figure
-      className="relative w-full max-w-[440px] bg-white pb-1.5 shadow-card"
-      style={{ clipPath: TEAR }}
+    <div
+      className="w-full max-w-[440px] bg-white pb-1.5"
+      style={{
+        filter:
+          "drop-shadow(0 18px 28px rgba(15, 23, 42, 0.10)) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08))",
+      }}
     >
+      <figure
+        className="relative w-full bg-white"
+        style={{
+          clipPath: TEAR,
+          backgroundImage:
+            "linear-gradient(to bottom, rgba(255,255,255,0) calc(100% - 14px), rgba(15,23,42,0.07) 100%)",
+        }}
+      >
       <div className="flex items-center justify-between border-b border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
         <span>Snapshot 6h</span>
         <span>1 platform</span>
@@ -84,6 +95,7 @@ export function DispatchCard() {
         <span className="text-slate-800">13/13 verified</span>
         <span>0 hallucinations</span>
       </div>
-    </figure>
+      </figure>
+    </div>
   );
 }
