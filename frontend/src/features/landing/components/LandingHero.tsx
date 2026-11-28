@@ -296,40 +296,38 @@ export function LandingHero() {
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2">
-                        <div
-                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'negative' || hoveredElement === 'card'
-                            ? 'bg-rose-100'
-                            : 'bg-rose-50'
-                            }`}
-                          onMouseEnter={() => handleMouseEnter('negative')}
-                          onMouseLeave={handleMouseLeave}
-                        >
-                          <p className="text-lg font-bold text-rose-600">52%</p>
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-rose-700/70">Negative</p>
+                      <div>
+                        <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                          <span className="bg-rose-400" style={{ width: '52%' }} />
+                          <span className="bg-slate-300" style={{ width: '31%' }} />
+                          <span className="bg-emerald-400" style={{ width: '17%' }} />
                         </div>
-                        <div
-                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'neutral' || hoveredElement === 'card'
-                            ? 'bg-slate-100'
-                            : 'bg-slate-50'
-                            }`}
-                          onMouseEnter={() => handleMouseEnter('neutral')}
-                          onMouseLeave={handleMouseLeave}
-                        >
-                          <p className="text-lg font-bold text-slate-700">31%</p>
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600/70">Neutral</p>
-                        </div>
-                        <div
-                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'positive' || hoveredElement === 'card'
-                            ? 'bg-emerald-100'
-                            : 'bg-emerald-50'
-                            }`}
-                          onMouseEnter={() => handleMouseEnter('positive')}
-                          onMouseLeave={handleMouseLeave}
-                        >
-                          <p className="text-lg font-bold text-emerald-600">17%</p>
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700/70">Positive</p>
-                        </div>
+                        <dl className="mt-2.5 grid grid-cols-3 gap-2">
+                          <div
+                            className={`rounded-lg px-2 py-1.5 transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'negative' || hoveredElement === 'card' ? 'bg-rose-50' : ''}`}
+                            onMouseEnter={() => handleMouseEnter('negative')}
+                            onMouseLeave={handleMouseLeave}
+                          >
+                            <dd className="text-sm font-bold tabular-nums text-slate-900">52%</dd>
+                            <dt className="text-[11px] font-medium text-slate-500">Negative</dt>
+                          </div>
+                          <div
+                            className={`rounded-lg px-2 py-1.5 transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'neutral' || hoveredElement === 'card' ? 'bg-slate-100' : ''}`}
+                            onMouseEnter={() => handleMouseEnter('neutral')}
+                            onMouseLeave={handleMouseLeave}
+                          >
+                            <dd className="text-sm font-bold tabular-nums text-slate-900">31%</dd>
+                            <dt className="text-[11px] font-medium text-slate-500">Neutral</dt>
+                          </div>
+                          <div
+                            className={`rounded-lg px-2 py-1.5 transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'positive' || hoveredElement === 'card' ? 'bg-emerald-50' : ''}`}
+                            onMouseEnter={() => handleMouseEnter('positive')}
+                            onMouseLeave={handleMouseLeave}
+                          >
+                            <dd className="text-sm font-bold tabular-nums text-slate-900">17%</dd>
+                            <dt className="text-[11px] font-medium text-slate-500">Positive</dt>
+                          </div>
+                        </dl>
                       </div>
 
                       <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
