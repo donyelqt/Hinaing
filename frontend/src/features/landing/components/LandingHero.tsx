@@ -1,53 +1,9 @@
 "use client";
 
 import { DispatchCard } from "./DispatchCard";
-import { useEffect, useRef, useState } from "react";
-import { Sparkles, Command, Eye } from "lucide-react";
+import { Command, Eye } from "lucide-react";
 import { KeyboardButton } from "@/components/ui/keyboard-button";
 import { ParticleCurve } from "./ParticleCurve";
-
-function BaguioTeamsPill() {
-  const [isAutoPulse, setIsAutoPulse] = useState(false);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const startPulse = () => {
-      setIsAutoPulse(true);
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-      timeoutRef.current = setTimeout(() => setIsAutoPulse(false), 3000);
-    };
-
-    startPulse();
-    intervalRef.current = setInterval(startPulse, 6000);
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
-
-  return (
-    <div className="group relative inline-flex cursor-default">
-      <div
-        className={`relative z-10 inline-flex items-center gap-2 rounded-full brand-gradient px-4 py-1.5 text-xs font-medium text-white shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.35)] ring-1 ring-white/10 transition-[filter,box-shadow] duration-200 ease-out hover:brightness-[1.04] hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.35)] ${isAutoPulse ? "brightness-[1.04]" : ""
-          }`}
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-        </span>
-        <span className="font-semibold text-white">Built for Baguio City teams</span>
-      </div>
-    </div>
-  );
-}
 
 function DataScientistBadge() {
   return (
@@ -90,12 +46,11 @@ export function LandingHero() {
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-16 xl:px-8">
         {/* Left Content */}
         <div className="flex flex-col justify-center space-y-6 lg:max-w-2xl z-10">
-          <div className="flex flex-wrap gap-3 items-center">
-            <BaguioTeamsPill />
-            <div className="group relative inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-1.5 text-xs font-semibold text-emerald-700 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-emerald-100/50 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100">
-              <Sparkles className="h-3 w-3 text-emerald-500 animate-pulse motion-reduce:animate-none" />
-              <span>Thesis Grade Research Novel AI Architecture</span>
-            </div>
+          <div className="border-y-2 border-double border-slate-300 py-1.5">
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-widest">
+              <span className="font-bold text-slate-700">Built for Baguio City teams</span>
+              <span className="text-slate-500">Thesis grade research · novel AI architecture</span>
+            </p>
           </div>
 
           <div className="space-y-4">
