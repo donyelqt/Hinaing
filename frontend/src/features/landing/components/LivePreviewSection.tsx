@@ -21,12 +21,12 @@ export function LivePreviewSection() {
               <span>Intelligent Analysis</span>
             </div>
 
-            <h2 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl leading-tight">
+            <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl leading-tight">
               A briefing that feels like a colleague, <br className="hidden lg:block" />
               <span className="brand-gradient bg-clip-text text-transparent">not a dashboard.</span>
             </h2>
 
-            <p className="text-lg text-slate-600 leading-relaxed max-w-xl">
+            <p className="max-w-xl text-pretty text-lg text-slate-600 leading-relaxed">
               Inside the console, you can generate snapshots that summarise overall sentiment, highlight the most
               important issues, and flag potential misinformation for review. Each briefing is tuned to the time window
               and focus areas you care about.
@@ -51,7 +51,7 @@ export function LivePreviewSection() {
             />
 
             {/* Preserved Card Content */}
-            <Card className="relative rounded-3xl bg-white/95 p-5 shadow-card shadow-hinaing-blue-900/10 backdrop-blur-sm border-0 ring-1 ring-slate-100/50">
+            <Card className="relative rounded-3xl bg-white/95 p-5 shadow-card shadow-hinaing-blue-900/10 backdrop-blur-sm border-0 ring-1 ring-slate-100/50 transition-transform duration-300 ease-out lg:[transform:rotateY(-6deg)_rotateX(2deg)] lg:hover:[transform:rotateY(-2deg)_rotateX(0deg)] motion-reduce:transition-none motion-reduce:lg:[transform:none]">
               <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
                 <span className="rounded-full bg-slate-100 px-3 py-1 font-semibold uppercase tracking-wide text-slate-500">
                   Sample briefing

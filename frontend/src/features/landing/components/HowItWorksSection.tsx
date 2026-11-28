@@ -30,29 +30,23 @@ export function HowItWorksSection() {
           <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-violet-100 bg-white p-1 shadow-sm">
             <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">Agentic AI Workflow</span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             How it <span className="brand-gradient bg-clip-text text-transparent">works</span>
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-pretty text-lg text-slate-600 leading-relaxed">
             The console automates the parts of monitoring that are repetitive and fragile, while keeping your team in
             control of interpretation and action.
           </p>
         </div>
 
         <div className="relative">
-          {/* Connecting Arrows */}
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center z-0 pointer-events-none">
-            <div className="flex items-center w-full max-w-4xl mx-auto px-8">
-              <div className="hidden md:block flex-grow border-t-2 border-slate-400 relative">
-                <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-y-8 border-l-8 border-r-0 border-solid border-transparent border-l-slate-400"></div>
-              </div>
-              <div className="hidden md:flex items-center justify-center text-slate-500 mx-4">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div className="hidden md:block flex-grow border-t-2 border-slate-400 relative">
-                <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-y-8 border-l-8 border-r-0 border-solid border-transparent border-l-slate-400"></div>
+          {/* The connector runs edge to edge behind the cards. It used to be
+              capped at max-w-4xl with arrowheads at both inner ends, so it
+              stopped short of the outer cards and pointed nowhere. */}
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none hidden md:block">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
+              <div className="relative h-px w-full bg-gradient-to-r from-transparent via-slate-300 to-transparent">
+                <div className="absolute right-0 top-1/2 h-0 w-0 -translate-y-1/2 border-y-4 border-l-4 border-r-0 border-solid border-transparent border-l-slate-300" />
               </div>
             </div>
           </div>

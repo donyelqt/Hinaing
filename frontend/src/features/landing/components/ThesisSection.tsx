@@ -26,13 +26,13 @@ export function ThesisSection() {
               Academic Research
             </span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">
               AgenticHinaing
             </span>
             <br />
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+          <p className="mx-auto max-w-3xl text-pretty text-lg text-slate-600 leading-relaxed">
             A Neuro-Symbolic Metacognitive 7-Node Graph Framework Orchestrating 19 Agents for Epistemic Truth Discovery in Civic Social Listening
           </p>
         </div>
