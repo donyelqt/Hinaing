@@ -2,7 +2,7 @@
 
 import { DispatchCard } from "./DispatchCard";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, MessageSquare, MapPin, Share2, Sparkles, Command, Eye, Bot } from "lucide-react";
+import { ArrowRight, MessageSquare, MapPin, Share2, Sparkles, Command, Eye } from "lucide-react";
 import { KeyboardButton } from "@/components/ui/keyboard-button";
 import { ParticleCurve } from "./ParticleCurve";
 
@@ -50,50 +50,20 @@ function BaguioTeamsPill() {
 }
 
 function DataScientistBadge() {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    const target = 19;
-    const duration = 1200;
-    const stepTime = Math.floor(duration / target);
-    let current = 0;
-    const timer = setInterval(() => {
-      current += 1;
-      setCount(current);
-      if (current >= target) clearInterval(timer);
-    }, stepTime);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <div className="group relative w-full">
-      {/* Gradient border wrapper — full width */}
-      <div className="relative w-full rounded-2xl brand-gradient p-[1.5px] shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.25)] transition-shadow duration-200 ease-out">
-        {/* Inner content */}
-        <div className="flex w-full items-center gap-3 rounded-[14px] bg-white px-4 py-2.5">
-          {/* Number badge */}
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl brand-gradient shadow-sm">
-            <span className="text-sm font-black text-white tabular-nums tracking-tight">
-              {count}
-            </span>
-            {/* Live dot */}
-            <span className="absolute -top-1 -right-1 flex h-3 w-3">
-              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white"></span>
-            </span>
-          </div>
-          {/* Text — fills remaining space */}
-          <div className="flex flex-col flex-1 min-w-0">
-            <span className="text-[11px] font-bold text-slate-900 leading-tight">
-              Autonomous Data Scientists
-            </span>
-            <span className="text-[10px] font-medium text-slate-500 leading-tight">
-              Hire your 1st AI team for good governance
-            </span>
-          </div>
-          {/* Bot icon */}
-          <Bot className="h-4 w-4 text-violet-400 group-hover:text-brand-from transition-colors shrink-0" />
-        </div>
+    <div className="w-full">
+      <div className="inline-flex -rotate-1 items-center gap-3 rounded-sm border-2 border-brand-from/70 px-3 py-1.5 motion-reduce:rotate-0">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-from/70 font-mono text-xs font-bold tabular-nums text-brand-from">
+          19
+        </span>
+        <span className="flex flex-col">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-from">
+            Civic Agent Harness
+          </span>
+          <span className="font-mono text-[9px] uppercase tracking-widest text-brand-from/60">
+            Autonomous data scientists
+          </span>
+        </span>
       </div>
     </div>
   );
