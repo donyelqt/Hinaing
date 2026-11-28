@@ -58,7 +58,7 @@ export function ScrollReveal({ children, className, as: Component = "div", delay
     <Component
       ref={ref as React.RefObject<any> as any}
       className={clsx(
-        "transition-all duration-500 ease-out will-change-transform",
+        "transition-[opacity,transform] duration-500 ease-out will-change-transform motion-reduce:transition-none",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
         className,
       )}

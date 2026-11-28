@@ -64,10 +64,10 @@ export function HowItWorksSection() {
               return (
                 <Card
                   key={step.title}
-                  className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-all duration-500 hover:z-20 hover:-translate-y-2 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:rotate-0 hover:scale-[1.02] ${style.tilt}`}
+                  className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${style.tilt}`}
                 >
                   {/* Gradient Gloss Effect upon Hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
 
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border bg-gradient-to-br from-brand-from to-brand-to text-sm font-bold text-white shadow-sm">
@@ -78,7 +78,7 @@ export function HowItWorksSection() {
                     </span>
                   </div>
 
-                  <h3 className="relative z-10 text-base font-bold text-slate-900 mb-2 group-hover:brand-gradient group-hover:bg-clip-text group-hover:text-transparent transition-all">
+                  <h3 className="relative z-10 text-base font-bold text-slate-900 mb-2 transition-colors duration-200 ease-out group-hover:text-brand-from motion-reduce:transition-none">
                     {step.title}
                   </h3>
                   <p className="relative z-10 text-sm leading-relaxed text-slate-500 group-hover:text-slate-700">

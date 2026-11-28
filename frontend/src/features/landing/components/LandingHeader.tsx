@@ -28,19 +28,19 @@ export function LandingHeader() {
         </Link>
 
         <nav className="hidden items-center gap-6 text-xs font-medium text-slate-600 sm:flex">
-          <a href="#product" className="transition hover:text-slate-900">
+          <a href="#product" className="transition-colors duration-150 ease-out hover:text-slate-900">
             Product
           </a>
-          <a href="#how-it-works" className="transition hover:text-slate-900">
+          <a href="#how-it-works" className="transition-colors duration-150 ease-out hover:text-slate-900">
             How it works
           </a>
-          <a href="#techniques" className="transition hover:text-slate-900">
+          <a href="#techniques" className="transition-colors duration-150 ease-out hover:text-slate-900">
             AI Engineering
           </a>
-          <a href="#use-cases" className="transition hover:text-slate-900">
+          <a href="#use-cases" className="transition-colors duration-150 ease-out hover:text-slate-900">
             Use cases
           </a>
-          <a href="#faq" className="transition hover:text-slate-900">
+          <a href="#faq" className="transition-colors duration-150 ease-out hover:text-slate-900">
             FAQ
           </a>
           <KeyboardButton
@@ -56,7 +56,7 @@ export function LandingHeader() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white/80 px-2.5 py-1.5 text-slate-700 shadow-subtle sm:hidden"
+          className="motion-press inline-flex items-center justify-center rounded-md border border-slate-200 bg-white/80 px-2.5 py-1.5 text-slate-700 shadow-subtle sm:hidden"
           onClick={() => setIsOpen((open) => !open)}
           aria-label="Toggle navigation"
           aria-expanded={isOpen}
@@ -66,7 +66,7 @@ export function LandingHeader() {
       </div>
 
       {isOpen && (
-        <div className="border-t border-slate-200/70 bg-white/95 px-4 pb-4 pt-3 text-sm text-slate-700 shadow-subtle sm:hidden">
+        <div className="animate-fade-up-soft border-t border-slate-200/70 bg-white/95 px-4 pb-4 pt-3 text-sm text-slate-700 shadow-subtle sm:hidden motion-reduce:animate-none">
           <nav className="flex flex-col gap-2">
             <a
               href="#product"

@@ -71,7 +71,7 @@ export function PartnerBadges() {
               {images.map((image, index) => (
                 <div
                   key={index}
-                  className={`absolute inset-0 transition-transform duration-700 ease-in-out ${
+                  className={`absolute inset-0 transition-transform duration-500 ease-out ${
                     index === currentImageIndex
                       ? "translate-x-0 z-20"
                       : index < currentImageIndex
@@ -79,7 +79,7 @@ export function PartnerBadges() {
                         : "translate-x-full z-10"
                   } ${
                     isAnimating
-                      ? "transition-transform duration-700 ease-in-out"
+                      ? "transition-transform duration-500 ease-out"
                       : ""
                   }`}
                 >
@@ -97,7 +97,7 @@ export function PartnerBadges() {
             </div>
 
             {/* Animated border effect */}
-            <div className="absolute inset-0 rounded-full border border-transparent bg-gradient-to-r from-brand-from/20 via-brand-from/20 to-brand-to/20 [mask-composite:intersect] [mask:radial-gradient(ellipse_at_center,white_70%,transparent_90%)] animate-spin-slow" />
+            <div className="absolute inset-0 rounded-full border border-transparent bg-gradient-to-r from-brand-from/20 via-brand-from/20 to-brand-to/20 [mask-composite:intersect] [mask:radial-gradient(ellipse_at_center,white_70%,transparent_90%)] animate-spin-slow motion-reduce:animate-none" />
           </div>
           <div className="space-y-1 flex-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Autonomous, Self-Learning & Multi-Signal Verification</p>
@@ -111,7 +111,7 @@ export function PartnerBadges() {
           {/* Medal Badge Container */}
           <div className="group relative">
             {/* Outer glow effect - Vibrant blue */}
-            <div className="absolute -inset-1 rounded-2xl bg-blue-500/40 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute -inset-1 rounded-2xl bg-blue-500/40 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
             
             {/* Main Badge - Vibrant blue background */}
             <div className="relative flex items-center gap-2 sm:gap-3 rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-[2px] shadow-xl shadow-blue-600/30 w-full sm:w-auto">

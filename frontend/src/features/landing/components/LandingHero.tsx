@@ -37,16 +37,16 @@ function BaguioTeamsPill() {
   return (
     <div className="group relative inline-flex cursor-default">
       <div
-        className={`pointer-events-none absolute -inset-4 rounded-full brand-gradient opacity-[0.18] blur-xl transition-opacity duration-500 group-hover:opacity-30 ${isAutoPulse ? "opacity-25" : "opacity-0"
+        className={`pointer-events-none absolute -inset-4 rounded-full brand-gradient opacity-[0.18] blur-xl transition-opacity duration-300 ease-out group-hover:opacity-30 ${isAutoPulse ? "opacity-25" : "opacity-0"
           }`}
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 inline-flex items-center gap-2 rounded-full brand-gradient px-4 py-1.5 text-xs font-medium text-white shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.35)] ring-1 ring-white/10 transition-all duration-300 hover:brightness-[1.04] hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.35)] ${isAutoPulse ? "brightness-[1.04]" : ""
+        className={`relative z-10 inline-flex items-center gap-2 rounded-full brand-gradient px-4 py-1.5 text-xs font-medium text-white shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.35)] ring-1 ring-white/10 transition-[filter,box-shadow] duration-200 ease-out hover:brightness-[1.04] hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.35)] ${isAutoPulse ? "brightness-[1.04]" : ""
           }`}
       >
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
         </span>
         <span className="font-semibold text-white">Built for Baguio City teams</span>
@@ -75,11 +75,11 @@ function DataScientistBadge() {
     <div className="group relative w-full">
       {/* Hover glow — premium */}
       <div
-        className="pointer-events-none absolute -inset-2 rounded-2xl brand-gradient opacity-[0.12] blur-lg transition-opacity duration-500 group-hover:opacity-20"
+        className="pointer-events-none absolute -inset-2 rounded-2xl brand-gradient opacity-[0.12] blur-lg transition-opacity duration-300 ease-out group-hover:opacity-20"
         aria-hidden="true"
       />
       {/* Gradient border wrapper — full width */}
-      <div className="relative w-full rounded-2xl brand-gradient p-[1.5px] shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.25)] transition-all duration-300">
+      <div className="relative w-full rounded-2xl brand-gradient p-[1.5px] shadow-[0_8px_20px_-12px_rgb(var(--brand-from-rgb)_/_0.25)] transition-shadow duration-200 ease-out">
         {/* Inner content */}
         <div className="flex w-full items-center gap-3 rounded-[14px] bg-white px-4 py-2.5">
           {/* Number badge */}
@@ -89,7 +89,7 @@ function DataScientistBadge() {
             </span>
             {/* Live dot */}
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white"></span>
             </span>
           </div>
@@ -179,8 +179,8 @@ export function LandingHero() {
         <div className="flex flex-col justify-center space-y-6 lg:max-w-2xl z-10">
           <div className="flex flex-wrap gap-3 items-center">
             <BaguioTeamsPill />
-            <div className="group relative inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-1.5 text-xs font-semibold text-emerald-700 backdrop-blur-sm transition-all hover:bg-emerald-100/50 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] active:scale-95">
-              <Sparkles className="h-3 w-3 text-emerald-500 animate-pulse" />
+            <div className="group relative inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-1.5 text-xs font-semibold text-emerald-700 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-emerald-100/50 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100">
+              <Sparkles className="h-3 w-3 text-emerald-500 animate-pulse motion-reduce:animate-none" />
               <span>Thesis Grade Research Novel AI Architecture</span>
             </div>
           </div>
@@ -197,27 +197,27 @@ export function LandingHero() {
               Hinaing turns noisy Web, Facebook, and Reddit conversations into clear, actionable briefings so Baguio City
               decision-makers can respond faster and plan better.
             </p>
-            <p className="max-w-lg text-[12px] font-bold uppercase tracking-[0.2em] text-brand-from/80 animate-pulse">
+            <p className="max-w-lg text-[12px] font-bold uppercase tracking-[0.2em] text-brand-from/80 motion-reduce:animate-none">
               The agentic AI that actually works for your better future — not just hard-coded logic
             </p>
 
             <div className="grid gap-2.5 sm:grid-cols-3 pt-2">
-              <div className="group rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-all hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:-translate-y-1">
-                <div className="mb-1.5 inline-flex rounded-lg bg-violet-100 p-1.5 text-brand-from group-hover:scale-110 transition-transform">
+              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
+                <div className="mb-1.5 inline-flex rounded-lg bg-violet-100 p-1.5 text-brand-from transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <MessageSquare className="h-3 w-3" />
                 </div>
                 <p className="text-lg font-bold text-slate-900">4.3k+</p>
                 <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Conversations</p>
               </div>
-              <div className="group rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-all hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:-translate-y-1">
-                <div className="mb-1.5 inline-flex rounded-lg bg-blue-100 p-1.5 text-blue-600 group-hover:scale-110 transition-transform">
+              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
+                <div className="mb-1.5 inline-flex rounded-lg bg-blue-100 p-1.5 text-blue-600 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <MapPin className="h-3 w-3" />
                 </div>
                 <p className="text-lg font-bold text-slate-900">40+</p>
                 <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Barangays</p>
               </div>
-              <div className="group rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-all hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:-translate-y-1">
-                <div className="mb-1.5 inline-flex rounded-lg bg-cyan-100 p-1.5 text-cyan-600 group-hover:scale-110 transition-transform">
+              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
+                <div className="mb-1.5 inline-flex rounded-lg bg-cyan-100 p-1.5 text-cyan-600 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <Share2 className="h-3 w-3" />
                 </div>
                 <p className="text-lg font-bold text-slate-900">3</p>
@@ -258,10 +258,10 @@ export function LandingHero() {
           />
 
           <div className="relative w-full max-w-[440px] group">
-            <div className={`relative transform transition-all duration-700 ${hoveredElement === 'card' ? 'scale-[1.02] rotate-1' : 'scale-100 rotate-0'
+            <div className={`relative transform transition-transform duration-300 ease-out motion-reduce:transition-none ${hoveredElement === 'card' ? 'scale-[1.02] rotate-1' : 'scale-100 rotate-0'
               }`}>
               {/* Animated Rainbow Border - Subtle Glow */}
-              <div className="absolute -inset-[6px] rounded-[2.2rem] bg-gradient-to-r from-brand-from via-blue-600 to-brand-to opacity-30 blur-lg animate-rainbow-border" />
+              <div className="absolute -inset-[6px] rounded-[2.2rem] bg-gradient-to-r from-brand-from via-blue-600 to-brand-to opacity-30 blur-lg animate-rainbow-border motion-reduce:animate-none" />
 
               {/* Gradient Border Wrapper */}
               <div className="relative rounded-[2rem] brand-gradient p-[1.5px]">
@@ -298,7 +298,7 @@ export function LandingHero() {
                     <div className="mb-5 flex items-center justify-between">
                       <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-600">
                         <span className="relative flex h-2.5 w-2.5">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75 motion-reduce:animate-none"></span>
                           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
                         </span>
                         Live Snapshot
@@ -317,7 +317,7 @@ export function LandingHero() {
 
                       <div className="grid grid-cols-3 gap-2">
                         <div
-                          className={`rounded-xl p-3 text-center transition-all duration-500 ${hoveredElement === 'negative' || hoveredElement === 'card'
+                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'negative' || hoveredElement === 'card'
                             ? 'bg-rose-100'
                             : 'bg-rose-50'
                             }`}
@@ -328,7 +328,7 @@ export function LandingHero() {
                           <p className="text-[10px] font-bold uppercase tracking-wider text-rose-700/70">Negative</p>
                         </div>
                         <div
-                          className={`rounded-xl p-3 text-center transition-all duration-500 ${hoveredElement === 'neutral' || hoveredElement === 'card'
+                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'neutral' || hoveredElement === 'card'
                             ? 'bg-slate-100'
                             : 'bg-slate-50'
                             }`}
@@ -339,7 +339,7 @@ export function LandingHero() {
                           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600/70">Neutral</p>
                         </div>
                         <div
-                          className={`rounded-xl p-3 text-center transition-all duration-500 ${hoveredElement === 'positive' || hoveredElement === 'card'
+                          className={`rounded-xl p-3 text-center transition-colors duration-200 ease-out motion-reduce:transition-none ${hoveredElement === 'positive' || hoveredElement === 'card'
                             ? 'bg-emerald-100'
                             : 'bg-emerald-50'
                             }`}

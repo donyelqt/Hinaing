@@ -44,10 +44,10 @@ export function ThesisSection() {
           <div className="space-y-6">
 
             {/* Research Focus Card */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:-translate-y-1 transition-all duration-300">
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
               <div className="relative flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-brand-from group-hover:bg-violet-600 group-hover:text-white transition-colors duration-300">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-brand-from group-hover:bg-violet-600 group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <div className="space-y-2">
@@ -60,10 +60,10 @@ export function ThesisSection() {
             </Card>
 
             {/* Novelty Card */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:-translate-y-1 transition-all duration-300">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
               <div className="relative flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
                   <Sparkles className="h-6 w-6" />
                 </div>
                 <div className="space-y-2">
@@ -76,8 +76,8 @@ export function ThesisSection() {
             </Card>
 
             {/* Contributions List */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:-translate-y-1 transition-all duration-300">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
               <div className="relative space-y-4">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
@@ -109,7 +109,7 @@ export function ThesisSection() {
 
               <div className="relative z-10 w-full max-w-md space-y-8">
                 <div className="text-center space-y-2">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-from to-brand-to text-white shadow-lg mb-4 transform rotate-3 hover:rotate-6 transition-transform duration-300">
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-from to-brand-to text-white shadow-lg mb-4 transform rotate-3 transition-transform duration-200 ease-out hover:rotate-6 motion-reduce:transition-none motion-reduce:hover:rotate-3">
                     <BookOpen className="h-8 w-8" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900">Thesis Architecture</h3>
@@ -181,9 +181,9 @@ export function ThesisSection() {
           <p className="text-sm text-slate-600 mb-4 font-medium">
             Advancing the field of Automated Social Listening
           </p>
-          <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 backdrop-blur px-5 py-2 text-xs font-mono font-semibold text-brand-from shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:scale-105 transition-all cursor-default">
+          <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 backdrop-blur px-5 py-2 text-xs font-mono font-semibold text-brand-from shadow-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:scale-105 cursor-default motion-reduce:transition-none motion-reduce:hover:scale-100">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             RESEARCH_ACTIVE: Epistemic Truth Discovery
