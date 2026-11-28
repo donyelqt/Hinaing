@@ -41,7 +41,7 @@ export function ThesisSection() {
           <div className="space-y-6">
 
             {/* Research Focus Card */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
               <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
               <div className="relative flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-brand-from group-hover:bg-violet-600 group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
@@ -57,7 +57,7 @@ export function ThesisSection() {
             </Card>
 
             {/* Novelty Card */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
               <div className="relative flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
@@ -73,7 +73,7 @@ export function ThesisSection() {
             </Card>
 
             {/* Contributions List */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
               <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
               <div className="relative space-y-4">
                 <div className="flex items-center gap-3 mb-2">

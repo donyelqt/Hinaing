@@ -187,11 +187,31 @@
   animation: dash-flow 1s linear infinite;
 }
 
+/* Both signals, on every device.
+
+   Hover and press are separate inputs and both should answer. An earlier gate
+   restricted hover to fine pointers, which removed it from touch, and
+   restricted press to coarse pointers, which removed it from mouse. Each
+   device now gets both.
+
+   Press is the smaller move. A finger covers the target, and a mouse press is
+   already hovering, so the two compose instead of fighting. */
+.motion-lift:hover {
+  transform: translateY(-4px);
+}
+
+.motion-lift:active {
+  transform: translateY(-2px);
+}
+
 /* Landing motion floor.
 
    The landing page animates on load, on hover and on scroll. Users who ask for
    reduced motion get the same content with the movement removed. Opacity and
-   colour changes stay, because they carry the state change. */
+   colour changes stay, because they carry the state change.
+
+   This block stays last so it wins the cascade over the hover and press rules
+   above. */
 @media (prefers-reduced-motion: reduce) {
   .animate-ping,
   .animate-pulse,
@@ -206,17 +226,11 @@
 
   .motion-lift,
   .motion-lift:hover,
+  .motion-lift:active,
   .motion-card,
-  .motion-card:hover {
+  .motion-card:hover,
+  .motion-card:active {
     transform: none;
-  }
-}
-
-/* Hover lifts are gated to real pointers. A tap on a touch device fires
-   hover, so an ungated lift sticks after the finger leaves. */
-@media (hover: hover) and (pointer: fine) {
-  .motion-lift:hover {
-    transform: translateY(-4px);
   }
 }
 

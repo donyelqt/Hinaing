@@ -188,21 +188,21 @@ export function LandingHero() {
             </p>
 
             <div className="grid gap-2.5 sm:grid-cols-3 pt-2">
-              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
+              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
                 <div className="mb-1.5 inline-flex rounded-lg bg-violet-100 p-1.5 text-brand-from transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <MessageSquare className="h-3 w-3" />
                 </div>
                 <p className="text-lg font-bold text-slate-900">4.3k+</p>
                 <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Conversations</p>
               </div>
-              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
+              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
                 <div className="mb-1.5 inline-flex rounded-lg bg-blue-100 p-1.5 text-blue-600 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <MapPin className="h-3 w-3" />
                 </div>
                 <p className="text-lg font-bold text-slate-900">40+</p>
                 <p className="text-[9px] font-medium text-slate-500 uppercase tracking-wide">Barangays</p>
               </div>
-              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
+              <div className="group motion-lift rounded-2xl border border-white/50 bg-white/40 p-2.5 shadow-lg shadow-slate-200/50 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-white/60 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)]">
                 <div className="mb-1.5 inline-flex rounded-lg bg-cyan-100 p-1.5 text-cyan-600 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <Share2 className="h-3 w-3" />
                 </div>
