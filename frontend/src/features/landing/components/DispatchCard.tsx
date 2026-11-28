@@ -43,11 +43,7 @@ export function DispatchCard() {
     >
       <figure
         className="relative w-full bg-white"
-        style={{
-          clipPath: TEAR,
-          backgroundImage:
-            "linear-gradient(to bottom, rgba(255,255,255,0) calc(100% - 14px), rgba(15,23,42,0.07) 100%)",
-        }}
+        style={{ clipPath: TEAR }}
       >
       <div className="flex items-center justify-between border-b border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
         <span>Snapshot 6h</span>
