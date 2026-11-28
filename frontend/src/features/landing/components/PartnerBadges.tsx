@@ -134,7 +134,7 @@ export function PartnerBadges() {
                     <span className="text-[10px] font-medium text-blue-200">System Architecture</span>
                   </div>
                   <span className="text-xs font-semibold text-white leading-tight">
-                    Former Senior Software Engineer at IBM
+                    US Based
                   </span>
                 </div>
                 
