@@ -1,7 +1,6 @@
 import { LandingHeader } from "./components/LandingHeader";
 import { LandingHero } from "./components/LandingHero";
 import { PartnerBadges } from "./components/PartnerBadges";
-import { TrustBar } from "./components/TrustBar";
 import { ValuePropsSection } from "./components/ValuePropsSection";
 import { LivePreviewSection } from "./components/LivePreviewSection";
 import { HowItWorksSection } from "./components/HowItWorksSection";
@@ -22,9 +21,6 @@ export function LandingPage() {
         </ScrollReveal>
         <ScrollReveal delay={80}>
           <PartnerBadges />
-        </ScrollReveal>
-        <ScrollReveal delay={120}>
-          <TrustBar />
         </ScrollReveal>
         <ScrollReveal delay={160}>
           <ValuePropsSection />
