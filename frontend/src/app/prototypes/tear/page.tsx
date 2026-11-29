@@ -35,6 +35,8 @@ const BOW: Record<Variant, number> = { 0: 0.07, 1: 0, 2: 0.03 };
 function CutStage({ variant, nonce }: { variant: Variant; nonce: number }) {
   const host = useRef<HTMLDivElement | null>(null);
   const api = useRef<{ cut: (at: number) => boolean; reset: () => void } | null>(null);
+  const sheetRef = useRef<PaperSheet | null>(null);
+
   const [cuts, setCuts] = useState(0);
   const [phase, setPhase] = useState<"cut" | "fall" | "roll">("cut");
   const busy = useRef(false);
@@ -68,19 +70,23 @@ function CutStage({ variant, nonce }: { variant: Variant; nonce: number }) {
         texture,
         gravity: GRAVITY[variant],
       });
-      if (BOW[variant] > 0) {
-        const attr = s.geometry.getAttribute("position") as THREE.BufferAttribute;
-        for (let i = 0; i < attr.count; i++) {
-          const x = attr.getX(i);
-          attr.setZ(i, Math.cos((x / 2.4) * Math.PI) * BOW[variant]);
-        }
-        attr.needsUpdate = true;
-        s.geometry.computeVertexNormals();
-      }
+      s.setBow(BOW[variant]);
       return s;
     };
 
+    // Hover drives the dent, click drives the cut. One sheet, both gestures.
+    const onMove = (event: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const u = (event.clientX - r.left) / r.width;
+      const v = (event.clientY - r.top) / r.height;
+      sheetRef.current?.aim(u, v, 1);
+    };
+    const onLeave = () => sheetRef.current?.aim(0.5, 0.5, 0);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+
     let sheet = build();
+    sheetRef.current = sheet;
     scene.add(sheet.mesh);
 
     const resize = () => {
@@ -105,6 +111,7 @@ function CutStage({ variant, nonce }: { variant: Variant; nonce: number }) {
         scene.remove(sheet.mesh);
         sheet.dispose();
         sheet = build();
+        sheetRef.current = sheet;
         scene.add(sheet.mesh);
       },
     };
@@ -124,6 +131,9 @@ function CutStage({ variant, nonce }: { variant: Variant; nonce: number }) {
       texture.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      sheetRef.current = null;
       api.current = null;
     };
   }, [variant, nonce]);

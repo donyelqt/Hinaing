@@ -48,6 +48,12 @@ export class PaperSheet {
     return Math.max(0, this.attachedRows) / (this.rows + 1);
   }
 
+  /** Resting z per vertex, so the bow survives every solver frame. */
+  private baseZ: number[] = [];
+  /** Smoothed dent, in sheet space. */
+  private dent = { x: 0.5, y: 0.5, depth: 0 };
+  private dentTarget = { x: 0.5, y: 0.5, depth: 0 };
+
   private gravity: number;
 
   constructor({ width, height, texture, gravity = GRAVITY }: SheetOptions) {
@@ -64,6 +70,7 @@ export class PaperSheet {
         );
         this.pos.push(p);
         this.prev.push(p.clone());
+        this.baseZ.push(0);
         if (y < PIN_ROWS) this.pinned.add(this.id(x, y));
       }
     }
@@ -148,6 +155,20 @@ export class PaperSheet {
     return true;
   }
 
+  /** Point the dent at sheet space (0..1 across, 0..1 down). */
+  aim(u: number, v: number, depth: number) {
+    this.dentTarget.x = Math.min(1, Math.max(0, u));
+    this.dentTarget.y = Math.min(1, Math.max(0, v));
+    this.dentTarget.depth = Math.min(1, Math.max(0, depth));
+  }
+
+  /** Set the resting bow, in world units, across the sheet's width. */
+  setBow(amount: number) {
+    for (let i = 0; i < this.baseZ.length; i++) {
+      this.baseZ[i] = Math.cos((this.pos[i].x / this.width) * Math.PI) * amount;
+    }
+  }
+
   /** Drop the sheet's remaining rows with gravity, then clear it. */
   step() {
     for (let i = 0; i < this.pos.length; i++) {
@@ -192,10 +213,27 @@ export class PaperSheet {
 
   private write() {
     const arr = this.posAttr.array as Float32Array;
+
+    // Ease the dent toward the pointer, then push vertices near it along z.
+    this.dent.x += (this.dentTarget.x - this.dent.x) * 0.18;
+    this.dent.y += (this.dentTarget.y - this.dent.y) * 0.18;
+    this.dent.depth += (this.dentTarget.depth - this.dent.depth) * 0.12;
+
+    const cx = (this.dent.x - 0.5) * this.width;
+    const cy = (0.5 - this.dent.y) * this.height;
+    const rx = this.width * 0.34;
+    const ry = this.height * 0.3;
+
     for (let i = 0; i < this.pos.length; i++) {
-      arr[i * 3] = this.pos[i].x;
-      arr[i * 3 + 1] = this.pos[i].y;
-      arr[i * 3 + 2] = this.pos[i].z;
+      const p = this.pos[i];
+      const dx = (p.x - cx) / rx;
+      const dy = (p.y - cy) / ry;
+      const falloff = Math.exp(-(dx * dx + dy * dy) * 2.2);
+      const z = this.baseZ[i] + falloff * this.dent.depth * 0.42;
+      arr[i * 3] = p.x;
+      arr[i * 3 + 1] = p.y;
+      arr[i * 3 + 2] = z;
+      p.z = z;
     }
     this.posAttr.needsUpdate = true;
     this.geometry.computeVertexNormals();
