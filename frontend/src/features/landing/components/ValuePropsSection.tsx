@@ -19,16 +19,16 @@ export function ValuePropsSection() {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {VALUE_PROPS.map((item, index) => {
             const Icon = ICONS[index] ?? Activity;
 
             return (
               <div
                 key={item.title}
-                className={`group relative flex flex-col overflow-hidden rounded border border-slate-300 bg-white transition-[transform,border-color,box-shadow] duration-200 ease-out hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 motion-reduce:rotate-0 ${TILTS[index % TILTS.length]}`}
+                className={`group relative flex min-h-[15rem] flex-col overflow-hidden rounded border border-slate-300 bg-white transition-[transform,border-color,box-shadow] duration-200 ease-out hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 motion-reduce:rotate-0 ${TILTS[index % TILTS.length]}`}
               >
-                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2">
+                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
                   <span className="font-mono text-xs uppercase tracking-widest text-slate-500">
                     Item {String(index + 1).padStart(2, "0")}
                   </span>
@@ -37,7 +37,7 @@ export function ValuePropsSection() {
                     aria-hidden="true"
                   />
                 </div>
-                <div className="flex flex-1 flex-col border-l-2 border-brand-from/50 px-4 py-4">
+                <div className="flex flex-1 flex-col border-l-2 border-brand-from/50 px-5 py-5">
                   <h3 className="text-lg font-bold leading-snug text-slate-900">{item.title}</h3>
                   <p className="mt-2 text-pretty text-base leading-relaxed text-slate-600">{item.description}</p>
                 </div>
