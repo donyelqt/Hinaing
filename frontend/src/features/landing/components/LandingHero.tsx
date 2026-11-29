@@ -1,6 +1,6 @@
 "use client";
 
-import { DispatchCard } from "./DispatchCard";
+import { PaperCard } from "./PaperCard";
 import Image from "next/image";
 import { Command, Eye } from "lucide-react";
 import { KeyboardButton } from "@/components/ui/keyboard-button";
@@ -174,7 +174,7 @@ export function LandingHero() {
         {/* Right Content (3D Card) */}
         <div className="relative lg:flex-1 w-full perspective-1000 flex items-center justify-center lg:justify-end">
           <div className="relative w-full max-w-[440px]">
-            <DispatchCard />
+            <PaperCard />
           </div>
         </div>
       </div>

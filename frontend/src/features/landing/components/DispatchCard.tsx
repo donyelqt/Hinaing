@@ -20,7 +20,6 @@ const SECTIONS = [
 const SHEET_W = 440;
 const SHEET_H = 500;
 const DENT_RX = 230;
-const DENT_RY = 280;
 const DENT_DEPTH = 78;
 
 /* Motion gains, all in one place. */
@@ -69,21 +68,27 @@ const TEAR = `polygon(
    border and the radius go. The sheet is also a height field: a gaussian dent
    rides under the pointer and the surface is displaced toward it, so the roll
    sags and billows instead of tilting as one rigid plane. */
-export function DispatchCard() {
+export function DispatchCard({
+  suspended = false,
+  onCut,
+}: {
+  suspended?: boolean;
+  onCut?: (at: number) => void;
+}) {
   const wrap = useRef<HTMLDivElement | null>(null);
   const sheet = useRef<HTMLElement | null>(null);
   const creaseLayer = useRef<HTMLDivElement | null>(null);
   const svg = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
-    const wrapEl = wrap.current;
     const el = wrap.current;
     const card = sheet.current;
     const creases = creaseLayer.current;
     const feDisplacement = svg.current?.querySelector("feDisplacementMap") ?? null;
     const radial = svg.current?.querySelector("radialGradient") ?? null;
     const image = svg.current?.querySelector("feImage") ?? null;
-    if (!wrapEl || !el || !card || !creases || !feDisplacement || !radial || !image) return;
+    if (!el || !card || !creases || !feDisplacement || !radial || !image) return;
+    if (suspended) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let w = SHEET_W;
@@ -192,22 +197,28 @@ export function DispatchCard() {
     };
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointermove", start);
-    // Leave from either node. The sheet covers the wrapper, so its own leave
-    // is the one that fires; the wrapper's covers the padded edge.
     el.addEventListener("pointerleave", leave);
-    wrapEl.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointermove", start);
       el.removeEventListener("pointerleave", leave);
-      wrapEl.removeEventListener("pointerleave", leave);
       leave();
     };
-  }, []);
+  }, [suspended]);
 
   return (
-    <div ref={wrap} className="relative w-full max-w-[440px]">
+    <div
+      ref={wrap}
+      className="relative w-full max-w-[440px]"
+      onClick={(e) => {
+        // While the sheet owns the frame the card is inert, so a click cannot
+        // start a second cut on top of the first.
+        if (!onCut || suspended) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        onCut((e.clientY - r.top) / r.height);
+      }}
+    >
       <svg ref={svg} width="0" height="0" aria-hidden="true" className="absolute">
         <defs>
           <radialGradient
