@@ -10,7 +10,7 @@ export function TrustBar() {
   return (
     <section className="border-y border-slate-100 bg-white/80">
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 xl:px-8">
-        <div className="rounded border border-slate-300 bg-white sm:max-w-[22rem]">
+        <div className="rounded border border-slate-300 bg-white">
           <dl className="divide-y divide-slate-200 font-mono text-[10px] uppercase tracking-widest">
             {ITEMS.map((item) => (
               <div key={item.k} className="flex items-baseline justify-between gap-3 px-3 py-2">
