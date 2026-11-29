@@ -20,7 +20,7 @@ export function UseCasesSection() {
   ];
 
   return (
-    <section id="use-cases" className="relative bg-slate-50 bg-grid-pattern py-24 border-t border-slate-200">
+    <section id="use-cases" className="relative bg-slate-50 py-24 border-t border-slate-200">
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 max-w-2xl mx-auto text-center space-y-4">

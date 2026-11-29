@@ -13,7 +13,7 @@ export function ThesisSection() {
   ];
 
   return (
-    <section id="thesis" className="relative bg-slate-50 bg-grid-pattern py-24 border-t border-slate-200 overflow-hidden">
+    <section id="thesis" className="relative bg-slate-50 py-24 border-t border-slate-200 overflow-hidden">
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         {/* Header Section */}
@@ -101,8 +101,6 @@ export function ThesisSection() {
           {/* Right Column: Architecture Visualization */}
           <div className="relative h-full">
             <Card className="h-full p-8 bg-gradient-to-br from-white to-slate-50 border border-slate-200 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
-              {/* Decorative Grid on Card */}
-              <div className="absolute inset-0 bg-grid-pattern opacity-50" />
 
               <div className="relative z-10 w-full max-w-md space-y-8">
                 <div className="text-center space-y-2">
