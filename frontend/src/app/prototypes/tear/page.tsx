@@ -2,19 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* One straight cut, left to right, the way scissors actually travel. `cut` is
-   how far the blade has crossed the sheet, 0 to 1. Everything left of the blade
-   is off the sheet and falling; everything right is still held. The two clips
-   share the same x, so together they are always the whole card. */
-const CUT_MS = 1500; // one slow, even pass of the scissors
-
-/* The cut line is straight. A 1px overlap on each side stops a hairline of
-   background showing between the two halves mid-cut. */
-const sheetClip = (cut: number) =>
-  `inset(0 0 0 ${(cut * 100).toFixed(3)}%)`;
-
-const offcutClip = (cut: number) =>
-  `inset(0 ${(100 - cut * 100).toFixed(3)}% 0 0)`;
+/* The cut is where you click. The blade starts at the left edge, travels to the
+   click x, and the paper left of it falls away. Both halves are inset() clips on
+   the same x, so the cut is dead straight and together they are the whole card. */
+const CUT_MS = 420; // blade travel to the click point
+const MIN_CUT = 0.04; // never cut a sliver thinner than this
+const MAX_CUT = 0.96;
 
 /* Physics for the falling offcut, all in one place. Gravity in px/s², the
    sideways flutter that makes paper swing rather than drop like a stone, the
@@ -25,6 +18,11 @@ const DAMPING = 0.9;
 const SPIN = 0.8;
 const FADE_DISTANCE = 150;
 const KILL_DISTANCE = 240;
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+const sheetClip = (cut: number) => `inset(0 0 0 ${(cut * 100).toFixed(3)}%)`;
+const offcutClip = (cut: number) => `inset(0 ${(100 - cut * 100).toFixed(3)}% 0 0)`;
 
 const DISTRIBUTION = [
   { label: "Negative", value: 52, bar: "bg-rose-400" },
@@ -96,7 +94,7 @@ function Roll() {
 export function DispatchCard() {
   const [cut, setCut] = useState(0);
   const [spent, setSpent] = useState(false);
-  const sheet = useRef<HTMLElement | null>(null);
+  const wrap = useRef<HTMLDivElement | null>(null);
   const offcut = useRef<HTMLDivElement | null>(null);
   const raf = useRef(0);
   const reduced = useRef(false);
@@ -155,22 +153,27 @@ export function DispatchCard() {
     raf.current = requestAnimationFrame(tick);
   };
 
-  const start = () => {
-    if (spent) return;
+  const cutAt = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (spent || !wrap.current) return;
+    const rect = wrap.current.getBoundingClientRect();
+    const target = clamp((event.clientX - rect.left) / rect.width, MIN_CUT, MAX_CUT);
     setSpent(true);
 
     const node = offcut.current;
     if (reduced.current) {
       // No travel: the cut is simply made and the offcut is gone.
-      setCut(1);
+      setCut(target);
       if (node) node.style.display = "none";
       return;
     }
 
+    const from = cut;
     const begin = performance.now();
     const step = (now: number) => {
       const t = Math.min((now - begin) / CUT_MS, 1);
-      setCut(t);
+      // ease-out: the blade starts fast and settles into the cut.
+      const eased = 1 - Math.pow(1 - t, 3);
+      setCut(from + (target - from) * eased);
       if (t < 1) {
         raf.current = requestAnimationFrame(step);
       } else {
@@ -182,9 +185,12 @@ export function DispatchCard() {
   };
 
   return (
-    <div className="relative w-full max-w-[440px]">
+    <div
+      ref={wrap}
+      onClick={cutAt}
+      className="relative w-full max-w-[440px] cursor-crosshair select-none"
+    >
       <figure
-        ref={sheet}
         className="relative w-full bg-white pb-1.5 shadow-card"
         style={{ clipPath: sheetClip(cut) }}
       >
@@ -196,22 +202,16 @@ export function DispatchCard() {
         ref={offcut}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-white shadow-card"
-        style={{
-          clipPath: offcutClip(cut),
-          transformOrigin: "left center",
-        }}
+        style={{ clipPath: offcutClip(cut), transformOrigin: "left center" }}
       >
         <Roll />
       </div>
 
-      {/* The blade rides the cut line, so the hit area is always where the
-          scissors are. */}
-      {!spent && (
-        <button
-          type="button"
-          aria-label="Cut the sheet in a straight line"
-          onPointerEnter={start}
-          className="absolute inset-y-0 w-[22%] cursor-crosshair bg-transparent"
+      {/* The blade, drawn only while the cut is being made. */}
+      {spent && cut < MAX_CUT && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 w-px bg-slate-300"
           style={{ left: `${cut * 100}%` }}
         />
       )}
