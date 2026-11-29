@@ -1,29 +1,15 @@
 import { Card } from "@/components/ui/card";
 import { HOW_IT_WORKS_STEPS } from "../constants";
 
-export function HowItWorksSection() {
-  // Define consistent styling for each step
-  const stepStyles = [
-    {
-      color: "text-violet-500 bg-violet-50 border-violet-100",
-      tilt: "-rotate-1",
-    },
-    {
-      color: "text-blue-500 bg-blue-50 border-blue-100",
-      tilt: "rotate-1",
-    },
-    {
-      color: "text-amber-500 bg-amber-50 border-amber-100",
-      tilt: "-rotate-2",
-    }
-  ];
+const TILTS = ["-rotate-1", "rotate-1", "-rotate-2"];
 
+export function HowItWorksSection() {
   return (
     <section id="how-it-works" className="relative overflow-hidden bg-white py-24 border-t border-slate-200">
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 max-w-2xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-violet-100 bg-white p-1 shadow-sm">
+          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-slate-200 bg-white p-1 shadow-sm">
             <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">Agentic AI Workflow</span>
           </div>
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -49,15 +35,13 @@ export function HowItWorksSection() {
 
           <div className="grid gap-6 md:grid-cols-3 relative z-10">
             {HOW_IT_WORKS_STEPS.map((step, index) => {
-              const style = stepStyles[index];
-
               return (
                 <Card
                   key={step.title}
-                  className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 ${style.tilt}`}
+                  className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 ${TILTS[index % TILTS.length]}`}
                 >
                   {/* Gradient Gloss Effect upon Hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-from/10 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
 
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border bg-gradient-to-br from-brand-from to-brand-to text-sm font-bold text-white shadow-sm">

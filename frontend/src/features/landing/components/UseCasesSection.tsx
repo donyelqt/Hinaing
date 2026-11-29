@@ -6,7 +6,7 @@ export function UseCasesSection() {
   // Define consistent styling for each use case
   const useCaseStyles = [
     {
-      color: "text-violet-500 bg-violet-50 border-violet-100",
+      color: "text-brand-from bg-slate-50 border-slate-200",
       tilt: "-rotate-1",
     },
     {
@@ -24,7 +24,7 @@ export function UseCasesSection() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 max-w-2xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-violet-100 bg-white p-1 shadow-sm">
+          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-slate-200 bg-white p-1 shadow-sm">
             <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">Use Cases</span>
           </div>
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -44,10 +44,10 @@ export function UseCasesSection() {
             return (
               <Card
                 key={useCase.title}
-                className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 ${style.tilt}`}
+                className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 ${style.tilt}`}
               >
                 {/* Gradient Gloss Effect upon Hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
+                <div className="absolute inset-0 bg-gradient-to-br from-brand-from/10 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
 
                 <div className={`relative z-10 mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border shadow-sm transition-[transform,border-color,background-color,color] duration-200 ease-out group-hover:border-brand-to/40 group-hover:bg-gradient-to-br group-hover:from-brand-from group-hover:to-brand-to group-hover:text-white group-hover:scale-110 group-hover:rotate-6 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${style.color}`}>
                   <Icon className="h-6 w-6" aria-hidden="true" />
@@ -57,10 +57,9 @@ export function UseCasesSection() {
                   {useCase.title}
                 </h3>
 
-                <ul className="relative z-10 space-y-2 text-sm leading-relaxed text-slate-500 group-hover:text-brand-from">
+                <ul className="relative z-10 space-y-2 text-sm leading-relaxed text-slate-600">
                   {useCase.items.map((item, idx) => (
-                    <li key={idx} className="flex items-start">
-                      <span className="inline-block mr-2 text-violet-500">•</span>
+                    <li key={idx} className="border-l border-slate-200 pl-3">
                       {item}
                     </li>
                   ))}
