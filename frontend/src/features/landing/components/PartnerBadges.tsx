@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Signature } from "./Signature";
+import { CaseTag } from "./CaseTag";
 
 const SEALS = [
   { src: "/baguio-city-seal.png", alt: "Seal of Baguio City", label: "Baguio City" },
@@ -36,8 +37,8 @@ export function PartnerBadges() {
 
   return (
     <section className="border-t border-slate-200/50 bg-slate-50/80">
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 xl:px-8">
-        <div className="rounded border border-slate-300 bg-white">
+      <div className="mx-auto max-w-6xl px-4 pt-6 pb-40 sm:px-6 xl:px-8">
+        <div className="relative rounded border border-slate-300 bg-white">
           <div
             className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
             onMouseEnter={() => setPaused(true)}
@@ -102,6 +103,10 @@ export function PartnerBadges() {
           <div className="border-t border-slate-200 px-4 py-3 sm:px-5">
             <Signature />
           </div>
+
+          {/* The case tag hangs off the bottom right corner on a cotton
+              string, so it reads as tied to the docket. */}
+          <CaseTag className="absolute -bottom-[128px] right-5" />
         </div>
       </div>
     </section>
