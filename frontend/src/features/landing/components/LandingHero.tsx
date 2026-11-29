@@ -141,11 +141,11 @@ export function LandingHero() {
               </div>
             </dl>
             <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-stretch">
-              <div className="flex flex-col gap-2.5">
+              <div className="flex w-full flex-col gap-2.5 sm:w-[287px]">
                 <DataScientistBadge />
                 <KeyboardButton
                   variant="secondary"
-                  size="md"
+                  fullWidth
                   icon={<Eye className="h-4 w-4" />}
                   badge="Demo"
                   href="#live-preview"
