@@ -11,6 +11,16 @@ const SEALS = [
   { src: "/citcs.png", alt: "Seal of UC Baguio CITCS", label: "CITCS" },
 ];
 
+const FACTS = [
+  { k: "Focus", v: "Baguio City & nearby" },
+  { k: "Sources", v: "Facebook & Reddit" },
+  { k: "Signals", v: "Mis/disinformation" },
+];
+
+const KICKER = "Autonomous, Self-Learning & Multi-Signal Verification";
+const BODY = "Sentiment monitoring system — thesis research project for Baguio City.";
+const NOTE = "Designed with LGU planners, crisis responders, and communications teams in mind.";
+
 const DWELL_MS = 2600;
 
 export function PartnerBadges() {
@@ -19,56 +29,71 @@ export function PartnerBadges() {
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(
-      () => setCurrent((i) => (i + 1) % SEALS.length),
-      DWELL_MS,
-    );
+    const id = setInterval(() => setCurrent((i) => (i + 1) % SEALS.length), DWELL_MS);
     return () => clearInterval(id);
   }, [paused]);
 
   return (
-    <section className="bg-slate-50/80 border-t border-slate-200/50">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 xl:px-8">
-        <div
-          className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div className="flex items-end gap-2.5">
-            {SEALS.map((seal, index) => (
-              <button
-                key={seal.src}
-                type="button"
-                onClick={() => setCurrent(index)}
-                aria-label={`Show ${seal.label}`}
-                aria-current={index === current ? "true" : undefined}
-                className={`motion-press relative h-14 w-14 shrink-0 rounded-full border bg-white transition-[transform,border-color,opacity] duration-200 ease-out motion-reduce:transition-none sm:h-16 sm:w-16 ${
-                  index === current
-                    ? "-translate-y-1 border-brand-from/60 opacity-100 shadow-sm"
-                    : "border-slate-200 opacity-60"
-                }`}
-              >
-                <Image
-                  src={seal.src}
-                  alt={seal.alt}
-                  fill
-                  sizes="64px"
-                  className="object-contain p-1.5"
-                />
-              </button>
-            ))}
-          </div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
-            {SEALS[current].label}
-          </p>
-        </div>
+    <section className="border-t border-slate-200/50 bg-slate-50/80">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 xl:px-8">
+        <div className="rounded border border-slate-300 bg-white">
+          <div
+            className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-4">
+              <div className="flex items-end gap-2.5">
+                {SEALS.map((seal, index) => (
+                  <button
+                    key={seal.src}
+                    type="button"
+                    onClick={() => setCurrent(index)}
+                    aria-label={`Show ${seal.label}`}
+                    aria-current={index === current ? "true" : undefined}
+                    className={`motion-press relative h-14 w-14 shrink-0 rounded-full border bg-white transition-[transform,border-color,opacity] duration-200 ease-out motion-reduce:transition-none sm:h-16 sm:w-16 ${
+                      index === current
+                        ? "-translate-y-1 border-brand-from/60 opacity-100 shadow-sm"
+                        : "border-slate-200 opacity-60"
+                    }`}
+                  >
+                    <Image
+                      src={seal.src}
+                      alt={seal.alt}
+                      fill
+                      sizes="64px"
+                      className="object-contain p-1.5"
+                    />
+                  </button>
+                ))}
+              </div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                {SEALS[current].label}
+              </p>
+            </div>
 
-        <div className="space-y-1 sm:max-w-[16rem] sm:text-right">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Autonomous, Self-Learning &amp; Multi-Signal Verification
-          </p>
-          <p className="text-sm font-medium leading-snug text-slate-700">
-            Sentiment monitoring system — thesis research project for Baguio City.
+            <div className="sm:max-w-[18rem] sm:text-right">
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-from">
+                {KICKER}
+              </p>
+              <p className="mt-1 text-pretty text-[13px] font-medium leading-snug text-slate-700">
+                {BODY}
+              </p>
+            </div>
+          </div>
+
+          <dl className="divide-y divide-slate-200 font-mono text-[10px] uppercase tracking-widest">
+            {FACTS.map((fact) => (
+              <div key={fact.k} className="flex items-baseline justify-between gap-3 px-4 py-2 sm:px-5">
+                <dt className="shrink-0 text-slate-400">{fact.k}</dt>
+                <span className="flex-1 border-b border-dotted border-slate-300" aria-hidden="true" />
+                <dd className="text-slate-700">{fact.v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="border-t border-slate-200 px-4 py-2.5 text-pretty text-[11px] text-slate-500 sm:px-5">
+            {NOTE}
           </p>
         </div>
       </div>
