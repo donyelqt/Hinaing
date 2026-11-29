@@ -1,0 +1,263 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+/* One shared crease map. Every crease is a soft fold: a light side and a dark
+   side meeting at a 1px line. */
+const CREASES = [
+  { top: "12%", left: "8%", width: "62%", rotate: "-14deg", light: "rgba(255,255,255,0.85)", dark: "rgba(15,23,42,0.10)" },
+  { top: "26%", left: "46%", width: "48%", rotate: "22deg", light: "rgba(255,255,255,0.70)", dark: "rgba(15,23,42,0.08)" },
+  { top: "44%", left: "4%", width: "70%", rotate: "-6deg", light: "rgba(255,255,255,0.80)", dark: "rgba(15,23,42,0.09)" },
+  { top: "58%", left: "38%", width: "58%", rotate: "11deg", light: "rgba(255,255,255,0.65)", dark: "rgba(15,23,42,0.07)" },
+  { top: "72%", left: "10%", width: "66%", rotate: "-19deg", light: "rgba(255,255,255,0.75)", dark: "rgba(15,23,42,0.08)" },
+  { top: "86%", left: "44%", width: "50%", rotate: "8deg", light: "rgba(255,255,255,0.60)", dark: "rgba(15,23,42,0.06)" },
+];
+
+
+/* Cloth, not card. The sheet is a height field: a gaussian dent rides under
+   the pointer and the whole surface is displaced toward it, so the sheet
+   sags and billows instead of tilting as one rigid plane. Values are pushed
+   well past subtle on purpose. */
+const SHEET_W = 440;
+const SHEET_H = 500;
+const DENT_RX = 230;
+const DENT_RY = 280;
+const DENT_DEPTH = 78;
+
+/* Motion gains, all in one place. */
+const GAIN_TILT = 15; // deg of lean at the far edge
+const GAIN_AIR_TILT = 13; // extra deg from pointer speed
+const GAIN_LIFT = 26; // px the sheet rises under the pointer
+const GAIN_AIR_LIFT = 30; // extra px from pointer speed
+const GAIN_SHRINK = 0.03; // scale lost at full depth
+const GAIN_AIR_SHRINK = 0.02;
+const CREASE_FLOOR = 0.16;
+const CREASE_GAIN = 0.62;
+const AIR_CREASE_GAIN = 0.55;
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/* Crumple.
+   Axis: cursor field. The sheet is a height field driven by the pointer.
+   A gaussian dent follows the cursor with a spring, so the paper lifts where
+   the pointer is and settles behind it. The crease layer rises with the dent
+   depth, so the sheet looks crushed rather than merely lit. */
+export function CrumpleCard() {
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const sheet = useRef<HTMLElement | null>(null);
+  const creaseLayer = useRef<HTMLDivElement | null>(null);
+  const svg = useRef<SVGSVGElement | null>(null);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = wrap.current;
+    const card = sheet.current;
+    const creases = creaseLayer.current;
+    const feDisplacement = svg.current?.querySelector("feDisplacementMap") ?? null;
+    const radial = svg.current?.querySelector("radialGradient") ?? null;
+    const image = svg.current?.querySelector("feImage") ?? null;
+    if (!el || !card || !creases || !feDisplacement || !radial || !image) return;
+
+    let w = SHEET_W;
+    let h = SHEET_H;
+    let targetX = 0.5;
+    let targetY = 0.5;
+    let x = 0.5;
+    let y = 0.5;
+    let depth = 0;
+    let targetDepth = 0;
+    let frame = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let air = 0;
+    let targetAir = 0;
+
+    const onMove = (event: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      targetX = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+      targetY = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+      // Hovering the sheet is what loads it. Depth is the load, air is the
+      // speed of the pointer across that load.
+      targetDepth = 1;
+
+      const now = performance.now();
+      const dt = Math.max(now - lastT, 8);
+      const moved = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+      targetAir = clamp(moved / dt / 1.6, 0, 1);
+      lastX = event.clientX;
+      lastY = event.clientY;
+      lastT = now;
+    };
+    const onLeave = () => {
+      targetDepth = 0;
+      targetAir = 0;
+    };
+
+    const tick = () => {
+      x += (targetX - x) * 0.16;
+      y += (targetY - y) * 0.16;
+      depth += (targetDepth - depth) * 0.12;
+      air += (targetAir - air) * 0.2;
+      targetAir *= 0.92;
+
+      const dx = (x - 0.5) * 2;
+      const dy = (y - 0.5) * 2;
+      const rx = (-dy * GAIN_TILT * depth - dy * GAIN_AIR_TILT * air).toFixed(2);
+      const ry = (dx * GAIN_TILT * depth + dx * GAIN_AIR_TILT * air).toFixed(2);
+      const lift = (depth * GAIN_LIFT + air * GAIN_AIR_LIFT).toFixed(2);
+      const scale = (1 - depth * GAIN_SHRINK - air * GAIN_AIR_SHRINK).toFixed(4);
+      const amount = (depth * DENT_DEPTH + air * DENT_DEPTH * 0.7).toFixed(2);
+
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, ${-lift}px, 0) scale(${scale})`;
+      // The dent lives in sheet space, so it stays under the pointer while the
+      // sheet itself leans. Displacement bends the sheet; nothing else can.
+      card.style.filter = `url(#sheet-dent)`;
+      feDisplacement.setAttribute("scale", amount);
+      radial.setAttribute("cx", (x * w).toFixed(1));
+      radial.setAttribute("cy", (y * h).toFixed(1));
+      image.setAttribute("width", w.toFixed(1));
+      image.setAttribute("height", h.toFixed(1));
+      creases.style.opacity = (
+        CREASE_FLOOR +
+        depth * CREASE_GAIN +
+        air * AIR_CREASE_GAIN
+      ).toFixed(3);
+      frame = requestAnimationFrame(tick);
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      card.style.transform = "";
+      card.style.filter = "";
+      creases.style.opacity = "";
+    };
+  }, [reduced]);
+
+  return (
+    <div ref={wrap} className="relative w-full max-w-[440px]">
+      <svg ref={svg} width="0" height="0" aria-hidden="true" className="absolute">
+        <defs>
+          <radialGradient
+            id="sheet-dent-grad"
+            gradientUnits="userSpaceOnUse"
+            cx={SHEET_W / 2}
+            cy={SHEET_H / 2}
+            r={DENT_RX}
+          >
+            <stop offset="0%" stopColor="#000" />
+            <stop offset="55%" stopColor="#7f7f7f" />
+            <stop offset="100%" stopColor="#808080" />
+          </radialGradient>
+
+          <filter
+            id="sheet-dent"
+            x="-10%"
+            y="-10%"
+            width="120%"
+            height="120%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feImage
+              href="#sheet-dent-grad"
+              x="0"
+              y="0"
+              width={SHEET_W}
+              height={SHEET_H}
+              preserveAspectRatio="none"
+              result="map"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="map"
+              scale="0"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+      <figure
+        ref={sheet}
+        className="relative w-full bg-white pb-1.5 shadow-card"
+        style={{
+          transition: reduced ? "none" : "transform 90ms linear",
+          clipPath:
+            "polygon(0 0, 100% 0, 100% calc(100% - 6px), 97% 100%, 94% calc(100% - 6px), 91% 100%, 88% calc(100% - 6px), 85% 100%, 82% calc(100% - 6px), 79% 100%, 76% calc(100% - 6px), 73% 100%, 70% calc(100% - 6px), 67% 100%, 64% calc(100% - 6px), 61% 100%, 58% calc(100% - 6px), 55% 100%, 52% calc(100% - 6px), 49% 100%, 46% calc(100% - 6px), 43% 100%, 40% calc(100% - 6px), 37% 100%, 34% calc(100% - 6px), 31% 100%, 28% calc(100% - 6px), 25% 100%, 22% calc(100% - 6px), 19% 100%, 16% calc(100% - 6px), 13% 100%, 10% calc(100% - 6px), 7% 100%, 4% calc(100% - 6px), 0 100%)",
+        }}
+      >
+        <div className="flex items-center justify-between border-b border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
+          <span>Snapshot 6h</span>
+          <span>1 platform</span>
+        </div>
+        <div className="px-5 py-5">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">Overall sentiment</p>
+          <p className="mt-2 text-xl font-semibold leading-snug tracking-tight text-slate-900">Cautious but engaged</p>
+          <p className="mt-2 text-pretty text-sm leading-relaxed text-slate-600">
+            Infrastructure and transport issues dominate, but support remains high for cleanup and tourism.
+          </p>
+          <div className="mt-5 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+            <span className="bg-rose-400" style={{ width: "52%" }} />
+            <span className="bg-slate-300" style={{ width: "31%" }} />
+            <span className="bg-emerald-400" style={{ width: "17%" }} />
+          </div>
+          <div className="mt-5 space-y-3 border-t border-dashed border-slate-200 pt-4">
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-800">Infrastructure</p>
+              <p className="mt-1 text-pretty text-[13px] leading-relaxed text-slate-600">Bypass Road segment targets chronic congestion on Kennon and Session.</p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-800">Public Safety</p>
+              <p className="mt-1 text-pretty text-[13px] leading-relaxed text-slate-600">Slope monitoring urged after the Guisad Surong landslide.</p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-800">Environment</p>
+              <p className="mt-1 text-pretty text-[13px] leading-relaxed text-slate-600">Tree cutting linked to falling air quality and lost pine cover.</p>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center justify-between border-t border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
+          <span className="text-slate-800">13/13 verified</span>
+          <span>0 hallucinations</span>
+        </div>
+        <div
+          ref={creaseLayer}
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+          aria-hidden="true"
+          style={{ opacity: 0.22 }}
+        >
+          {CREASES.map((c, i) => (
+            <div
+              key={i}
+              className="absolute h-[2px] origin-center"
+              style={{
+                top: c.top,
+                left: c.left,
+                width: c.width,
+                transform: `rotate(${c.rotate})`,
+                backgroundImage: `linear-gradient(to bottom, ${c.light} 0%, ${c.light} 45%, ${c.dark} 55%, ${c.dark} 100%)`,
+                filter: "blur(0.4px)",
+              }}
+            />
+          ))}
+        </div>
+      </figure>
+    </div>
+  );
+}
