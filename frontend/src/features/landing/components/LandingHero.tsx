@@ -1,6 +1,7 @@
 "use client";
 
 import { DispatchCard } from "./DispatchCard";
+import Image from "next/image";
 import { Command, Eye } from "lucide-react";
 import { KeyboardButton } from "@/components/ui/keyboard-button";
 import { ParticleCurve } from "./ParticleCurve";
@@ -25,6 +26,47 @@ function DataScientistBadge() {
         <span className="border-t border-brand-from/25 pt-1 font-mono text-[9px] uppercase tracking-widest text-brand-from/70">
           Hire your 1st AI team for good governance
         </span>
+      </div>
+    </div>
+  );
+}
+
+function ValidationCard() {
+  return (
+    <div className="w-full shrink-0 sm:w-[240px]">
+      <div
+        className="relative aspect-[1.586/1] w-full overflow-hidden rounded-xl p-3.5 text-slate-100 shadow-card"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(115deg, #2b2f36 0 2px, #24282e 2px 4px)",
+        }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10"
+          aria-hidden="true"
+        />
+        <div className="relative flex h-full flex-col justify-between">
+          <div className="flex items-start justify-between gap-2">
+            <span className="font-mono text-[8px] uppercase leading-relaxed tracking-[0.16em] text-slate-400">
+              Validated and Evaluated
+            </span>
+            <Image
+              src="/ibm.svg"
+              alt="IBM"
+              width={72}
+              height={29}
+              className="h-3.5 w-auto shrink-0 opacity-70 brightness-0 invert"
+              priority
+            />
+          </div>
+          <p className="text-pretty text-[11px] font-semibold leading-snug tracking-tight">
+            Former Senior Software Engineer at IBM
+          </p>
+          <div className="flex items-end justify-between font-mono text-[8px] uppercase tracking-[0.14em] text-slate-500">
+            <span>System Architecture</span>
+            <span>US Based</span>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -98,7 +140,10 @@ export function LandingHero() {
                 </dt>
               </div>
             </dl>
-            <DataScientistBadge />
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
+              <DataScientistBadge />
+              <ValidationCard />
+            </div>
           </div>
 
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
