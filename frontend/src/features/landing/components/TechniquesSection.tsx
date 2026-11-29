@@ -251,16 +251,6 @@ export function TechniquesSection() {
             </div>
           </div>
 
-          {/* System Status */}
-          <div className="flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 backdrop-blur px-4 py-1.5 text-[10px] font-mono font-semibold text-brand-from shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              SYSTEM_STATUS: ONLINE // 99.9% UPTIME
-            </span>
-          </div>
         </div>
       </div>
     </section>
