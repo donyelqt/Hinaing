@@ -75,7 +75,7 @@ function ValidationCard() {
 export function LandingHero() {
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 bg-grid-pattern">
+    <section className="relative overflow-hidden bg-slate-50">
 
       {/* Particle curve, ported from omp.sh. Flipped on Y so the arc sweeps
           from the lower left up to the upper right, like the reference. */}
@@ -84,6 +84,7 @@ export function LandingHero() {
           <ParticleCurve />
         </div>
       </div>
+
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-16 xl:px-8">
         {/* Left Content */}

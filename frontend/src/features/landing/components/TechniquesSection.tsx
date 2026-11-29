@@ -128,7 +128,7 @@ export function TechniquesSection() {
   ];
 
   return (
-    <section id="techniques" className="relative bg-slate-50 bg-grid-pattern py-24 border-t border-slate-200">
+    <section id="techniques" className="relative bg-slate-50 py-24 border-t border-slate-200">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         <div className="mb-20 max-w-2xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-violet-100 bg-white p-1 shadow-sm">

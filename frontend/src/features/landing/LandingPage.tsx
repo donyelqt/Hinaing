@@ -13,7 +13,7 @@ import { ScrollReveal } from "./components/ScrollReveal";
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 bg-grid-pattern">
+    <div className="min-h-screen bg-slate-50">
       <main className="flex flex-col">
         <LandingHeader />
         <ScrollReveal>

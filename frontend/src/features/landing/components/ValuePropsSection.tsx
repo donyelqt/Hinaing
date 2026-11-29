@@ -7,7 +7,7 @@ const TILTS = ["-rotate-1", "rotate-1", "-rotate-2"];
 
 export function ValuePropsSection() {
   return (
-    <section id="product" className="relative border-t border-slate-200 bg-slate-50 bg-grid-pattern py-24">
+    <section id="product" className="relative border-t border-slate-200 bg-slate-50 py-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-12 max-w-2xl mx-auto text-center space-y-4">
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">

@@ -19,7 +19,7 @@ export function HowItWorksSection() {
   ];
 
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-white bg-grid-pattern py-24 border-t border-slate-200">
+    <section id="how-it-works" className="relative overflow-hidden bg-white py-24 border-t border-slate-200">
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 max-w-2xl mx-auto text-center space-y-4">
