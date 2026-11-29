@@ -37,8 +37,8 @@ export function PartnerBadges() {
 
   return (
     <section className="border-t border-slate-200/50 bg-slate-50/80">
-      <div className="mx-auto max-w-6xl px-4 pt-6 pb-40 sm:px-6 xl:px-8">
-        <div className="relative rounded border border-slate-300 bg-white">
+      <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-72 sm:px-6 xl:px-8">
+        <div className="rounded border border-slate-300 bg-white">
           <div
             className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
             onMouseEnter={() => setPaused(true)}
@@ -103,10 +103,13 @@ export function PartnerBadges() {
           <div className="border-t border-slate-200 px-4 py-3 sm:px-5">
             <Signature />
           </div>
+        </div>
 
-          {/* The case tag hangs off the bottom right corner on a cotton
-              string, so it reads as tied to the docket. */}
-          <CaseTag className="absolute -bottom-[128px] right-5" />
+        {/* The case tag hangs off the ledger's bottom right corner, over the
+            section background rather than inside the panel, so it reads as a
+            real object tied to the docket instead of a graphic on the paper. */}
+        <div className="pointer-events-none absolute -bottom-[164px] right-2 sm:right-4">
+          <CaseTag />
         </div>
       </div>
     </section>

@@ -288,24 +288,24 @@ export function CaseTag({ className = "" }: { className?: string }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.45;
     renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 20);
-    camera.position.set(0, 0.15, 4.4);
+    camera.position.set(0, 0.12, 2.85);
     camera.lookAt(0, 0.15, 0);
 
     // A small studio: warm key, cool fill, rim, and a soft ambient base.
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.DirectionalLight(0xfff4e6, 3.2);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+    const key = new THREE.DirectionalLight(0xfff4e6, 4.6);
     key.position.set(-2.4, 3.2, 3.0);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdbeafe, 1.1);
+    const fill = new THREE.DirectionalLight(0xdbeafe, 1.9);
     fill.position.set(2.8, 0.6, 2.0);
     scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffffff, 1.6);
+    const rim = new THREE.DirectionalLight(0xffffff, 2.4);
     rim.position.set(0.6, -1.4, -2.6);
     scene.add(rim);
 
@@ -330,7 +330,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
     const hatch = hatchTextures(2, 3);
     texes.push(hatch.rough, hatch.norm);
 
-    const face = faceTexture(96, 138);
+    const face = faceTexture(148, 210);
     texes.push(face);
 
     // Matte stock with a twill weave, so the surface reads as a woven card
@@ -379,8 +379,8 @@ export function CaseTag({ className = "" }: { className?: string }) {
     group.add(braid);
 
     const resize = () => {
-      const w = el.clientWidth || 96;
-      const h = el.clientHeight || 170;
+      const w = el.clientWidth || 148;
+      const h = el.clientHeight || 264;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -432,7 +432,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
     <div
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
-      style={{ width: 96, height: 170 }}
+      style={{ width: 148, height: 264 }}
     >
       <div ref={host} className="h-full w-full" />
     </div>
