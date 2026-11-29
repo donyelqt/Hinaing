@@ -29,17 +29,17 @@ export function ValuePropsSection() {
                 className={`group relative flex flex-col overflow-hidden rounded border border-slate-300 bg-white transition-[transform,border-color,box-shadow] duration-200 ease-out hover:border-brand-to/40 hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 motion-reduce:rotate-0 ${TILTS[index % TILTS.length]}`}
               >
                 <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
+                  <span className="font-mono text-xs uppercase tracking-widest text-slate-500">
                     Item {String(index + 1).padStart(2, "0")}
                   </span>
                   <Icon
-                    className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 ease-out group-hover:-rotate-6 group-hover:text-brand-from motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+                    className="h-5 w-5 text-slate-400 transition-[transform,color] duration-200 ease-out group-hover:-rotate-6 group-hover:text-brand-from motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
                     aria-hidden="true"
                   />
                 </div>
                 <div className="flex flex-1 flex-col border-l-2 border-brand-from/50 px-4 py-4">
-                  <h3 className="text-base font-bold leading-snug text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-pretty text-sm leading-relaxed text-slate-600">{item.description}</p>
+                  <h3 className="text-lg font-bold leading-snug text-slate-900">{item.title}</h3>
+                  <p className="mt-2 text-pretty text-base leading-relaxed text-slate-600">{item.description}</p>
                 </div>
               </div>
             );
