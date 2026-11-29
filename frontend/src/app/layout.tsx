@@ -36,6 +36,16 @@ const robotoMono = localFont({
   ],
 });
 
+// The signature face. A real cursive hand, vendored so no cold build needs a
+// font CDN.
+const script = localFont({
+  src: "./fonts/mrs-saint-delafield-latin.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--font-script",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Hinaing – Public Sentiment Monitor",
   description: "Generate actionable public sentiment insights for Baguio City in real-time.",
@@ -48,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${satoshi.variable} ${robotoMono.variable}`}>
+      <body className={`${satoshi.variable} ${robotoMono.variable} ${script.variable}`}>
         {children}
       </body>
     </html>
