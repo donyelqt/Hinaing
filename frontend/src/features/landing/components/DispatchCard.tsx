@@ -76,13 +76,14 @@ export function DispatchCard() {
   const svg = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
+    const wrapEl = wrap.current;
     const el = wrap.current;
     const card = sheet.current;
     const creases = creaseLayer.current;
     const feDisplacement = svg.current?.querySelector("feDisplacementMap") ?? null;
     const radial = svg.current?.querySelector("radialGradient") ?? null;
     const image = svg.current?.querySelector("feImage") ?? null;
-    if (!el || !card || !creases || !feDisplacement || !radial || !image) return;
+    if (!wrapEl || !el || !card || !creases || !feDisplacement || !radial || !image) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let w = SHEET_W;
@@ -120,8 +121,11 @@ export function DispatchCard() {
       lastT = now;
     };
     const onLeave = () => {
+      // Let the load decay in the loop. Clearing it here would snap the sheet
+      // flat, and the next frame would write the stale value back.
       targetDepth = 0;
       targetAir = 0;
+      lastT = 0;
     };
 
     const tick = () => {
@@ -156,28 +160,49 @@ export function DispatchCard() {
       frame = requestAnimationFrame(tick);
     };
 
+    // The first move snaps the sheet to the pointer. Easing in from rest made
+    // a slow approach look like nothing was happening.
     const start = () => {
       if (reduced.matches || frame) return;
+      // Snap to the pointer's last known target. Easing in from rest made a
+      // slow approach look like nothing was happening.
+      x = targetX;
+      y = targetY;
+      depth = 1;
+      air = 0;
       lastT = performance.now();
       frame = requestAnimationFrame(tick);
     };
-    const stop = () => {
+    // Leave clears the model and parks the loop. The styles go with it, so a
+    // parked loop can never write a stale load back.
+    const leave = () => {
+      onLeave();
       cancelAnimationFrame(frame);
       frame = 0;
+      depth = 0;
+      air = 0;
+      // The loop writes the map, so leave must reset it too. Leaving it at the
+      // last value is what kept the sheet lit after the pointer had gone.
+      feDisplacement.setAttribute("scale", "0");
+      radial.setAttribute("cx", (w / 2).toFixed(1));
+      radial.setAttribute("cy", (h / 2).toFixed(1));
       card.style.transform = "";
       card.style.filter = "";
-      creases.style.opacity = "";
+      creases.style.opacity = String(CREASE_FLOOR);
     };
-
     el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    el.addEventListener("pointerenter", start);
+    el.addEventListener("pointermove", start);
+    // Leave from either node. The sheet covers the wrapper, so its own leave
+    // is the one that fires; the wrapper's covers the padded edge.
+    el.addEventListener("pointerleave", leave);
+    wrapEl.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
       el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-      el.removeEventListener("pointerenter", start);
-      stop();
+      el.removeEventListener("pointermove", start);
+      el.removeEventListener("pointerleave", leave);
+      wrapEl.removeEventListener("pointerleave", leave);
+      leave();
     };
   }, []);
 
