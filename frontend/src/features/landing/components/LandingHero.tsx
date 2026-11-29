@@ -157,7 +157,7 @@ export function LandingHero() {
             </div>
           </div>
 
-          <div className="flex flex-col items-stretch gap-3 sm:max-w-[287px]">
+          <div className="flex flex-col items-stretch gap-3">
             <KeyboardButton
               variant="primary"
               size="md"
