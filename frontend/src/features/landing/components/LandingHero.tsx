@@ -26,6 +26,13 @@ function DataScientistBadge() {
         <span className="border-t border-brand-from/25 pt-1 font-mono text-[9px] uppercase tracking-widest text-brand-from/70">
           Hire your 1st AI team for good governance
         </span>
+        <a
+          href="#live-preview"
+          className="motion-press inline-flex items-center gap-1.5 self-start border-t border-brand-from/25 pt-1 font-mono text-[9px] font-bold uppercase tracking-widest text-brand-from transition-colors duration-150 ease-out hover:text-brand-to motion-reduce:transition-none"
+        >
+          View sample briefing
+          <Eye className="h-3 w-3" aria-hidden="true" />
+        </a>
       </div>
     </div>
   );
@@ -156,15 +163,6 @@ export function LandingHero() {
 
             >
               Open Console
-            </KeyboardButton>
-            <KeyboardButton
-              variant="secondary"
-              size="md"
-              icon={<Eye className="h-4 w-4" />}
-              badge="Demo"
-              href="#live-preview"
-            >
-              View Sample Briefing
             </KeyboardButton>
           </div>
         </div>
