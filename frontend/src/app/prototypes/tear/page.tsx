@@ -1,228 +1,296 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { PaperSheet, makeRollTexture } from "./sheet";
 
-/* The cut is where you click. The blade starts at the left edge, travels to the
-   click x, and the paper left of it falls away. Both halves are inset() clips on
-   the same x, so the cut is dead straight and together they are the whole card. */
-const CUT_MS = 420; // blade travel to the click point
-const MIN_CUT = 0.04; // never cut a sliver thinner than this
-const MAX_CUT = 0.96;
+/* ── Storyboard ─────────────────────────────────────────────────────────────
+   Three cuts. Each click severs the sheet where the cursor is, and the paper
+   below that line falls. The third cut empties the sheet, then a fresh roll
+   rises from the foot and unrolls to full height.
 
-/* Physics for the falling offcut, all in one place. Gravity in px/s², the
-   sideways flutter that makes paper swing rather than drop like a stone, the
-   damping that settles the swing, and the distance that fades it out. */
-const GRAVITY = 5200;
-const FLUTTER = 1500;
-const DAMPING = 0.9;
-const SPIN = 0.8;
-const FADE_DISTANCE = 150;
-const KILL_DISTANCE = 240;
+     0ms     click. The sheet parts along a ragged line at the cursor row.
+     80ms     the severed paper is under gravity, the sheet above recoils.
+  1000ms     the last offcut is gone.
+  1000ms     the roll starts: scaleY 0 to 1 from the foot, 620ms.
+  1710ms     the new sheet is live and cuttable again. */
+
+const CUTS = 3;
+const FALL_MS = 1000;
+const ROLL_MS = 620;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-const sheetClip = (cut: number) => `inset(0 0 0 ${(cut * 100).toFixed(3)}%)`;
-const offcutClip = (cut: number) => `inset(0 ${(100 - cut * 100).toFixed(3)}% 0 0)`;
-
-const DISTRIBUTION = [
-  { label: "Negative", value: 52, bar: "bg-rose-400" },
-  { label: "Neutral", value: 31, bar: "bg-slate-300" },
-  { label: "Positive", value: 17, bar: "bg-emerald-400" },
+const VARIANTS = [
+  { name: "Curl", note: "resting bow, offcut swings" },
+  { name: "Drop", note: "flat sheet, offcut falls heavy" },
+  { name: "Float", note: "no bow, slow gravity, long drift" },
 ];
 
-const SECTIONS = [
-  { theme: "Infrastructure", line: "Bypass Road segment targets chronic congestion on Kennon and Session." },
-  { theme: "Public Safety", line: "Slope monitoring urged after the Guisad Surong landslide." },
-  { theme: "Environment", line: "Tree cutting linked to falling air quality and lost pine cover." },
-];
+type Variant = 0 | 1 | 2;
 
-/* The printed roll. Rendered twice: once as the sheet, once inside the falling
-   offcut, so the print cuts with the paper instead of staying behind. */
-function Roll() {
-  return (
-    <>
-      <div className="flex items-center justify-between border-b border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-        <span>Snapshot 6h</span>
-        <span>1 platform</span>
-      </div>
+const GRAVITY: Record<Variant, number> = { 0: -0.0022, 1: -0.0034, 2: -0.0011 };
+const BOW: Record<Variant, number> = { 0: 0.07, 1: 0, 2: 0.03 };
 
-      <div className="px-5 py-5">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
-          Overall sentiment
-        </p>
-        <p className="mt-2 text-xl font-semibold leading-snug tracking-tight text-slate-900">
-          Cautious but engaged
-        </p>
-        <p className="mt-2 text-pretty text-sm leading-relaxed text-slate-600">
-          Infrastructure and transport issues dominate, but support remains high for cleanup and tourism.
-        </p>
+function CutStage({ variant, nonce }: { variant: Variant; nonce: number }) {
+  const host = useRef<HTMLDivElement | null>(null);
+  const api = useRef<{ cut: (at: number) => boolean; reset: () => void } | null>(null);
+  const [cuts, setCuts] = useState(0);
+  const [phase, setPhase] = useState<"cut" | "fall" | "roll">("cut");
+  const busy = useRef(false);
+  const timers = useRef<number[]>([]);
 
-        <div className="mt-5 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-          {DISTRIBUTION.map((d) => (
-            <span key={d.label} className={d.bar} style={{ width: `${d.value}%` }} />
-          ))}
-        </div>
-        <dl className="mt-2.5 grid grid-cols-3 gap-2">
-          {DISTRIBUTION.map((d) => (
-            <div key={d.label} className="flex items-baseline gap-1.5">
-              <dd className="font-mono text-sm font-semibold tabular-nums text-slate-900">{d.value}%</dd>
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{d.label}</dt>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-5 space-y-3 border-t border-dashed border-slate-200 pt-4">
-          {SECTIONS.map((s) => (
-            <div key={s.theme}>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-800">
-                {s.theme}
-              </p>
-              <p className="mt-1 text-pretty text-[13px] leading-relaxed text-slate-600">{s.line}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between border-t border-dashed border-slate-200 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-        <span className="text-slate-800">13/13 verified</span>
-        <span>0 hallucinations</span>
-      </div>
-    </>
-  );
-}
-
-export function DispatchCard() {
-  const [cut, setCut] = useState(0);
-  const [spent, setSpent] = useState(false);
-  const wrap = useRef<HTMLDivElement | null>(null);
-  const offcut = useRef<HTMLDivElement | null>(null);
-  const raf = useRef(0);
-  const reduced = useRef(false);
+  const cutsRef = useRef(0);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    reduced.current = mq.matches;
-    const onChange = (e: MediaQueryListEvent) => {
-      reduced.current = e.matches;
+    const el = host.current;
+    if (!el) return;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
+    el.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10);
+    camera.position.z = 4;
+    scene.add(new THREE.AmbientLight(0xffffff, 2.1));
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(0.4, 0.8, 3);
+    scene.add(key);
+
+    const texture = makeRollTexture();
+    const build = () => {
+      const s = new PaperSheet({
+        width: 2.4,
+        height: 2.72,
+        texture,
+        gravity: GRAVITY[variant],
+      });
+      if (BOW[variant] > 0) {
+        const attr = s.geometry.getAttribute("position") as THREE.BufferAttribute;
+        for (let i = 0; i < attr.count; i++) {
+          const x = attr.getX(i);
+          attr.setZ(i, Math.cos((x / 2.4) * Math.PI) * BOW[variant]);
+        }
+        attr.needsUpdate = true;
+        s.geometry.computeVertexNormals();
+      }
+      return s;
     };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+
+    let sheet = build();
+    scene.add(sheet.mesh);
+
+    const resize = () => {
+      const w = el.clientWidth || 440;
+      const h = el.clientHeight || 500;
+      renderer.setSize(w, h, false);
+      const aspect = w / h;
+      const halfH = 1.52;
+      camera.top = halfH;
+      camera.bottom = -halfH;
+      camera.left = -halfH * aspect;
+      camera.right = halfH * aspect;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+
+    api.current = {
+      cut: (at) => sheet.tear(at, Math.random() * 1000),
+      reset: () => {
+        scene.remove(sheet.mesh);
+        sheet.dispose();
+        sheet = build();
+        scene.add(sheet.mesh);
+      },
+    };
+
+    let raf = 0;
+    const frame = () => {
+      sheet.step();
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      sheet.dispose();
+      texture.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
+      api.current = null;
+    };
+  }, [variant, nonce]);
+
+  useEffect(
+    () => () => {
+      timers.current.forEach((t) => window.clearTimeout(t));
+    },
+    [],
+  );
+
+  const strike = useCallback((at: number) => {
+    if (busy.current) return;
+    if (!api.current?.cut(at)) return;
+
+    const next = cutsRef.current + 1;
+    cutsRef.current = next;
+    setCuts(next);
+    if (next < CUTS) return;
+
+    busy.current = true;
+    setPhase("fall");
+    timers.current.push(
+      window.setTimeout(() => {
+        setPhase("roll");
+        api.current?.reset();
+      }, FALL_MS),
+    );
+    timers.current.push(
+      window.setTimeout(() => {
+        cutsRef.current = 0;
+        setCuts(0);
+        setPhase("cut");
+        busy.current = false;
+      }, FALL_MS + ROLL_MS),
+    );
   }, []);
 
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
-
-  const drop = (node: HTMLDivElement | null) => {
-    if (!node || reduced.current) return;
-
-    cancelAnimationFrame(raf.current);
-    let x = 0;
-    let vx = 0;
-    let y = 0;
-    let vy = 0;
-    let angle = 0;
-    let spin = 0;
-    let last = performance.now();
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-
-      // The offcut is nudged away from the blade, then gravity takes it.
-      vx += 700 * dt;
-      vx *= DAMPING;
-      x += vx * dt;
-
-      vy += GRAVITY * dt;
-      y += vy * dt;
-
-      spin += Math.sin(now / 90) * FLUTTER * dt * 0.4;
-      spin *= DAMPING;
-      angle += spin * dt * SPIN;
-
-      node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
-      node.style.opacity = String(Math.max(0, 1 - y / FADE_DISTANCE));
-
-      if (y < KILL_DISTANCE) {
-        raf.current = requestAnimationFrame(tick);
-      } else {
-        node.style.display = "none";
-        raf.current = 0;
-      }
-    };
-
-    raf.current = requestAnimationFrame(tick);
-  };
-
-  const cutAt = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (spent || !wrap.current) return;
-    const rect = wrap.current.getBoundingClientRect();
-    const target = clamp((event.clientX - rect.left) / rect.width, MIN_CUT, MAX_CUT);
-    setSpent(true);
-
-    const node = offcut.current;
-    if (reduced.current) {
-      // No travel: the cut is simply made and the offcut is gone.
-      setCut(target);
-      if (node) node.style.display = "none";
-      return;
-    }
-
-    const from = cut;
-    const begin = performance.now();
-    const step = (now: number) => {
-      const t = Math.min((now - begin) / CUT_MS, 1);
-      // ease-out: the blade starts fast and settles into the cut.
-      const eased = 1 - Math.pow(1 - t, 3);
-      setCut(from + (target - from) * eased);
-      if (t < 1) {
-        raf.current = requestAnimationFrame(step);
-      } else {
-        raf.current = 0;
-        drop(node);
-      }
-    };
-    raf.current = requestAnimationFrame(step);
-  };
+  // The sheet is full height while it is being cut. Only the last cut rolls it
+  // down to nothing, then the fresh roll rises back.
+  const rollScale = phase === "fall" ? 0 : 1;
 
   return (
-    <div
-      ref={wrap}
-      onClick={cutAt}
-      className="relative w-full max-w-[440px] cursor-crosshair select-none"
-    >
-      <figure
-        className="relative w-full bg-white pb-1.5 shadow-card"
-        style={{ clipPath: sheetClip(cut) }}
-      >
-        <Roll />
-      </figure>
-
-      {/* The offcut: the same sheet, clipped to the left of the blade. */}
+    <div className="w-full max-w-[440px]">
       <div
-        ref={offcut}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-white shadow-card"
-        style={{ clipPath: offcutClip(cut), transformOrigin: "left center" }}
+        className="relative h-[500px] w-full"
+        style={{
+          transformOrigin: "bottom center",
+          transform: `scaleY(${rollScale})`,
+          transition:
+            phase === "cut"
+              ? "none"
+              : `transform ${ROLL_MS}ms cubic-bezier(0.32, 0.72, 0, 1)`,
+        }}
       >
-        <Roll />
-      </div>
-
-      {/* The blade, drawn only while the cut is being made. */}
-      {spent && cut < MAX_CUT && (
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 w-px bg-slate-300"
-          style={{ left: `${cut * 100}%` }}
+          ref={host}
+          role="button"
+          tabIndex={0}
+          aria-label={`Cut the sheet, ${CUTS - cuts} cuts left`}
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            strike(clamp((e.clientY - r.top) / r.height, 0.08, 0.94));
+          }}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            strike(0.5);
+          }}
+          className="h-full w-full cursor-crosshair select-none"
         />
-      )}
+      </div>
+      <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-widest text-slate-400">
+        {cuts} / {CUTS} cuts
+      </p>
     </div>
   );
 }
 
-export default function TearPage() {
+export default function CutPage() {
+  const [nonce, setNonce] = useState(0);
+  const picker = useRef<HTMLElement | null>(null);
+  const highlight = useRef<HTMLSpanElement | null>(null);
+  const [current, setCurrent] = useState(() => {
+    const v = parseInt(
+      typeof window === "undefined"
+        ? "1"
+        : new URLSearchParams(window.location.search).get("v") ?? "1",
+      10,
+    );
+    return v >= 1 && v <= VARIANTS.length ? v - 1 : 0;
+  });
+
+  const move = useCallback(() => {
+    const el = picker.current?.querySelectorAll<HTMLButtonElement>(
+      ".proto-picker-item:not(.proto-picker-replay)",
+    )[current];
+    const hl = highlight.current;
+    if (!el || !hl) return;
+    hl.style.width = `${el.offsetWidth}px`;
+    hl.style.transform = `translateX(${el.offsetLeft}px)`;
+  }, [current]);
+
+  useEffect(() => {
+    move();
+    const url = new URL(location.href);
+    url.searchParams.set("v", String(current + 1));
+    history.replaceState(null, "", url);
+  }, [current, move]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= VARIANTS.length) setCurrent(n - 1);
+      else if (e.key === "ArrowRight") setCurrent((c) => (c + 1) % VARIANTS.length);
+      else if (e.key === "ArrowLeft")
+        setCurrent((c) => (c - 1 + VARIANTS.length) % VARIANTS.length);
+      else if (e.key === "r" || e.key === "R") setNonce((n) => n + 1);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", move);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", move);
+    };
+  }, [move]);
+
+  useEffect(() => {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => picker.current?.setAttribute("data-ready", "")),
+    );
+  }, []);
+
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-6 pb-28">
-      <DispatchCard />
+    <main className="flex min-h-screen w-full flex-col items-center justify-center gap-8 px-6 pb-28">
+      <CutStage key={`${current}-${nonce}`} variant={current as Variant} nonce={nonce} />
+
+      <nav ref={picker} className="proto-picker" aria-label="Prototype variants">
+        <span ref={highlight} className="proto-picker-highlight" aria-hidden="true" />
+        {VARIANTS.map((v, i) => (
+          <button
+            key={v.name}
+            type="button"
+            className="proto-picker-item"
+            data-active={i === current ? "" : undefined}
+            aria-current={i === current ? "true" : undefined}
+            onClick={() => setCurrent(i)}
+          >
+            {v.name}
+          </button>
+        ))}
+        <span className="proto-picker-divider" aria-hidden="true" />
+        <button
+          type="button"
+          className="proto-picker-item proto-picker-replay"
+          aria-label="Replay animation (R)"
+          onClick={() => setNonce((n) => n + 1)}
+        >
+          ↻
+        </button>
+      </nav>
+      <p className="max-w-[440px] text-center font-mono text-[10px] uppercase tracking-widest text-slate-400">
+        {VARIANTS[current].note}
+      </p>
     </main>
   );
 }
