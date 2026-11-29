@@ -18,7 +18,7 @@ export function ThesisSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         {/* Header Section */}
         <div className="mb-20 max-w-3xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-violet-100 bg-white p-1 shadow-sm">
+          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-slate-200 bg-white p-1 shadow-sm">
             <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">
               Academic Research
             </span>
@@ -41,10 +41,9 @@ export function ThesisSection() {
           <div className="space-y-6">
 
             {/* Research Focus Card */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
+            <Card className="group relative overflow-hidden p-6 bg-white border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
               <div className="relative flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-brand-from group-hover:bg-violet-600 group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 group-hover:bg-brand-from group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <div className="space-y-2">
@@ -57,8 +56,7 @@ export function ThesisSection() {
             </Card>
 
             {/* Novelty Card */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
+            <Card className="group relative overflow-hidden p-6 bg-white border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
               <div className="relative flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-200 ease-out motion-reduce:transition-none">
                   <Sparkles className="h-6 w-6" />
@@ -73,8 +71,7 @@ export function ThesisSection() {
             </Card>
 
             {/* Contributions List */}
-            <Card className="group relative overflow-hidden p-6 bg-white/60 backdrop-blur-sm border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out motion-reduce:transition-none motion-reduce:group-hover:opacity-100" />
+            <Card className="group relative overflow-hidden p-6 bg-white border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] transition-[box-shadow] duration-200 ease-out motion-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0">
               <div className="relative space-y-4">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
@@ -114,8 +111,8 @@ export function ThesisSection() {
                 {/* Flow Chart Visualization */}
                 <div className="flex flex-col items-center space-y-4">
                   {/* Node 1: Orchestrator */}
-                  <div className="w-full p-3 rounded-lg border border-violet-200 bg-violet-50 text-center shadow-sm relative group cursor-default hover:border-brand-to/40 transition-colors">
-                    <span className="text-xs font-bold text-violet-700 uppercase tracking-wide">1. Query Orchestrator</span>
+                  <div className="w-full p-3 rounded-lg border border-slate-200 bg-slate-50 text-center shadow-sm relative group cursor-default hover:border-brand-to/40 transition-colors">
+                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">1. Query Orchestrator</span>
                     <div className="absolute left-1/2 -bottom-4 w-px h-4 bg-slate-300 transform -translate-x-1/2"></div>
                     <div className="absolute left-1/2 -bottom-4 text-slate-500 transform -translate-x-1/2 translate-y-1"><ArrowDown className="h-3 w-3" /></div>
                   </div>
@@ -176,7 +173,7 @@ export function ThesisSection() {
           <p className="text-sm text-slate-600 mb-4 font-medium">
             Advancing the field of Automated Social Listening
           </p>
-          <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 backdrop-blur px-5 py-2 text-xs font-mono font-semibold text-brand-from shadow-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:scale-105 cursor-default motion-reduce:transition-none motion-reduce:hover:scale-100">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-mono font-semibold text-brand-from shadow-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:scale-105 cursor-default motion-reduce:transition-none motion-reduce:hover:scale-100">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
