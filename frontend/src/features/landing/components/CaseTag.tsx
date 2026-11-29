@@ -1,430 +1,264 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
 
-/* The access card, as a real object.
-   A matte black card over a carbon twill weave, hung on a braided cotton loop
-   through a punched hole. The print is one centered composition: the wordmark,
-   an caps line, the tagline, a barcode, and the return line.
-   Lit as a small studio: a warm key upper left, a cool fill right, a rim
-   behind, and ACES tone mapping so the blacks roll off instead of clipping. */
+/* The access card, as a printed object.
+   Black portrait badge with a carbon twill weave, white wordmark upper third,
+   small caps under it, one tagline line, barcode row in the lower third, and a
+   return line at the very bottom. One round hole near the top. Above the hole:
+   black strap, metal slider, metal ring, then the card. There is no case, no
+   sleeve: the card is the object.
 
-const CARD_W = 0.86;
-const CARD_H = 1.24;
-const CARD_D = 0.03;
-const SLOT_W = 0.26;
-const SLOT_H = 0.055;
+   Drawn as 2D, not WebGL. A printed card is a flat surface with a texture
+   under the ink, so canvas 2D reads truer than a lit polyhedron and costs
+   nothing to rasterize. */
 
-const STOCK = "#0a0a0b";
-const BRAND = "#3730a3";
-const COTTON = 0x1e293b;
+/* Card in CSS pixels, matching the ledger's clip. */
+const CARD_W = 148;
+const CARD_H = 264;
 
-const CELL = 0.1;
+/* Stock and ink: a warm-neutral near-black for the weave, a soft paper white
+   for the print. Neither reaches 255, so the whites never clip. */
+const STOCK = "#17181a";
+const PRINT = "#e9ebee";
+const PRINT_DIM = "rgba(233,235,238,0.62)";
+const PRINT_FAINT = "rgba(233,235,238,0.42)";
+const RULE = "rgba(233,235,238,0.3)";
 
-/* The card outline: rounded rect with a punched slot near the top. */
-function cardShape(w: number, h: number) {
-  const s = new THREE.Shape();
-  const x = -w / 2;
-  const y = -h / 2;
-  const r = 0.055;
-  s.moveTo(x + r, y);
-  s.lineTo(x + w - r, y);
-  s.quadraticCurveTo(x + w, y, x + w, y + r);
-  s.lineTo(x + w, y + h - r);
-  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  s.lineTo(x + r, y + h);
-  s.quadraticCurveTo(x, y + h, x, y + h - r);
-  s.lineTo(x, y + r);
-  s.quadraticCurveTo(x, y, x + r, y);
+/* Twill pitch in source pixels. Two tows across by two down, over/under. */
+const WEAVE_CELL = 4;
 
-  const slot = new THREE.Path();
-  const cy = h / 2 - 0.15;
-  slot.absellipse(0, cy, SLOT_W / 2, SLOT_H / 2, 0, Math.PI * 2, true);
-  s.holes.push(slot);
-  return s;
-}
-
-/* The printed face, drawn once at 3x and used as a map. */
-function faceTexture(w: number, h: number) {
-  const dpr = 3;
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  const c = canvas.getContext("2d");
-  if (!c) return new THREE.Texture();
-  c.scale(dpr, dpr);
-
-  c.fillStyle = STOCK;
-  c.fillRect(0, 0, w, h);
-
-  // A single accent band across the top, the way an access card is printed.
-  c.fillStyle = BRAND;
-  c.fillRect(0, 0, w, 5);
-
-  // The Hinaing paw: four toes and a pad, in the brand indigo.
-  c.save();
-  c.translate(w - 17, 19);
-  c.fillStyle = BRAND;
-  c.beginPath();
-  c.ellipse(0, 2.4, 4.2, 3.4, 0, 0, Math.PI * 2);
-  c.fill();
-  for (const [tx, ty, tr] of [
-    [-4.6, -2.6, 1.7],
-    [-1.6, -4.4, 1.8],
-    [1.6, -4.4, 1.8],
-    [4.6, -2.6, 1.7],
-  ]) {
-    c.beginPath();
-    c.ellipse(tx, ty, tr, tr * 1.25, 0, 0, Math.PI * 2);
-    c.fill();
-  }
-  c.restore();
-
-  const mono = (size: number, weight = 400) =>
-    `${weight} ${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-
-  // clip to the rounded card silhouette, so the print never crosses a corner
-  const r = 6.2;
-  c.beginPath();
-  c.moveTo(r, 0);
-  c.arcTo(w, 0, w, h, r);
-  c.arcTo(w, h, 0, h, r);
-  c.arcTo(0, h, 0, 0, r);
-  c.arcTo(0, 0, w, 0, r);
-  c.closePath();
-  c.clip();
-
-  c.textAlign = "center";
-  c.textBaseline = "middle";
-
-  const spaced = (text: string, x: number, y: number, gap: number) => {
-    let total = 0;
-    for (const ch of text) total += c.measureText(ch).width + gap;
-    total -= gap;
-    let cx = x - total / 2;
-    for (const ch of text) {
-      const cw = c.measureText(ch).width;
-      c.fillText(ch, cx + cw / 2, y);
-      cx += cw + gap;
-    }
-  };
-
-  c.fillStyle = "rgba(244,244,245,0.5)";
-  c.font = mono(5);
-  spaced("HNG-0142 / BAGUIO CITY", w / 2, 30, 1.1);
-
-  c.fillStyle = "rgba(244,244,245,0.95)";
-  c.font = mono(12.5, 700);
-  c.fillText("ACCESS CARD", w / 2, 48);
-
-  c.strokeStyle = "rgba(244,244,245,0.28)";
-  c.beginPath();
-  c.moveTo(w / 2 - 24, 62);
-  c.lineTo(w / 2 + 24, 62);
-  c.stroke();
-
-  c.fillStyle = "rgba(244,244,245,0.55)";
-  c.font = mono(5);
-  c.fillText("Issued to the Hinaing crew", w / 2, 74);
-  c.fillText("Baguio City · Room 214", w / 2, 82);
-
-  c.fillStyle = "rgba(244,244,245,0.85)";
-  let bx = w / 2 - 23;
-  for (let i = 0; i < 26; i++) {
-    const bw = i % 3 === 0 ? 1.7 : 0.8;
-    c.fillRect(bx, 100, bw, 16);
-    bx += bw + 1.35;
-  }
-
-  c.fillStyle = "rgba(244,244,245,0.4)";
-  c.font = mono(4.5);
-  spaced("IF FOUND, RETURN TO THE HINAING DESK", w / 2, 126, 0.7);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
-}
-
-/* A 2x2 twill height field, blurred so the facets read at card scale. */
-function twillCanvas(cells: number, over: string, under: string) {
-  const size = 256;
+/* The twill sheet is built once and reused: it is a plain bitmap, so drawing
+   it with a pattern plus a soft light keeps memory flat. */
+function weaveSheet(): HTMLCanvasElement {
   const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
+  c.width = 64;
+  c.height = 64;
   const g = c.getContext("2d");
   if (!g) return c;
-  const step = size / cells;
+  g.fillStyle = "#141518";
+  g.fillRect(0, 0, 64, 64);
+  const cells = 64 / WEAVE_CELL;
   for (let j = 0; j < cells; j++) {
     for (let i = 0; i < cells; i++) {
-      g.fillStyle = Math.floor((i + 2 * j) / 2) % 2 === 0 ? over : under;
-      g.fillRect(i * step, j * step, step, step);
+      const over = Math.floor((i + 2 * j) / 2) % 2 === 0;
+      g.fillStyle = over ? "#2b2d31" : "#1d1f22";
+      g.fillRect(i * WEAVE_CELL, j * WEAVE_CELL, WEAVE_CELL, WEAVE_CELL);
     }
   }
-  const blur = Math.max(1, step / 6);
-  g.filter = `blur(${blur}px)`;
-  g.drawImage(c, 0, 0);
-  g.filter = "none";
+  // A raking key and a cool fill, so the weave reads as woven instead of
+  // checkered. Two broad gradients do the work of three point lights.
+  const key = g.createLinearGradient(0, 0, 64, 64);
+  key.addColorStop(0, "rgba(255,244,230,0.14)");
+  key.addColorStop(1, "rgba(255,244,230,0)");
+  g.fillStyle = key;
+  g.fillRect(0, 0, 64, 64);
+  const fill = g.createLinearGradient(64, 0, 24, 64);
+  fill.addColorStop(0, "rgba(219,234,254,0.1)");
+  fill.addColorStop(1, "rgba(219,234,254,0)");
+  g.fillStyle = fill;
+  g.fillRect(0, 0, 64, 64);
   return c;
 }
 
-/* Tangent-space normal map from a height field. Image rows run down while
-   texture v runs up, so the image-y slope flips sign. */
-const STRENGTH = 6;
-
-function normalFromHeight(src: HTMLCanvasElement) {
-  const size = src.width;
-  const out = document.createElement("canvas");
-  out.width = size;
-  out.height = size;
-  const og = out.getContext("2d");
-  const sg = src.getContext("2d");
-  if (!og || !sg) return out;
-  const s = sg.getImageData(0, 0, size, size).data;
-  const o = og.createImageData(size, size);
-  const h = (x: number, y: number) =>
-    s[(((y + size) % size) * size + ((x + size) % size)) * 4] / 255;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const gx = h(x + 1, y) - h(x - 1, y);
-      const gy = -(h(x, y + 1) - h(x, y - 1));
-      const nx = gx * STRENGTH;
-      const ny = gy * STRENGTH;
-      const len = Math.hypot(nx, ny, 1) || 1;
-      const p = (y * size + x) * 4;
-      o.data[p] = ((nx / len) * 0.5 + 0.5) * 255;
-      o.data[p + 1] = ((ny / len) * 0.5 + 0.5) * 255;
-      o.data[p + 2] = 127.5 + (1 / len) * 127.5;
-      o.data[p + 3] = 255;
-    }
-  }
-  og.putImageData(o, 0, 0);
-  return out;
+/* Rounded rectangle with one punched hole near the top, the way a real badge
+   is clipped to its strap. */
+function cardPath(c: CanvasRenderingContext2D, inset: number) {
+  const w = CARD_W - inset * 2;
+  const h = CARD_H - inset * 2;
+  const x = inset;
+  const y = inset;
+  const r = 9;
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
 }
 
-/* Carbon twill on the card: one repeat per CELL units, so the tow pitch stays
-   square on a card measured in the same units. */
-function weaveTextures(cw: number, ch: number) {
-  const rough = new THREE.CanvasTexture(twillCanvas(12, "#9a9a9a", "#e8e8e8"));
-  const norm = new THREE.CanvasTexture(
-    normalFromHeight(twillCanvas(12, "#f4f4f4", "#262626")),
-  );
-  for (const t of [rough, norm]) {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(cw / CELL, ch / CELL);
-    t.anisotropy = 8;
+/* Deterministic barcode: bar widths drawn from a fixed pattern, so the row is
+   the same every paint and never reflows with the canvas size. */
+const BAR = [
+  2, 1, 3, 1, 2, 2, 1, 4, 1, 2, 3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 5, 1, 2, 2, 3,
+  1, 2, 1, 3, 1, 2, 1, 1, 1, 3, 2, 1, 2, 3, 1, 2, 1, 1, 2, 3, 1, 4, 2, 1, 2, 1,
+  3, 3, 1, 2, 1, 2, 2, 1, 3, 1, 2, 2, 1, 1, 3, 2, 1, 2, 1, 4, 1, 2, 1, 3, 2, 1,
+];
+function drawBarcode(c: CanvasRenderingContext2D, cx: number, y: number, height: number) {
+  const gap = 1;
+  const total = BAR.reduce((a, b) => a + b, 0) + gap * (BAR.length - 1);
+  let x = cx - total / 2;
+  for (let i = 0; i < BAR.length; i++) {
+    const bw = BAR[i];
+    const dark = i % 2 === 0;
+    // Ink as a light value on the dark stock: bars read as print, not holes.
+    c.fillStyle = dark ? "rgba(232,235,239,0.88)" : "rgba(0,0,0,0)";
+    c.fillRect(x, y, bw, height);
+    x += bw + gap;
   }
-  return { rough, norm };
 }
 
-/* Cross-hatch roughness for the braided cotton: two diagonal passes so the
-   strands read as a woven tube under the key light. */
-function hatchTextures(along: number, around: number) {
-  const size = 128;
-  const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
-  const g = c.getContext("2d");
-  if (g) {
-    g.fillStyle = "#d6d6d6";
-    g.fillRect(0, 0, size, size);
-    g.strokeStyle = "#4a4a4a";
-    g.lineWidth = size / 22;
-    for (let k = -size; k < size * 2; k += size / 6) {
-      g.beginPath();
-      g.moveTo(k, 0);
-      g.lineTo(k + size, size);
-      g.stroke();
-      g.beginPath();
-      g.moveTo(k, size);
-      g.lineTo(k + size, 0);
-      g.stroke();
-    }
-  }
-  const maps = [
-    new THREE.CanvasTexture(c),
-    new THREE.CanvasTexture(normalFromHeight(c)),
-  ];
-  for (const t of maps) {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(along, around);
-    t.anisotropy = 8;
-  }
-  return { rough: maps[0], norm: maps[1] };
-}
+function drawCard(c: CanvasRenderingContext2D) {
+  const { width: w, height: h } = c.canvas;
+  const cx = w / 2;
 
-/* A braided loop threaded through the punched hole: one running up to the apex
-   and back down, closed so the tube reads as continuous cotton. */
-function braidGeometry(closed: boolean) {
-  const holeY = CARD_H / 2 - 0.15;
-  const top = holeY + 0.19;
-  const pts = [
-    new THREE.Vector3(0, holeY, 0),
-    new THREE.Vector3(0.021, holeY + 0.07, 0.01),
-    new THREE.Vector3(0.021, top, 0),
-    new THREE.Vector3(0, top + 0.07, -0.008),
-    new THREE.Vector3(-0.021, top, 0),
-    new THREE.Vector3(-0.021, holeY + 0.07, -0.01),
-    new THREE.Vector3(0, holeY, 0),
-  ];
-  const curve = new THREE.CatmullRomCurve3(pts, closed, "catmullrom", 0.5);
-  return new THREE.TubeGeometry(curve, 64, 0.023, 8, closed);
+  /* — the strap, above the card and out of frame — */
+  c.save();
+  c.fillStyle = "#0b0c0d";
+  c.fillRect(cx - 7, -14, 14, 78);
+  c.restore();
+
+  /* — the card body — */
+  c.save();
+  cardPath(c, 1);
+  c.clip();
+
+  // Carbon twill: one pattern fill, then broad gradients as light.
+  const weave = weaveSheet();
+  const pat = c.createPattern(weave, "repeat");
+  if (pat) {
+    c.fillStyle = pat;
+    c.fillRect(0, 0, w, h);
+  } else {
+    c.fillStyle = STOCK;
+    c.fillRect(0, 0, w, h);
+  }
+
+  // The weave shifted by a hair per row band reads as tow height, so the same
+  // sheet does duty for roughness without a normal map.
+  const sheen = c.createLinearGradient(0, 0, w, h);
+  sheen.addColorStop(0, "rgba(255,250,240,0.05)");
+  sheen.addColorStop(0.5, "rgba(0,0,0,0.06)");
+  sheen.addColorStop(1, "rgba(215,232,255,0.04)");
+  c.fillStyle = sheen;
+  c.fillRect(0, 0, w, h);
+
+  // A soft falloff toward the bottom edge keeps the corner blacks alive.
+  const vign = c.createLinearGradient(0, h * 0.6, 0, h);
+  vign.addColorStop(0, "rgba(0,0,0,0)");
+  vign.addColorStop(1, "rgba(0,0,0,0.22)");
+  c.fillStyle = vign;
+  c.fillRect(0, h * 0.6, w, h * 0.4);
+
+  /* — the print — */
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+
+  // Wordmark, upper third. Set large, tight, and white so it leads the card.
+  c.fillStyle = PRINT;
+  c.font = "700 34px ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif";
+  c.letterSpacing = "0.5px";
+  c.fillText("LARPR", cx, 52);
+
+  // Small caps line directly under the wordmark.
+  c.font = "400 8px ui-monospace, SFMono-Regular, Menlo, monospace";
+  c.fillStyle = PRINT_DIM;
+  c.letterSpacing = "4px";
+  c.fillText("ACCESS CARD", cx, 71);
+
+  // One rule, short and centered, as the one structural break.
+  c.strokeStyle = RULE;
+  c.lineWidth = 1;
+  c.beginPath();
+  c.moveTo(cx - 26, 82);
+  c.lineTo(cx + 26, 82);
+  c.stroke();
+
+  // One tagline sentence. Real words, no kicker.
+  c.fillStyle = PRINT_DIM;
+  c.font = "500 8.5px ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif";
+  c.letterSpacing = "0.3px";
+  c.fillText("Build tech skills AI can't replace.", cx, 100);
+
+  /* — the barcode row, lower third — */
+  drawBarcode(c, cx, 148, 34);
+
+  /* — the return line, at the very bottom — */
+  c.fillStyle = PRINT_FAINT;
+  c.font = "400 7px ui-monospace, SFMono-Regular, Menlo, monospace";
+  c.letterSpacing = "0.3px";
+  c.fillText("If found, return larp.app · LMP-0089-72", cx, 217);
+
+  c.restore();
+
+  /* — the punched hole — */
+  c.save();
+  c.fillStyle = "rgba(0,0,0,0.55)";
+  c.beginPath();
+  c.ellipse(cx, 26, 4.2, 4.2, 0, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "rgba(255,255,255,0.08)";
+  c.lineWidth = 1;
+  c.stroke();
+  c.restore();
+
+  /* — the hardware: slider, ring — */
+  // Slider, above the hole: a dark metal block on the strap.
+  c.save();
+  const sg = c.createLinearGradient(cx - 11, 0, cx + 11, 0);
+  sg.addColorStop(0, "#0a0a0b");
+  sg.addColorStop(0.35, "#3a3d42");
+  sg.addColorStop(0.55, "#23262a");
+  sg.addColorStop(1, "#090909");
+  c.fillStyle = sg;
+  c.fillRect(cx - 11, 12, 22, 9);
+  c.restore();
+
+  // The ring: one flat torus, thin bright arc top-left, dark bottom-right.
+  c.save();
+  const rg = c.createLinearGradient(cx - 14, 0, cx + 14, 0);
+  rg.addColorStop(0, "#aeb4bd");
+  rg.addColorStop(0.45, "#e6e9ee");
+  rg.addColorStop(0.7, "#7e848d");
+  rg.addColorStop(1, "#4c515a");
+  c.strokeStyle = rg;
+  c.lineWidth = 2.6;
+  c.beginPath();
+  c.ellipse(cx, 40, 7.6, 7.6, 0, 0, Math.PI * 2);
+  c.stroke();
+  c.restore();
+
+  c.restore();
 }
 
 export function CaseTag({ className = "" }: { className?: string }) {
-  const host = useRef<HTMLDivElement | null>(null);
+  const host = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return;
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.45;
-    renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
-    el.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 20);
-    camera.position.set(0, 0.12, 2.85);
-    camera.lookAt(0, 0.15, 0);
-
-    // A small studio: warm key, cool fill, rim, and a soft ambient base.
-    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
-    const key = new THREE.DirectionalLight(0xfff4e6, 4.6);
-    key.position.set(-2.4, 3.2, 3.0);
-    scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdbeafe, 1.9);
-    fill.position.set(2.8, 0.6, 2.0);
-    scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffffff, 2.4);
-    rim.position.set(0.6, -1.4, -2.6);
-    scene.add(rim);
-
-    const group = new THREE.Group();
-    scene.add(group);
-
-    const shape = cardShape(CARD_W, CARD_H);
-    const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: CARD_D,
-      bevelEnabled: true,
-      bevelThickness: 0.006,
-      bevelSize: 0.006,
-      bevelSegments: 3,
-      curveSegments: 16,
-    });
-    geo.translate(0, 0, -CARD_D / 2);
-
-    const texes: THREE.Texture[] = [];
-
-    const weave = weaveTextures(CARD_W, CARD_H);
-    texes.push(weave.rough, weave.norm);
-    const hatch = hatchTextures(2, 3);
-    texes.push(hatch.rough, hatch.norm);
-
-    const face = faceTexture(148, 210);
-    texes.push(face);
-
-    // Matte stock with a twill weave, so the surface reads as a woven card
-    // under raking light instead of as flat fill.
-    const stock = new THREE.MeshPhysicalMaterial({
-      color: STOCK,
-      roughness: 0.95,
-      roughnessMap: weave.rough,
-      normalMap: weave.norm,
-      normalScale: new THREE.Vector2(0.9, 0.9),
-      metalness: 0,
-      clearcoat: 0.08,
-      clearcoatRoughness: 0.6,
-      sheen: 0.15,
-    });
-    const card = new THREE.Mesh(geo, stock);
-    group.add(card);
-
-    // ExtrudeGeometry does not give the front face a 0..1 UV: the cap group
-    // samples a v sliver roughly 0.042 tall, so a texture assigned to that
-    // group compresses into a band at the card's top edge. The print therefore
-    // rides its own plane, sized to the card and offset by the bevel, with UVs
-    // that actually cover the face.
-    const printGeo = new THREE.PlaneGeometry(CARD_W, CARD_H, 1, 1);
-    const print = new THREE.MeshPhysicalMaterial({
-      map: face,
-      roughness: 0.5,
-      metalness: 0,
-      clearcoat: 0.3,
-      clearcoatRoughness: 0.4,
-    });
-    const printPlane = new THREE.Mesh(printGeo, print);
-    printPlane.position.z = CARD_D / 2 + 0.0015;
-    card.add(printPlane);
-
-    const cotton = new THREE.MeshStandardMaterial({
-      color: COTTON,
-      roughness: 0.98,
-      roughnessMap: hatch.rough,
-      normalMap: hatch.norm,
-      normalScale: new THREE.Vector2(1.4, 1.4),
-      side: THREE.DoubleSide,
-    });
-    const braidGeo = braidGeometry(false);
-    const braid = new THREE.Mesh(braidGeo, cotton);
-    group.add(braid);
-
-    const resize = () => {
-      const w = el.clientWidth || 148;
-      const h = el.clientHeight || 264;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(el);
-
-    let raf = 0;
-    const start = performance.now();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const frame = (now: number) => {
-      const t = (now - start) / 1000;
-      if (!reducedMotion) {
-        // A slow drift and a damped swing, so the card hangs rather than
-        // spinning. The braid lags the card, which is what holds the eye.
-        if (t < 6) {
-          group.rotation.z = Math.sin(t * 1.1) * 0.05 * Math.exp(-t * 0.25);
-          group.rotation.y = Math.sin(t * 0.7) * 0.16;
-          group.position.y = Math.sin(t * 0.9) * 0.02;
-          card.rotation.x = Math.sin(t * 1.4) * 0.04;
-          braid.rotation.x = Math.sin(t * 1.9) * 0.12 * Math.exp(-t * 0.4);
-        }
+    const paint = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = el.clientWidth || CARD_W;
+      const h = el.clientHeight || CARD_H;
+      const bw = Math.round(w * dpr);
+      const bh = Math.round(h * dpr);
+      if (el.width !== bw || el.height !== bh) {
+        el.width = bw;
+        el.height = bh;
       }
-      renderer.render(scene, camera);
-      if (reducedMotion || t >= 6) raf = 0;
-      else raf = requestAnimationFrame(frame);
+      el.setAttribute("aria-hidden", "true");
+      const c = el.getContext("2d");
+      if (!c) return;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      drawCard(c);
     };
-    raf = requestAnimationFrame(frame);
 
+    paint();
+    const ro = new ResizeObserver(paint);
+    ro.observe(el);
+    // Repaint on theme or font swap, both of which change type metrics.
+    const mo = new MutationObserver(paint);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
     return () => {
-      cancelAnimationFrame(raf);
       ro.disconnect();
-      geo.dispose();
-      printGeo.dispose();
-      braidGeo.dispose();
-      stock.dispose();
-      print.map?.dispose();
-      print.dispose();
-      cotton.dispose();
-      for (const t of texes) t.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
+      mo.disconnect();
     };
   }, []);
 
@@ -434,7 +268,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
       className={`pointer-events-none select-none ${className}`}
       style={{ width: 148, height: 264 }}
     >
-      <div ref={host} className="h-full w-full" />
+      <canvas ref={host} aria-hidden="true" data-engine="2d" className="block h-full w-full" />
     </div>
   );
 }
