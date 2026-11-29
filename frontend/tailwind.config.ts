@@ -37,7 +37,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-roboto)", "system-ui", "sans-serif"],
+        sans: ["var(--font-satoshi)", "system-ui", "sans-serif"],
         mono: ["var(--font-roboto-mono)", "SFMono-Regular", "monospace"],
       },
       boxShadow: {

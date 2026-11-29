@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-// Roboto and Roboto Mono are vendored under ./fonts/ and served through
-// next/font/local. next/font/google makes every cold build depend on a 200
-// response from Google that Turbopack can parse, which is the source of the
+// Satoshi is vendored under ./fonts/ and served through next/font/local.
+// next/font/google makes every cold build depend on a 200 response from
+// Google that Turbopack can parse, which is the source of the
 // "queries have exactly one entry" failure class (vercel/next.js#99114).
-const roboto = localFont({
-  src: "./fonts/roboto-var-latin.woff2",
-  weight: "300 700",
+const satoshi = localFont({
+  src: "./fonts/satoshi-var-latin.woff2",
+  weight: "300 900",
   style: "normal",
-  variable: "--font-roboto",
+  variable: "--font-satoshi",
   display: "swap",
   declarations: [
     {
@@ -48,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${roboto.variable} ${robotoMono.variable}`}>
+      <body className={`${satoshi.variable} ${robotoMono.variable}`}>
         {children}
       </body>
     </html>
