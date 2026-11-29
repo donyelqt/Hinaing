@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Signature } from "./Signature";
 
 const SEALS = [
   { src: "/baguio-city-seal.png", alt: "Seal of Baguio City", label: "Baguio City" },
@@ -95,6 +96,12 @@ export function PartnerBadges() {
           <p className="border-t border-slate-200 px-4 py-2.5 text-pretty text-[11px] text-slate-500 sm:px-5">
             {NOTE}
           </p>
+
+          {/* The signature sits on the ledger's own baseline, under the last
+              ruled row, the way a hand signs a docket. */}
+          <div className="border-t border-slate-200 px-4 py-3 sm:px-5">
+            <Signature />
+          </div>
         </div>
       </div>
     </section>
