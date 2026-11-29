@@ -24,8 +24,11 @@ export type SheetOptions = {
 
 type Link = { a: number; b: number; rest: number; active: boolean };
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
 export class PaperSheet {
   readonly mesh: THREE.Mesh;
+
   readonly geometry: THREE.BufferGeometry;
 
   private pos: THREE.Vector3[] = [];
@@ -131,10 +134,14 @@ export class PaperSheet {
 
   /** Cut one ragged line across the sheet at `at` (0 top, 1 bottom). */
   tear(at: number, seed: number) {
-    const row = Math.round(
-      Math.min(1, Math.max(0, at)) * this.rows,
+    // Clamp to the sheet still attached, so a click anywhere takes the next
+    // row instead of being refused. That is what makes three clicks empty it.
+    const row = Math.min(
+      this.rows - 1,
+      this.attachedRows - 1,
+      Math.max(1, Math.round(clamp01(at) * this.rows)),
     );
-    if (row <= 0 || row >= this.attachedRows) return false;
+    if (row <= 0) return false;
 
     // Every horizontal link on this row parts. The raggedness comes from
     // letting a few columns lag a row behind, so the edge is fibrous.
