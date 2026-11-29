@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 
 /* The tear edge repeats every 3% across the width, so it stays even whatever
    the card measures. 6px is the tooth depth. */
@@ -38,11 +37,6 @@ export function LivePreviewSection() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="grid gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center">
           <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
-              <Sparkles className="h-3 w-3" />
-              <span>Intelligent Analysis</span>
-            </div>
-
             <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl leading-tight">
               A briefing that feels like a colleague, <br className="hidden lg:block" />
               <span className="brand-gradient bg-clip-text text-transparent">not a dashboard.</span>
@@ -54,16 +48,6 @@ export function LivePreviewSection() {
               and focus areas you care about.
             </p>
 
-            <div className="flex flex-wrap gap-3 text-xs font-medium text-slate-500">
-              <span className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-blue-500" />
-                Sources: Facebook & Reddit
-              </span>
-              <span className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-slate-400" />
-                Window: last 48 hours
-              </span>
-            </div>
           </div>
 
           <div className="relative bg-white p-5 pb-1.5 shadow-card" style={{ clipPath: TEAR }}>
