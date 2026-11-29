@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import { Shield, CheckCircle, Award } from "lucide-react";
 
 export function PartnerBadges() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -106,51 +105,42 @@ export function PartnerBadges() {
             </p>
           </div>
         </div>
-        {/* TRL 7 Validation Badge - Medal Design */}
-        <div className="flex flex-col items-center w-full sm:w-auto">
-          {/* Medal Badge Container */}
-          <div className="group relative">
-            
-            {/* Main Badge - Vibrant blue background */}
-            <div className="relative flex items-center gap-2 sm:gap-3 rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-[2px] shadow-xl shadow-blue-600/30 w-full sm:w-auto">
-              {/* Inner content - lighter blue */}
-              <div className="flex items-center gap-2 sm:gap-3 rounded-[10px] bg-gradient-to-br from-blue-500 to-blue-700 px-3 sm:px-4 py-2 sm:py-3 w-full sm:w-auto">
-                {/* Shield Icon with white/cyan accent */}
-                <div className="relative flex-shrink-0">
-                  <div className="relative flex h-8 sm:h-10 w-8 sm:w-10 items-center justify-center rounded-lg bg-white shadow-lg shadow-blue-900/20">
-                    <Shield className="h-4 sm:h-5 w-4 sm:w-5 text-blue-600 fill-blue-100" aria-hidden="true" />
-                  </div>
-                  {/* Small check badge overlay */}
-                  <div className="absolute -bottom-1 -right-1 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-emerald-500 border-2 border-blue-600 shadow-sm">
-                    <CheckCircle className="h-2.5 sm:h-3 w-2.5 sm:w-3 text-white" />
-                  </div>
-                </div>
-                
-                {/* Text Content */}
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Validated and Evaluated</span>
-                    <span className="h-1 w-1 rounded-full bg-blue-300" />
-                    <span className="text-[10px] font-medium text-blue-200">System Architecture</span>
-                  </div>
-                  <span className="text-xs font-semibold text-white leading-tight">
-                    Former Senior Software Engineer at IBM
-                  </span>
-                  <span className="text-[10px] font-medium text-blue-200 leading-tight">
-                    US Based
-                  </span>
-                </div>
-                
-                {/* Award Icon - Hide on mobile */}
-                <div className="hidden sm:flex flex-shrink-0 pl-2 border-l border-blue-400/50">
-                  <Award className="h-5 w-5 text-cyan-300" />
-                </div>
+        {/* Validation card. Brushed metal plate, laser-etched IBM mark. */}
+        <div className="w-full sm:w-auto">
+          <div
+            className="relative aspect-[1.586/1] w-full overflow-hidden rounded-2xl p-4 text-slate-100 shadow-card sm:w-[300px] sm:p-5"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(115deg, #2b2f36 0 2px, #24282e 2px 4px)",
+            }}
+          >
+            <div
+              className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
+              aria-hidden="true"
+            />
+            <div className="relative flex h-full flex-col justify-between">
+              <div className="flex items-start justify-between gap-3">
+                <span className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.18em] text-slate-400">
+                  Validated and Evaluated
+                </span>
+                <Image
+                  src="/ibm.svg"
+                  alt="IBM"
+                  width={72}
+                  height={29}
+                  className="h-[18px] w-auto shrink-0 opacity-70 brightness-0 invert"
+                  priority
+                />
               </div>
-            </div>
-            
-            {/* Ribbon effect below badge */}
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex">
-              <div className="h-0 w-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-blue-600" />
+
+              <p className="text-pretty text-[13px] font-semibold leading-snug tracking-tight">
+                Former Senior Software Engineer at IBM
+              </p>
+
+              <div className="flex items-end justify-between font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
+                <span>System Architecture</span>
+                <span>US Based</span>
+              </div>
             </div>
           </div>
         </div>
