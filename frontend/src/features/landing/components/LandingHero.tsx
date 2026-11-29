@@ -89,12 +89,6 @@ export function LandingHero() {
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-16 xl:px-8">
         {/* Left Content */}
         <div className="flex flex-col justify-center space-y-6 lg:max-w-2xl z-10">
-          <div className="border-y-2 border-double border-slate-300 py-1.5">
-            <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-widest">
-              <span className="font-bold text-slate-700">Built for Baguio City teams</span>
-            </p>
-          </div>
-
           <div className="space-y-4">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl leading-[1.1]">
               Monitor public sentiment <br />
@@ -133,6 +127,7 @@ export function LandingHero() {
                 </dt>
               </div>
             </dl>
+
             <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-stretch">
               <div className="flex w-full flex-col gap-2.5 sm:w-[287px]">
                 <DataScientistBadge />
