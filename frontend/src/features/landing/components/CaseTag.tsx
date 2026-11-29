@@ -346,15 +346,25 @@ export function CaseTag({ className = "" }: { className?: string }) {
       clearcoatRoughness: 0.6,
       sheen: 0.15,
     });
+    const card = new THREE.Mesh(geo, stock);
+    group.add(card);
+
+    // ExtrudeGeometry does not give the front face a 0..1 UV: the cap group
+    // samples a v sliver roughly 0.042 tall, so a texture assigned to that
+    // group compresses into a band at the card's top edge. The print therefore
+    // rides its own plane, sized to the card and offset by the bevel, with UVs
+    // that actually cover the face.
+    const printGeo = new THREE.PlaneGeometry(CARD_W, CARD_H, 1, 1);
     const print = new THREE.MeshPhysicalMaterial({
       map: face,
-      roughness: 0.58,
+      roughness: 0.5,
       metalness: 0,
-      clearcoat: 0.4,
-      clearcoatRoughness: 0.45,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.4,
     });
-    const card = new THREE.Mesh(geo, [stock, print]);
-    group.add(card);
+    const printPlane = new THREE.Mesh(printGeo, print);
+    printPlane.position.z = CARD_D / 2 + 0.0015;
+    card.add(printPlane);
 
     const cotton = new THREE.MeshStandardMaterial({
       color: COTTON,
@@ -406,6 +416,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       geo.dispose();
+      printGeo.dispose();
       braidGeo.dispose();
       stock.dispose();
       print.map?.dispose();

@@ -13,6 +13,7 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@supabase/supabase-js": "^2.81.1",
     "@tailwindcss/line-clamp": "^0.4.4",
+    "animejs": "^4.5.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.553.0",
