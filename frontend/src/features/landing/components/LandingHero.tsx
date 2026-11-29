@@ -141,7 +141,18 @@ export function LandingHero() {
               </div>
             </dl>
             <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-stretch">
-              <DataScientistBadge />
+              <div className="flex flex-col gap-2.5">
+                <DataScientistBadge />
+                <KeyboardButton
+                  variant="secondary"
+                  size="md"
+                  icon={<Eye className="h-4 w-4" />}
+                  badge="Demo"
+                  href="#live-preview"
+                >
+                  View Sample Briefing
+                </KeyboardButton>
+              </div>
               <ValidationCard />
             </div>
           </div>
@@ -153,18 +164,8 @@ export function LandingHero() {
               icon={<Command className="h-4 w-4" />}
               badge="⌘K"
               href="/app"
-
             >
               Open Console
-            </KeyboardButton>
-            <KeyboardButton
-              variant="secondary"
-              size="md"
-              icon={<Eye className="h-4 w-4" />}
-              badge="Demo"
-              href="#live-preview"
-            >
-              View Sample Briefing
             </KeyboardButton>
           </div>
         </div>
