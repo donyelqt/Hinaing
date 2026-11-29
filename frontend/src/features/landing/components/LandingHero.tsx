@@ -140,7 +140,7 @@ export function LandingHero() {
                 </dt>
               </div>
             </dl>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
+            <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-stretch">
               <DataScientistBadge />
               <ValidationCard />
             </div>
