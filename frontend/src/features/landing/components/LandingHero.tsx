@@ -146,14 +146,14 @@ export function LandingHero() {
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-stretch gap-2.5 sm:max-w-[240px]">
             <KeyboardButton
               variant="primary"
               size="md"
               icon={<Command className="h-4 w-4" />}
               badge="⌘K"
               href="/app"
-
+              fullWidth
             >
               Open Console
             </KeyboardButton>
@@ -163,6 +163,7 @@ export function LandingHero() {
               icon={<Eye className="h-4 w-4" />}
               badge="Demo"
               href="#live-preview"
+              fullWidth
             >
               View Sample Briefing
             </KeyboardButton>
