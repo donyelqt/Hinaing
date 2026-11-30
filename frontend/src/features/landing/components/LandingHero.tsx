@@ -8,7 +8,7 @@ import { ParticleCurve } from "./ParticleCurve";
 
 function DataScientistBadge() {
   return (
-    <div className="w-full">
+    <div className="w-full sm:w-auto sm:shrink-0">
       <div className="inline-flex -rotate-1 flex-col gap-1 rounded-sm border-2 border-brand-from/70 bg-white px-3 py-2 motion-reduce:rotate-0">
         <div className="flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-from/70 font-mono text-xs font-bold tabular-nums text-brand-from">
@@ -127,17 +127,19 @@ export function LandingHero() {
               </div>
             </dl>
 
-            <div className="flex w-full flex-col gap-2.5 sm:w-[287px]">
+            <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center">
               <DataScientistBadge />
-              <KeyboardButton
-                variant="secondary"
-                fullWidth
-                icon={<Eye className="h-4 w-4" />}
-                badge="Demo"
-                href="#live-preview"
-              >
-                View Sample Briefing
-              </KeyboardButton>
+              <div className="sm:flex-1">
+                <KeyboardButton
+                  variant="secondary"
+                  fullWidth
+                  icon={<Eye className="h-4 w-4" />}
+                  badge="Demo"
+                  href="#live-preview"
+                >
+                  View Sample Briefing
+                </KeyboardButton>
+              </div>
             </div>
           </div>
 
