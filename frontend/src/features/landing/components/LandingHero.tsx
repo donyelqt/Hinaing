@@ -90,7 +90,7 @@ export function LandingHero() {
         {/* Left Content */}
         <div className="flex flex-col justify-center space-y-6 lg:max-w-2xl z-10">
           <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl leading-[1.1]">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl xl:text-[3.5rem] xl:leading-[1.05] xl:tracking-tighter leading-[1.1]">
               Monitor public sentiment <br />
               <span className="sunray">
                 before it becomes a crisis.
@@ -98,8 +98,7 @@ export function LandingHero() {
             </h1>
 
             <p className="max-w-lg text-base leading-relaxed text-slate-600">
-              Hinaing turns noisy Web, Facebook, and Reddit conversations into clear, actionable briefings so Baguio City
-              decision-makers can respond faster and plan better.
+              Hinaing turns online conversations into actionable briefings for decision-makers to respond and plan efficiently.
             </p>
             <dl className="grid grid-cols-3 divide-x divide-slate-300 border-y border-slate-300">
               <div className="py-2.5 pl-0 pr-4">
