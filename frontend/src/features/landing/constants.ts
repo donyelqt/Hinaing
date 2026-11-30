@@ -66,7 +66,7 @@ export const USE_CASES = [
 
 export const FAQ_ITEMS = [
   {
-    question: "What data sources does Hinaing use?",
+    question: "What data sources does HinAIng use?",
     answer:
       "The prototype focuses on public conversations from Facebook and Reddit that mention Baguio City and related barangays.",
   },
@@ -76,17 +76,17 @@ export const FAQ_ITEMS = [
       "Snapshots can be generated on demand and reflect the most recent period you configure in the console.",
   },
   {
-    question: "Does Hinaing handle local languages?",
+    question: "Does HinAIng handle local languages?",
     answer:
       "The system is designed to work with a mix of Ilocano, Filipino, English, and other variants commonly used in Baguio.",
   },
   {
     question: "Can this replace formal surveys?",
     answer:
-      "No. Hinaing complements traditional surveys by providing fast, directional insight from online conversations.",
+      "No. HinAIng complements traditional surveys by providing fast, directional insight from online conversations.",
   },
   {
-    question: "Who is Hinaing for?",
+    question: "Who is HinAIng for?",
     answer:
       "Teams working in planning, disaster response, and public communication who need to understand emerging public concerns.",
   },

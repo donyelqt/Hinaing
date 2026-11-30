@@ -134,10 +134,10 @@ export function Sidebar({
       >
         <div className={`flex w-full items-center ${collapsed ? 'lg:flex-col lg:gap-4 lg:items-center lg:px-3' : 'justify-between'}`}>
           {collapsed && (
-            <HinaingLogo className="hidden h-5 w-auto sm:h-6 lg:block" alt="Hinaing" priority />
+            <HinaingLogo className="hidden h-5 w-auto sm:h-6 lg:block" alt="HinAIng" priority />
           )}
           <div className={collapsed ? 'lg:hidden' : 'block'}>
-            <HinaingLogo className="h-5 w-auto sm:h-6" alt="Hinaing" priority />
+            <HinaingLogo className="h-5 w-auto sm:h-6" alt="HinAIng" priority />
             <h1 className="mt-1 whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900 lg:mt-1.5 sm:text-xl">
               Public Sentiment Suite
             </h1>
@@ -299,7 +299,7 @@ export function Sidebar({
             <BarChart3 className={`${collapsed ? 'h-6 w-6' : 'h-5 w-5'}`} aria-hidden="true" />
             {!collapsed && (
               <div>
-                <p>AgenticHinaing</p>
+                <p>AgenticHinAIng</p>
                 <p className={`text-xs mt-0.5 ${activePage === 'analyze' ? 'text-white/80' : 'text-slate-500'}`}>
                   7-Node & 19 Agents + Agentic RAG
                 </p>

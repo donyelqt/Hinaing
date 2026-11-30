@@ -7,7 +7,7 @@ type HinaingLogoProps = {
   priority?: boolean;
 };
 
-export function HinaingLogo({ className, alt = "Hinaing", priority = false }: HinaingLogoProps) {
+export function HinaingLogo({ className, alt = "HinAIng", priority = false }: HinaingLogoProps) {
   return (
     <Image
       src={mark}

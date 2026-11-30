@@ -33,7 +33,7 @@ const LLM_OPTIONS = [
 ] as const;
 
 const SYSTEM_MODE_OPTIONS = [
-    { value: 'agentic_hinaing', label: 'AgenticHinaing' },
+    { value: 'agentic_hinaing', label: 'AgenticHinAIng' },
     { value: 'evaluation', label: 'Evaluation' },
 ] as const;
 
@@ -271,7 +271,7 @@ function AnalysisResultCard({ data }: { data: AnalysisData }) {
                         </div>
                         <div className="bg-white/70 rounded-lg p-1.5 sm:p-2 shadow-inner">
                             <p className="text-base sm:text-lg font-bold text-emerald-600">{cred.high_percent}%</p>
-                            <p className="text-[9px] sm:text-[10px] uppercase text-slate-500">Verified Hinaing</p>
+                            <p className="text-[9px] sm:text-[10px] uppercase text-slate-500">Verified HinAIng</p>
                         </div>
                         <div className="bg-white/70 rounded-lg p-1.5 sm:p-2 shadow-inner">
                             <p className="text-base sm:text-lg font-bold text-rose-600">{cred.review_percent}%</p>

@@ -65,7 +65,7 @@ export function TechniquesSection() {
     },
     {
       id: "CRD-08",
-      title: "Hierarchical Sub-Agent Spawning for Hinaing Verification",
+      title: "Hierarchical Sub-Agent Spawning for HinAIng Verification",
       description: "Parent agent spawns 5 independent sub-agents for source quality filtering: domain trust, cross-reference, fact-check, LLM analysis, and web verification.",
       icon: Zap,
       isNovel: true,
@@ -130,7 +130,7 @@ export function TechniquesSection() {
             <span className="brand-gradient bg-clip-text text-transparent">Agentic AI Engineering</span> for Civic Intelligence
           </h2>
           <p className="text-pretty text-lg text-slate-600 leading-relaxed">
-            Hinaing combines hierarchical multi-agent orchestration with temporal-aware context engineering to transform unstructured social media noise into structured, actionable civic intelligence.
+            HinAIng combines hierarchical multi-agent orchestration with temporal-aware context engineering to transform unstructured social media noise into structured, actionable civic intelligence.
           </p>
         </div>
 
