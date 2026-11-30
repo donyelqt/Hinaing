@@ -90,7 +90,7 @@ export function LandingHero() {
         {/* Left Content */}
         <div className="flex flex-col justify-center space-y-6 lg:max-w-2xl z-10">
           <div className="space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl xl:text-[3.75rem] xl:leading-[1.05] xl:tracking-tighter leading-[1.1]">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl xl:text-[3.5rem] xl:leading-[1.05] xl:tracking-tighter leading-[1.1]">
               Monitor public sentiment <br />
               <span className="sunray">
                 before it becomes a crisis.
