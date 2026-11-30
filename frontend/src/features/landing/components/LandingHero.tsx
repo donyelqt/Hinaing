@@ -33,7 +33,7 @@ function DataScientistBadge() {
 
 function ValidationCard() {
   return (
-    <div className="w-full shrink-0 sm:w-[240px]">
+    <div className="mt-6 w-full sm:ml-auto sm:w-[240px]">
       <div
         className="relative aspect-[1.586/1] w-full overflow-hidden rounded-xl p-3.5 text-slate-100 shadow-card"
         style={{
@@ -86,7 +86,7 @@ export function LandingHero() {
       </div>
 
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-16 xl:px-8">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:py-16 xl:px-8">
         {/* Left Content */}
         <div className="flex flex-col justify-center space-y-6 lg:max-w-2xl z-10">
           <div className="space-y-4">
@@ -128,20 +128,17 @@ export function LandingHero() {
               </div>
             </dl>
 
-            <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-stretch">
-              <div className="flex w-full flex-col gap-2.5 sm:w-[287px]">
-                <DataScientistBadge />
-                <KeyboardButton
-                  variant="secondary"
-                  fullWidth
-                  icon={<Eye className="h-4 w-4" />}
-                  badge="Demo"
-                  href="#live-preview"
-                >
-                  View Sample Briefing
-                </KeyboardButton>
-              </div>
-              <ValidationCard />
+            <div className="flex w-full flex-col gap-2.5 sm:w-[287px]">
+              <DataScientistBadge />
+              <KeyboardButton
+                variant="secondary"
+                fullWidth
+                icon={<Eye className="h-4 w-4" />}
+                badge="Demo"
+                href="#live-preview"
+              >
+                View Sample Briefing
+              </KeyboardButton>
             </div>
           </div>
 
@@ -163,6 +160,7 @@ export function LandingHero() {
         <div className="relative lg:flex-1 w-full perspective-1000 flex items-center justify-center lg:justify-end">
           <div className="relative w-full max-w-[440px]">
             <PaperCard />
+            <ValidationCard />
           </div>
         </div>
       </div>
