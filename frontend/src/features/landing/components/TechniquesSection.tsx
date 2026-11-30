@@ -134,21 +134,6 @@ export function TechniquesSection() {
           </p>
         </div>
 
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-4">
-          <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-600 backdrop-blur-sm">
-            <Sparkles className="h-3 w-3 animate-pulse motion-reduce:animate-none" />
-            <span>9 Novel Research Contributions</span>
-          </div>
-          <div className="flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-600 backdrop-blur-sm">
-            <Award className="h-3 w-3" />
-            <span>Complete Working System</span>
-          </div>
-          <div className="h-px w-8 bg-slate-200 hidden sm:block" />
-          <p className="text-[10px] font-medium text-slate-500 uppercase tracking-widest">
-            Verified by Researchers with Claude Opus 4.5 and Gemini 3.1 Pro
-          </p>
-        </div>
-
         {/* Technical Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {techniques.map((technique, index) => {
