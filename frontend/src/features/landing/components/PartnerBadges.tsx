@@ -37,7 +37,7 @@ export function PartnerBadges() {
 
   return (
     <section className="border-t border-slate-200/50 bg-slate-50/80">
-      <div className="mx-auto max-w-6xl px-4 pt-6 pb-40 sm:px-6 xl:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-[312px] sm:px-6 xl:px-8">
         <div className="relative rounded border border-slate-300 bg-white">
           <div
             className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
@@ -104,9 +104,11 @@ export function PartnerBadges() {
             <Signature />
           </div>
 
-          {/* The case tag hangs off the bottom right corner on a cotton
-              string, so it reads as tied to the docket. */}
-          <CaseTag className="absolute -bottom-[128px] right-5" />
+          {/* The case tag hangs off the ledger's bottom border. Its split ring
+              is hooked over the edge, so the card hangs below the docket
+              rather than sitting inside it. The section's bottom padding makes
+              room for the card to hang into. */}
+          <CaseTag className="right-2 sm:right-4" />
         </div>
       </div>
     </section>
