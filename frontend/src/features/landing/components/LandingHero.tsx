@@ -9,7 +9,7 @@ import { ParticleCurve } from "./ParticleCurve";
 function DataScientistBadge() {
   return (
     <div className="w-full">
-      <div className="inline-flex -rotate-1 flex-col gap-1 rounded-sm border-2 border-brand-from/70 px-3 py-2 motion-reduce:rotate-0">
+      <div className="inline-flex -rotate-1 flex-col gap-1 rounded-sm border-2 border-brand-from/70 bg-white px-3 py-2 motion-reduce:rotate-0">
         <div className="flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-from/70 font-mono text-xs font-bold tabular-nums text-brand-from">
             19
