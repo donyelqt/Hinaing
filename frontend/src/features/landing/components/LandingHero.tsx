@@ -98,7 +98,7 @@ export function LandingHero() {
             </h1>
 
             <p className="max-w-lg text-base leading-relaxed text-slate-600">
-              Hinaing turns online conversations into actionable briefings for decision-makers to respond and plan efficiently.
+              HinAIng turns online conversations into actionable briefings for decision-makers to respond and plan efficiently.
             </p>
             <dl className="grid grid-cols-3 divide-x divide-slate-300 border-y border-slate-300">
               <div className="py-2.5 pl-0 pr-4">

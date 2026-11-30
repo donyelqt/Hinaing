@@ -80,7 +80,7 @@ describe('frozen pipeline replay', () => {
     expect(unverified).toBeGreaterThan(0);
   });
 
-  it('derives Verified Hinaing from VSEE bypass, not a domain bucket', () => {
+  it('derives Verified HinAIng from VSEE bypass, not a domain bucket', () => {
     const result = buildDemoResult();
     const highShare = result.credibility.high_percent;
     expect(highShare).toBeGreaterThan(90);

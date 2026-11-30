@@ -25,7 +25,7 @@ export function ThesisSection() {
           </div>
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">
-              AgenticHinaing
+              AgenticHinAIng
             </span>
             <br />
           </h2>
@@ -49,7 +49,7 @@ export function ThesisSection() {
                 <div className="space-y-2">
                   <h3 className="text-lg font-bold text-slate-900">Research Focus</h3>
                   <p className="text-sm text-slate-600 leading-relaxed text-justify">
-                    This thesis explores the intersection of <strong>multi-agent systems</strong>, <strong>epistemic truth discovery</strong>, and <strong>public opinion analysis</strong>. AgenticHinaing represents a novel approach to automated civic discourse monitoring that combines agentic AI with rigorous real-time credibility verification and cost-efficient analysis consolidation.
+                    This thesis explores the intersection of <strong>multi-agent systems</strong>, <strong>epistemic truth discovery</strong>, and <strong>public opinion analysis</strong>. AgenticHinAIng represents a novel approach to automated civic discourse monitoring that combines agentic AI with rigorous real-time credibility verification and cost-efficient analysis consolidation.
                   </p>
                 </div>
               </div>
@@ -64,7 +64,7 @@ export function ThesisSection() {
                 <div className="space-y-2">
                   <h3 className="text-lg font-bold text-slate-900">Novelty & Impact</h3>
                   <p className="text-sm text-slate-600 leading-relaxed text-justify">
-                    Unlike traditional sentiment analysis tools, AgenticHinaing implements a <strong>federated multi-agent system</strong> where 19 autonomous agents collaborate to provide verified, context-aware insights. The system achieves <strong>81% API cost reduction</strong> through Analysis Consolidation—caching and reusing enriched analysis (sentiment + credibility) across query cycles—while maintaining <strong>97% Agentic Verification Rate</strong> through real-time 5-signal credibility framework.
+                    Unlike traditional sentiment analysis tools, AgenticHinAIng implements a <strong>federated multi-agent system</strong> where 19 autonomous agents collaborate to provide verified, context-aware insights. The system achieves <strong>81% API cost reduction</strong> through Analysis Consolidation—caching and reusing enriched analysis (sentiment + credibility) across query cycles—while maintaining <strong>97% Agentic Verification Rate</strong> through real-time 5-signal credibility framework.
                   </p>
                 </div>
               </div>

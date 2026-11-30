@@ -31,7 +31,7 @@ export function UseCasesSection() {
             Where it helps <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">most</span>
           </h2>
           <p className="text-pretty text-lg text-slate-600 leading-relaxed">
-            Hinaing is not a generic analytics tool. It is tuned for decisions that affect real communities in and
+            HinAIng is not a generic analytics tool. It is tuned for decisions that affect real communities in and
             around Baguio City.
           </p>
         </div>

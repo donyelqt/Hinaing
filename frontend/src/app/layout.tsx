@@ -47,7 +47,7 @@ const script = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hinaing – Public Sentiment Monitor",
+  title: "HinAIng – Public Sentiment Monitor",
   description: "Generate actionable public sentiment insights for Baguio City in real-time.",
 };
 

@@ -17,12 +17,12 @@ export function LandingHeader() {
         <Link
           href="/"
           className="inline-flex items-center gap-2.5"
-          aria-label="Hinaing home"
+          aria-label="HinAIng home"
         >
           <HinaingLogo alt="" priority className="h-7 w-auto sm:h-8" />
           <div className="flex items-baseline gap-1">
             <span className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
-              Hinaing
+              HinAIng
             </span>
           </div>
         </Link>

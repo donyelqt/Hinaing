@@ -20,7 +20,7 @@ export function Signature({ className = "" }: { className?: string }) {
             fontSize: "34px",
           }}
         >
-          Hinaing
+          HinAIng
         </span>
         <span
           className="absolute -bottom-1 left-0 h-px w-full origin-left"

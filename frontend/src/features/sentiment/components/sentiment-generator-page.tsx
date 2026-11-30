@@ -1029,7 +1029,7 @@ export function SentimentGeneratorPage({ activePage = 'sentiment', onNavigate }:
                     <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center" role="status" aria-live="polite">
                       <HinaingLogo alt="" className="h-14 w-auto opacity-90" />
                       <div className="mt-3 flex items-center gap-1.5">
-                        <span className="text-sm font-bold tracking-tight text-slate-900">Hinaing</span>
+                        <span className="text-sm font-bold tracking-tight text-slate-900">HinAIng</span>
                         <span className="rounded-full border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Baguio</span>
                       </div>
                       <h3 className="mt-2 text-sm font-semibold text-slate-900">No briefing yet</h3>

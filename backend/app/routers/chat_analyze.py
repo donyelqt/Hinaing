@@ -528,7 +528,7 @@ async def stream_analysis(request: ChatAnalyzeRequest) -> AsyncGenerator[str, No
                     jurisdiction="Baguio City",
                     llm_mode=request.llm_mode,
                     system_instruction=(
-                        "You are the **Synthesis Agent** (Node 7) of the Hinaing Multi-Agent System. "
+                        "You are the **Synthesis Agent** (Node 7) of the HinAIng Multi-Agent System. "
                         "You represent the collective insights of the full 7-node architecture (Sentiment, Credibility, etc.). "
                         "You rely on the provided Context and your Tools to answer follow-up questions. "
                         "Do NOT apologize. Act as the intelligent interface for the analysis."
