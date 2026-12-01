@@ -39,7 +39,7 @@ export function PartnerBadges() {
 
   return (
     <section className="border-t border-slate-200/50 bg-slate-50/80">
-      <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-[312px] sm:px-6 xl:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-[340px] sm:px-6 sm:pb-[340px] lg:pb-[340px] xl:px-8 xl:pb-[420px]">
         <div className="relative rounded border border-slate-300 bg-white">
           <div
             className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
@@ -112,9 +112,11 @@ export function PartnerBadges() {
           </div>
 
           {/* The photo panel sits in the free band below the ledger's bottom
-              border, to the left of the access card. Its top edge clears that
-              border, so it floats beside the badge instead of hanging from it.
-              The section's bottom padding makes room for both. */}
+              border, on the left, directly under the cursive signature above
+              it. Its top edge clears that border, so it floats clear of the
+              signature instead of hanging from it. The black access card keeps
+              the far right of the band to itself. The section's bottom
+              padding makes room for the panel's height. */}
           <BaguioSlideshow />
 
           {/* The case tag hangs off the ledger's bottom border. Its split ring

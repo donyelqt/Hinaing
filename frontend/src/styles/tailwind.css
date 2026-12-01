@@ -229,7 +229,10 @@
   .motion-lift:active,
   .motion-card,
   .motion-card:hover,
-  .motion-card:active {
+  .motion-card:active,
+  .motion-press,
+  .motion-press:hover,
+  .motion-press:active {
     transform: none;
   }
 }

@@ -5,15 +5,21 @@ import { useCallback, useEffect, useState } from "react";
 
 /* The ledger's photo panel.
 
-   It sits in the free band below the ledger's bottom border, to the left of
-   the black Hinaing badge. The panel's own top edge clears that border by
-   28px, so it never hangs from or touches it: the badge keeps the docket's
-   hanging motion, and the panel floats clear of it.
+   It sits in the free band below the ledger's bottom border, on the left,
+   aligned with the cursive Hinaing signature's own left edge. The panel's
+   top edge clears that border by 28px, so it never hangs from or touches it:
+   the signature keeps the docket's baseline, and the panel floats clear of it.
+
+   The black access badge owns the right edge and hangs from the same border.
+   The two never touch: the panel runs left from the signature's edge, and
+   the badge hangs on the far right, so the band reads as two separate
+   objects rather than one crowded row.
 
    One landing-page rule holds the placement: the root is absolute inside the
-   ledger card purely as a positioning context, right-anchored by responsive
-   offsets that step with the width tiers. The frame is a 3:2 landscape
-   rectangle at every width, so no photograph is ever cropped to fit.
+   ledger card purely as a positioning context, left-anchored on the
+   signature's own left edge and stepped by responsive widths. The frame is a
+   3:2 landscape rectangle at every width, so no photograph is ever cropped
+   to fit.
 
    Auto-advance stops on hover, on focus, when the tab is hidden, and when the
    reader asked for reduced motion. Reduced motion also cuts the crossfade to
@@ -38,7 +44,9 @@ const SLIDES = [
   },
 ];
 
-const DWELL_MS = 5200;
+/* Each photo holds for four seconds. Auto-advance stops on hover, on focus,
+   when the tab is hidden, and under reduced motion. */
+const DWELL_MS = 4000;
 
 export function BaguioSlideshow() {
   const [index, setIndex] = useState(0);
@@ -75,7 +83,7 @@ export function BaguioSlideshow() {
     <section
       aria-roledescription="carousel"
       aria-label="Baguio photographs"
-      className="pointer-events-auto absolute right-[177px] top-[calc(100%+28px)] z-10 w-[164px] sm:right-[197px] sm:w-[248px] lg:right-[197px] lg:w-[316px] xl:right-[197px] xl:w-[376px]"
+      className="pointer-events-auto absolute left-4 top-[calc(100%+28px)] z-10 w-[calc(100%-184px)] max-w-[180px] sm:left-5 sm:w-[340px] sm:max-w-none lg:w-[440px] xl:w-[560px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -109,7 +117,7 @@ export function BaguioSlideshow() {
               src={s.src}
               alt={s.alt}
               fill
-              sizes="(min-width: 1280px) 376px, (min-width: 1024px) 316px, (min-width: 640px) 248px, 164px"
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 440px, (min-width: 640px) 340px, 180px"
               priority={i === 0}
               loading={i === 0 ? "eager" : "lazy"}
               className="object-cover"
@@ -122,31 +130,35 @@ export function BaguioSlideshow() {
         <p className="sr-only" aria-live="polite">
           {`Photo ${index + 1} of ${SLIDES.length}`}
         </p>
+      </div>
 
-        <div className="absolute bottom-3 right-3 flex gap-1">
-          <button
-            type="button"
-            onClick={() => step(-1)}
-            aria-label="Previous photo"
-            className="motion-press flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-slate-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-slate-800"
-            style={{ touchAction: "manipulation" }}
-          >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true" focusable="false">
-              <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            onClick={() => step(1)}
-            aria-label="Next photo"
-            className="motion-press flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-slate-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-slate-800"
-            style={{ touchAction: "manipulation" }}
-          >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-              <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
+      {/* The controls sit over the photo's lower right on wide frames, where
+          there is room. On a phone the frame is too small to carry a pair of
+          36px targets, so they move below it and the photograph stays
+          unobstructed. */}
+      <div className="absolute right-0 top-full mt-2 flex gap-1.5 sm:bottom-3 sm:right-3 sm:top-auto sm:mt-0 sm:gap-2">
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label="Previous photo"
+          className="motion-press flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-slate-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-slate-800 sm:h-11 sm:w-11"
+          style={{ touchAction: "manipulation" }}
+        >
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" focusable="false">
+            <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label="Next photo"
+          className="motion-press flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-slate-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-slate-800 sm:h-11 sm:w-11"
+          style={{ touchAction: "manipulation" }}
+        >
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true">
+            <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
     </section>
   );
