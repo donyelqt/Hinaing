@@ -112,11 +112,11 @@ export function PartnerBadges() {
           </div>
 
           {/* The photo panel sits in the free band below the ledger's bottom
-              border, on the left, directly under the cursive signature above
-              it. Its top edge clears that border, so it floats clear of the
-              signature instead of hanging from it. The black access card keeps
-              the far right of the band to itself. The section's bottom
-              padding makes room for the panel's height. */}
+              border, on the left, flush with the ledger card's own left
+              border, so it reads as part of the docket's block. Its top edge
+              clears that border, so it never hangs from it. The black access
+              card keeps the far right of the band to itself. The section's
+              bottom padding makes room for the panel's height. */}
           <BaguioSlideshow />
 
           {/* The case tag hangs off the ledger's bottom border. Its split ring

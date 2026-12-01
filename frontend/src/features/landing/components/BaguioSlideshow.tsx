@@ -6,9 +6,10 @@ import { useCallback, useEffect, useState } from "react";
 /* The ledger's photo panel.
 
    It sits in the free band below the ledger's bottom border, on the left,
-   aligned with the cursive Hinaing signature's own left edge. The panel's
-   top edge clears that border by 28px, so it never hangs from or touches it:
-   the signature keeps the docket's baseline, and the panel floats clear of it.
+   flush with the ledger card's own left border. The panel reads as part of
+   the docket's block, not as a separate object dropped beside it. The
+   panel's top edge clears that border by 28px, so it never hangs from or
+   touches it: the ledger keeps its baseline, and the panel floats clear of it.
 
    The black access badge owns the right edge and hangs from the same border.
    The two never touch: the panel runs left from the signature's edge, and
@@ -83,7 +84,7 @@ export function BaguioSlideshow() {
     <section
       aria-roledescription="carousel"
       aria-label="Baguio photographs"
-      className="pointer-events-auto absolute left-4 top-[calc(100%+28px)] z-10 w-[calc(100%-184px)] max-w-[180px] sm:left-5 sm:w-[340px] sm:max-w-none lg:w-[440px] xl:w-[560px]"
+      className="pointer-events-auto absolute left-0 top-[calc(100%+28px)] z-10 w-[calc(100%-176px)] max-w-[176px] sm:w-[340px] sm:max-w-none lg:w-[440px] xl:w-[560px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -117,7 +118,7 @@ export function BaguioSlideshow() {
               src={s.src}
               alt={s.alt}
               fill
-              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 440px, (min-width: 640px) 340px, 180px"
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 440px, (min-width: 640px) 340px, 176px"
               priority={i === 0}
               loading={i === 0 ? "eager" : "lazy"}
               className="object-cover"
