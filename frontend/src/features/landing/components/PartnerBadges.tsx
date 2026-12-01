@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Signature } from "./Signature";
 import { CaseTag } from "./CaseTag";
+import { BaguioSlideshow } from "./BaguioSlideshow";
 
 const SEALS = [
   { src: "/baguio-city-seal.png", alt: "Seal of Baguio City", label: "Baguio City" },
@@ -109,6 +110,11 @@ export function PartnerBadges() {
           <div className="border-t border-slate-200 px-4 py-3 sm:px-5">
             <Signature />
           </div>
+
+          {/* The photo docket hangs off the ledger's bottom border beside the
+              access card. Both objects clip the same edge, so they share one
+              baseline and read as paper pinned to the docket. */}
+          <BaguioSlideshow />
 
           {/* The case tag hangs off the ledger's bottom border. Its split ring
               is hooked over the edge, so the card hangs below the docket
