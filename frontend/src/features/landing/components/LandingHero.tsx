@@ -33,7 +33,7 @@ function DataScientistBadge() {
 
 function ValidationCard() {
   return (
-    <div className="mt-6 w-full sm:ml-auto sm:w-[240px]">
+    <div className="mt-6 w-full sm:mx-auto sm:w-[240px]">
       <div
         className="relative aspect-[1.586/1] w-full overflow-hidden rounded-xl p-3.5 text-slate-100 shadow-card"
         style={{
