@@ -111,9 +111,10 @@ export function PartnerBadges() {
             <Signature />
           </div>
 
-          {/* The photo docket hangs off the ledger's bottom border beside the
-              access card. Both objects clip the same edge, so they share one
-              baseline and read as paper pinned to the docket. */}
+          {/* The photo panel sits in the free band below the ledger's bottom
+              border, to the left of the access card. Its top edge clears that
+              border, so it floats beside the badge instead of hanging from it.
+              The section's bottom padding makes room for both. */}
           <BaguioSlideshow />
 
           {/* The case tag hangs off the ledger's bottom border. Its split ring
