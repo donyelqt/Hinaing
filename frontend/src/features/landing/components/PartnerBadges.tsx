@@ -21,7 +21,8 @@ const FACTS = [
 
 const KICKER = "Autonomous, Self-Learning & Multi-Signal Verification";
 const BODY = "Sentiment monitoring system — thesis research project for Baguio City.";
-const NOTE = "Designed with LGU planners, crisis responders, and communications teams in mind.";
+const NOTE =
+  "Designed with LGU planners, crisis responders, and communications teams in mind. Not a government product.";
 
 const DWELL_MS = 2600;
 
