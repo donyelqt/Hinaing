@@ -41,7 +41,10 @@ const STRAP = "#0b0c0d";
 
 export function CaseTag({ className = "" }: { className?: string }) {
   const faceRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<{ id: number; dx: number; dy: number } | null>(null);
   const [lx, setLx] = useState(50);
+  const [drag, setDrag] = useState({ x: 0, y: 0, live: false });
+  const [calm, setCalm] = useState(false);
 
   useEffect(() => {
     const el = faceRef.current;
@@ -59,6 +62,47 @@ export function CaseTag({ className = "" }: { className?: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setCalm(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setCalm(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = faceRef.current;
+    if (!el) return;
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      dragRef.current = { id: e.pointerId, dx: e.clientX, dy: e.clientY };
+      setDrag((d) => ({ ...d, live: true }));
+      el.setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+      const d = dragRef.current;
+      if (!d || d.id !== e.pointerId) return;
+      const limit = 120;
+      const clamp = (v: number) => Math.max(-limit, Math.min(limit, v));
+      setDrag({ x: clamp(e.clientX - d.dx), y: clamp(e.clientY - d.dy), live: true });
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!dragRef.current || dragRef.current.id !== e.pointerId) return;
+      dragRef.current = null;
+      setDrag({ x: 0, y: 0, live: false });
+    };
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    return () => {
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
+
   return (
     <div
       className={className}
@@ -69,6 +113,10 @@ export function CaseTag({ className = "" }: { className?: string }) {
         height: CARD_TOP + H,
         zIndex: 20,
         pointerEvents: "none",
+        transform: `translate3d(${drag.x}px, ${drag.y}px, 0)`,
+        transition: drag.live || calm ? "none" : "transform 520ms cubic-bezier(0.22, 1.4, 0.36, 1)",
+        touchAction: "none",
+        cursor: drag.live ? "grabbing" : "grab",
       }}
     >
       {/* The strap. It hangs from the ring's lower edge down into the card's
@@ -86,7 +134,6 @@ export function CaseTag({ className = "" }: { className?: string }) {
           width: STRAP_W,
           height: 78,
           background: STRAP,
-          boxShadow: "0 0 0 1px rgba(255,255,255,0.06) inset, 0 2px 6px rgba(2,6,23,0.35)",
           zIndex: 1,
         }}
       />
@@ -109,7 +156,6 @@ export function CaseTag({ className = "" }: { className?: string }) {
           boxShadow: [
             "0 1px 1px rgba(255,255,255,0.4) inset",
             "0 -1px 1px rgba(0,0,0,0.35) inset",
-            "0 2px 6px rgba(2,6,23,0.5)",
           ].join(", "),
           zIndex: 4,
         }}
@@ -132,7 +178,6 @@ export function CaseTag({ className = "" }: { className?: string }) {
           boxShadow: [
             "0 1px 0 rgba(255,255,255,0.55) inset",
             "0 -1px 1px rgba(0,0,0,0.45) inset",
-            "0 2px 5px rgba(2,6,23,0.55)",
           ].join(", "),
           zIndex: 5,
         }}
@@ -154,8 +199,6 @@ export function CaseTag({ className = "" }: { className?: string }) {
           boxShadow: [
             "0 1px 0 rgba(255,255,255,0.06) inset",
             "0 -1px 0 rgba(0,0,0,0.4) inset",
-            "0 18px 32px -12px rgba(2,6,23,0.55)",
-            "0 4px 10px -4px rgba(2,6,23,0.4)",
           ].join(", "),
           zIndex: 2,
         }}
@@ -264,33 +307,12 @@ export function CaseTag({ className = "" }: { className?: string }) {
               background: "rgba(233,235,238,0.3)",
             }}
           />
-          <div
-            style={{
-              marginTop: 13,
-              fontFamily: "system-ui, 'Segoe UI', Helvetica, Arial, sans-serif",
-              fontSize: 6.5,
-              color: "rgba(233,235,238,0.62)",
-            }}
-          >
-            Public sentiment radar for Baguio.
-          </div>
-          <div
-            style={{
-              marginTop: 5,
-              fontFamily: "system-ui, 'Segoe UI', Helvetica, Arial, sans-serif",
-              fontSize: 6.5,
-              color: "rgba(233,235,238,0.62)",
-            }}
-          >
-            Mis and disinformation signals.
-          </div>
-
           {/* Barcode. A repeating gradient with a wider light step than dark
               step reads as real bars, and the bars stay centred on the card. */}
           <div
             aria-hidden="true"
             style={{
-              marginTop: 50,
+              marginTop: 72,
               width: 72,
               height: 24,
               background:
