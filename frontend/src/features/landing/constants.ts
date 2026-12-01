@@ -1,21 +1,3 @@
-export const VALUE_PROPS = [
-  {
-    title: "Early warning on critical issues",
-    description:
-      "Track conversations about water, traffic, safety, and services before they escalate into full-blown crises.",
-  },
-  {
-    title: "Actionable, not overwhelming",
-    description:
-      "Receive concise briefings with sentiment breakdowns and recommended focus areas instead of raw social media feeds.",
-  },
-  {
-    title: "Signals on mis- and disinformation",
-    description:
-      "Surface patterns that may indicate rumors or false narratives so communications teams can respond quickly.",
-  },
-];
-
 export const HOW_IT_WORKS_STEPS = [
   {
     label: "Step 1",
