@@ -21,8 +21,8 @@ const FACTS = [
 
 const KICKER = "Autonomous, Self-Learning & Multi-Signal Verification";
 const BODY = "Sentiment monitoring system — thesis research project for Baguio City.";
-const NOTE =
-  "Designed with LGU planners, crisis responders, and communications teams in mind. Not a government product.";
+const NOTE = "Designed with LGU planners, crisis responders, and communications teams in mind.";
+const SEAL_CAPTION = "Organization seals shown for reference. Not a government product.";
 
 const DWELL_MS = 2600;
 
@@ -45,33 +45,38 @@ export function PartnerBadges() {
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-4">
-              <div className="flex items-end gap-2.5">
-                {SEALS.map((seal, index) => (
-                  <button
-                    key={seal.src}
-                    type="button"
-                    onClick={() => setCurrent(index)}
-                    aria-label={`Show ${seal.label}`}
-                    aria-current={index === current ? "true" : undefined}
-                    className={`motion-press relative h-14 w-14 shrink-0 rounded-full border bg-white transition-[transform,border-color,opacity] duration-200 ease-out motion-reduce:transition-none sm:h-16 sm:w-16 ${
-                      index === current
-                        ? "-translate-y-1 border-brand-from/60 opacity-100 shadow-sm"
-                        : "border-slate-200 opacity-60"
-                    }`}
-                  >
-                    <Image
-                      src={seal.src}
-                      alt={seal.alt}
-                      fill
-                      sizes="64px"
-                      className="object-contain p-1.5"
-                    />
-                  </button>
-                ))}
+            <div className="flex flex-col items-center gap-2.5 sm:items-start sm:gap-3">
+              <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-4">
+                <div className="flex items-end gap-2.5">
+                  {SEALS.map((seal, index) => (
+                    <button
+                      key={seal.src}
+                      type="button"
+                      onClick={() => setCurrent(index)}
+                      aria-label={`Show ${seal.label}`}
+                      aria-current={index === current ? "true" : undefined}
+                      className={`motion-press relative h-14 w-14 shrink-0 rounded-full border bg-white transition-[transform,border-color,opacity] duration-200 ease-out motion-reduce:transition-none sm:h-16 sm:w-16 ${
+                        index === current
+                          ? "-translate-y-1 border-brand-from/60 opacity-100 shadow-sm"
+                          : "border-slate-200 opacity-60"
+                      }`}
+                    >
+                      <Image
+                        src={seal.src}
+                        alt={seal.alt}
+                        fill
+                        sizes="64px"
+                        className="object-contain p-1.5"
+                      />
+                    </button>
+                  ))}
+                </div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                  {SEALS[current].label}
+                </p>
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
-                {SEALS[current].label}
+              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
+                {SEAL_CAPTION}
               </p>
             </div>
 
