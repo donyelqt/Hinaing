@@ -1,0 +1,108 @@
+/* The Field composition's material world.
+
+   One lit ground, one floating product surface, one ink. The ground is the
+   drafting surface the console's analyst works on; the surface on it is the
+   console's own output at true size. Every class is vp- prefixed so the
+   section cannot collide with another route's sheet. */
+
+.vp-field {
+  position: relative;
+  background-clip: padding-box;
+}
+
+/* A fine crosshair, ruled in white and masked out of the middle so the
+   surface stays the brightest thing in the frame. */
+.vp-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(120% 120% at 50% 50%, transparent 24%, #000 82%);
+  -webkit-mask-image: radial-gradient(120% 120% at 50% 50%, transparent 24%, #000 82%);
+}
+
+/* The bloom. A radial, so the field has a direction. */
+.vp-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    58% 58% at 50% 44%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+/* The dark field. A claim under review, so the ground drops away and the
+   white surface becomes the brightest thing on screen. */
+.vp-field--dark::before {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+}
+
+.vp-field--dark::after {
+  background: radial-gradient(
+    58% 58% at 50% 42%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+/* The floating surface, held off the ground by a deep shadow. */
+.vp-surface {
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    0 28px 60px -22px rgba(15, 23, 42, 0.4),
+    0 8px 20px -12px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* The window's top bar. The product's own chrome, quiet. */
+.vp-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.vp-chrome-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.11);
+}
+
+/* The one highlighted value in a table. The accent appears once, and it is
+   the brand indigo, not a second hue. */
+.vp-mark {
+  border-radius: 4px;
+  background: rgb(var(--brand-from-rgb) / 0.1);
+  padding: 1px 5px;
+}
+
+/* The ink stamp. Pressed, so it never sits perfectly clean. */
+.vp-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.6rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
