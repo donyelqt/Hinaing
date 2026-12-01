@@ -39,11 +39,29 @@ const SLIDER_W = 24;
 const METAL = "#b8bcc4";
 const STRAP = "#0b0c0d";
 
+const STEP = 1 / 120;
+
+type Spring = { value: number; velocity: number; target: number };
+
+/* One fixed-step integration of a damped spring. Returns true while moving.
+   A fixed step keeps the motion the same at any frame rate. */
+function stepSpring(s: Spring, stiffness: number, damping: number, dt: number): boolean {
+  const f = -stiffness * (s.value - s.target) - damping * s.velocity;
+  s.velocity += f * dt;
+  s.value += s.velocity * dt;
+  if (Math.abs(s.velocity) < 0.002 && Math.abs(s.value - s.target) < 0.002) {
+    s.value = s.target;
+    s.velocity = 0;
+    return false;
+  }
+  return true;
+}
+
 export function CaseTag({ className = "" }: { className?: string }) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const faceRef = useRef<HTMLDivElement | null>(null);
-  const dragRef = useRef<{ id: number; dx: number; dy: number } | null>(null);
   const [lx, setLx] = useState(50);
-  const [drag, setDrag] = useState({ x: 0, y: 0, live: false });
+  const [live, setLive] = useState(false);
   const [calm, setCalm] = useState(false);
 
   useEffect(() => {
@@ -72,39 +90,121 @@ export function CaseTag({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     const el = faceRef.current;
-    if (!el) return;
+    const root = rootRef.current;
+    if (!el || !root) return;
+
+    // The pointer is the tether's far end. The card chases that end through a
+    // softer spring, so it always trails and overshoots on the way back.
+    const endX: Spring = { value: 0, velocity: 0, target: 0 };
+    const endY: Spring = { value: 0, velocity: 0, target: 0 };
+    const cardX: Spring = { value: 0, velocity: 0, target: 0 };
+    const cardY: Spring = { value: 0, velocity: 0, target: 0 };
+    const twist: Spring = { value: 0, velocity: 0, target: 0 };
+
+    const limit = 130;
+    let raf = 0;
+    let last = 0;
+    let acc = 0;
+    let held = false;
+    let id = 0;
+    let dx = 0;
+    let dy = 0;
+
+    const paint = () => {
+      root.style.transform = `translate3d(${cardX.value.toFixed(2)}px, ${cardY.value.toFixed(2)}px, 0) rotate(${twist.value.toFixed(2)}deg)`;
+    };
+
+    const tick = (now: number) => {
+      const elapsed = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      acc += elapsed;
+
+      let moving = false;
+      while (acc >= STEP) {
+        acc -= STEP;
+        stepSpring(endX, 180, 22, STEP);
+        stepSpring(endY, 180, 22, STEP);
+        cardX.target = endX.value;
+        cardY.target = endY.value;
+        twist.target = -cardX.value * 0.7;
+        moving =
+          stepSpring(cardX, 120, 13, STEP) ||
+          stepSpring(cardY, 120, 13, STEP) ||
+          stepSpring(twist, 90, 11, STEP) ||
+          moving;
+      }
+
+      paint();
+      if (moving || held) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const wake = () => {
+      if (raf) return;
+      last = performance.now();
+      acc = 0;
+      raf = requestAnimationFrame(tick);
+    };
+
+    const clamp = (v: number) => Math.max(-limit, Math.min(limit, v));
+
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
-      dragRef.current = { id: e.pointerId, dx: e.clientX, dy: e.clientY };
-      setDrag((d) => ({ ...d, live: true }));
+      id = e.pointerId;
+      dx = e.clientX;
+      dy = e.clientY;
+      held = true;
+      setLive(true);
       el.setPointerCapture(e.pointerId);
+      if (calm) {
+        endX.target = 0;
+        endY.target = 0;
+      }
     };
+
     const onMove = (e: PointerEvent) => {
-      const d = dragRef.current;
-      if (!d || d.id !== e.pointerId) return;
-      const limit = 120;
-      const clamp = (v: number) => Math.max(-limit, Math.min(limit, v));
-      setDrag({ x: clamp(e.clientX - d.dx), y: clamp(e.clientY - d.dy), live: true });
+      if (!held || e.pointerId !== id) return;
+      endX.target = calm ? 0 : clamp(e.clientX - dx);
+      endY.target = calm ? 0 : clamp(e.clientY - dy);
+      if (calm) {
+        cardX.value = 0;
+        cardY.value = 0;
+        twist.value = 0;
+        paint();
+        return;
+      }
+      wake();
     };
+
     const onUp = (e: PointerEvent) => {
-      if (!dragRef.current || dragRef.current.id !== e.pointerId) return;
-      dragRef.current = null;
-      setDrag({ x: 0, y: 0, live: false });
+      if (!held || e.pointerId !== id) return;
+      held = false;
+      setLive(false);
+      endX.target = 0;
+      endY.target = 0;
+      wake();
     };
+
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onUp);
+
     return () => {
+      cancelAnimationFrame(raf);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
     };
-  }, []);
+  }, [calm]);
 
   return (
     <div
+      ref={rootRef}
       className={className}
       style={{
         position: "absolute",
@@ -113,10 +213,10 @@ export function CaseTag({ className = "" }: { className?: string }) {
         height: CARD_TOP + H,
         zIndex: 20,
         pointerEvents: "none",
-        transform: `translate3d(${drag.x}px, ${drag.y}px, 0)`,
-        transition: drag.live || calm ? "none" : "transform 520ms cubic-bezier(0.22, 1.4, 0.36, 1)",
+        transform: "translate3d(0px, 0px, 0) rotate(0deg)",
+        transition: "none",
         touchAction: "none",
-        cursor: drag.live ? "grabbing" : "grab",
+        cursor: live ? "grabbing" : "grab",
       }}
     >
       {/* The strap. It hangs from the ring's lower edge down into the card's
