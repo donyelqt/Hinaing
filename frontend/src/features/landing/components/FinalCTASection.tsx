@@ -25,6 +25,45 @@ export function FinalCTASection() {
             Talk to us
           </Link>
         </div>
+        <p className="mt-8 text-xs text-slate-500 sm:mt-10">
+          Baguio photography:{" "}
+          <a
+            href="https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-hill-EZ5E9Lt8x2c"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-slate-300 underline-offset-2 text-slate-700 hover:decoration-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 rounded-sm"
+          >
+            Jeff Ebue
+          </a>
+          ,{" "}
+          <a
+            href="https://unsplash.com/photos/an-aerial-view-of-a-city-surrounded-by-mountains-ozLMmLSa5Bw"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-slate-300 underline-offset-2 text-slate-700 hover:decoration-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 rounded-sm"
+          >
+            Manosim
+          </a>
+          ,{" "}
+          <a
+            href="https://unsplash.com/photos/a-town-in-the-mountains-1pwpsrjAy4E"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-slate-300 underline-offset-2 text-slate-700 hover:decoration-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 rounded-sm"
+          >
+            Ivanarc
+          </a>
+          , and{" "}
+          <a
+            href="https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-IgbzCPujiZQ"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-slate-300 underline-offset-2 text-slate-700 hover:decoration-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 rounded-sm"
+          >
+            Johan Roxas
+          </a>{" "}
+          on Unsplash.
+        </p>
       </div>
     </section>
   );
