@@ -136,8 +136,10 @@ export function BaguioSlideshow() {
       {/* The controls sit over the photo's lower right on wide frames, where
           there is room. On a phone the frame is too small to carry a pair of
           36px targets, so they move below it and the photograph stays
-          unobstructed. */}
-      <div className="absolute right-0 top-full mt-2 flex gap-1.5 sm:bottom-3 sm:right-3 sm:top-auto sm:mt-0 sm:gap-2">
+          unobstructed. They move below the photo's left edge rather than
+          its right, because the ledger's access badge hangs on the right and
+          swings across that side of the band when it is pulled. */}
+      <div className="absolute left-0 top-full mt-2 flex gap-1.5 sm:bottom-3 sm:left-auto sm:right-3 sm:top-auto sm:mt-0 sm:gap-2">
         <button
           type="button"
           onClick={() => step(-1)}
