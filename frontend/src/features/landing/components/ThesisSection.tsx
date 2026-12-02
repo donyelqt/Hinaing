@@ -18,11 +18,6 @@ export function ThesisSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         {/* Header Section */}
         <div className="mb-20 max-w-3xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-slate-200 bg-white p-1 shadow-sm">
-            <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">
-              Academic Research
-            </span>
-          </div>
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">
               AgenticHinAIng
@@ -170,16 +165,9 @@ export function ThesisSection() {
 
         {/* Call to Action */}
         <div className="mt-16 text-center">
-          <p className="text-sm text-slate-600 mb-4 font-medium">
+          <p className="text-sm text-slate-600 font-medium">
             Advancing the field of Automated Social Listening
           </p>
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-mono font-semibold text-brand-from shadow-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_12px_32px_-16px_rgb(var(--brand-from-rgb)_/_0.25)] hover:scale-105 cursor-default motion-reduce:transition-none motion-reduce:hover:scale-100">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            RESEARCH_ACTIVE: Epistemic Truth Discovery
-          </div>
         </div>
       </div>
     </section>
