@@ -66,28 +66,33 @@ const MAX_SWING = 20;
    strap goes taut. */
 const PULL_LIMIT = 90;
 
+/* A tap is a press that neither travels nor lingers. The slop is generous
+   enough to survive a thumb, and the window is long enough that a slow
+   press still counts as a tap. */
+const TAP_SLOP = 9;
+const TAP_MS = 600;
+
+/* Angular speed a firm tap gives the card, in degrees per second. A badge
+   on a lanyard is light, so a tap can move it fast. */
+const IMPULSE_DEG_S = 105;
+
+/* Free swing is a real pendulum, not a spring. The restoring term is
+   sin(angle), which means the card slows as it reaches the top of its arc
+   instead of tracking the pointer in a straight line. */
+const PENDULUM_W2 = 32;
+const PENDULUM_DAMPING = 1.9;
+
+/* Motor gains. Stiff enough that the card tracks the pointer, damped
+   enough that it does not chatter under the finger. */
+const MOTOR_KP = 260;
+const MOTOR_KD = 26;
+
 const STEP = 1 / 120;
-
-type Spring = { value: number; velocity: number; target: number };
-
-/* One fixed-step integration of a damped spring. Returns true while moving.
-   A fixed step keeps the motion the same at any frame rate. */
-function stepSpring(s: Spring, stiffness: number, damping: number, dt: number): boolean {
-  const f = -stiffness * (s.value - s.target) - damping * s.velocity;
-  s.velocity += f * dt;
-  s.value += s.velocity * dt;
-  if (Math.abs(s.velocity) < 0.002 && Math.abs(s.value - s.target) < 0.002) {
-    s.value = s.target;
-    s.velocity = 0;
-    return false;
-  }
-  return true;
-}
 
 export function CaseTag({ className = "" }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const pivotRef = useRef<HTMLDivElement | null>(null);
-  const faceRef = useRef<HTMLDivElement | null>(null);
+  const faceRef = useRef<HTMLButtonElement | null>(null);
   const [lx, setLx] = useState(50);
   const [live, setLive] = useState(false);
   const [calm, setCalm] = useState(false);
@@ -121,22 +126,38 @@ export function CaseTag({ className = "" }: { className?: string }) {
     const pivot = pivotRef.current;
     if (!el || !pivot) return;
 
-    // One degree of freedom, because a card on a lanyard has one. The
-    // pointer pulls the card's far end sideways, which torques the card
-    // about its punched hole. The pointer's own position is smoothed by a
-    // spring, so the pull has weight instead of snapping to the cursor.
-    const pull: Spring = { value: 0, velocity: 0, target: 0 };
-    const swing: Spring = { value: 0, velocity: 0, target: 0 };
+    /* One physical model serves both gestures. The card hangs on the
+       punched hole, so it has one degree of freedom: an angle and an
+       angular velocity. Gravity restores it toward vertical through
+       sin(angle). Damping bleeds the motion away. A pointer, when it is
+       dragging, acts as a motor that pulls the angle toward a target. When
+       the pointer lets go, the motor stops and the card keeps whatever
+       velocity it had, so it swings out on its own and settles. Nothing
+       teleports and nothing restarts.
+
+       A tap is the same plant without the motor. The press gives the card
+       an angular impulse and the card swings free. A drag and a tap are two
+       inputs to one object, not two interaction systems. */
+
+    const DEG = Math.PI / 180;
+    const MAX_FREE = 26 * DEG;
+
+    let angle = 0;
+    let omega = 0;
+    let target = 0;
+    let motor = false;
 
     let raf = 0;
     let last = 0;
     let acc = 0;
     let held = false;
+    let dragged = false;
     let id = 0;
-    let dx = 0;
+    let downX = 0;
+    let downT = 0;
 
     const paint = () => {
-      pivot.style.transform = `rotate(${swing.value.toFixed(2)}deg)`;
+      pivot.style.transform = `rotate(${(angle / DEG).toFixed(2)}deg)`;
     };
 
     const tick = (now: number) => {
@@ -144,22 +165,33 @@ export function CaseTag({ className = "" }: { className?: string }) {
       last = now;
       acc += elapsed;
 
-      let moving = false;
       while (acc >= STEP) {
         acc -= STEP;
-        // The angle the pull asks for, saturated at the swing cap. The gain
-        // is set so a full pull lands on the cap rather than passing it.
-        const asked = (pull.value / PULL_LIMIT) * MAX_SWING;
-        swing.target = Math.max(-MAX_SWING, Math.min(MAX_SWING, asked));
-        // Both springs step every tick. Short-circuiting this chain would
-        // leave one of them frozen while the other moved, which reads as a
-        // stutter rather than as weight.
-        const a = stepSpring(pull, 180, 22, STEP);
-        const b = stepSpring(swing, 90, 11, STEP);
-        moving = a || b || moving;
+        const a = angle;
+        const w = omega;
+        let force = -PENDULUM_W2 * Math.sin(a) - PENDULUM_DAMPING * w;
+        if (motor) {
+          force += MOTOR_KP * (target - a) - MOTOR_KD * w;
+        }
+        omega += force * STEP;
+        angle += omega * STEP;
+        if (angle > MAX_FREE) {
+          angle = MAX_FREE;
+          if (omega > 0) omega = 0;
+        } else if (angle < -MAX_FREE) {
+          angle = -MAX_FREE;
+          if (omega < 0) omega = 0;
+        }
       }
 
       paint();
+      /* The loop keeps running while the card still has motion, and while a
+         pointer is holding it. The stop test reads live state outside the
+         fixed-step branch, because a frame shorter than one step
+         integrates nothing and would otherwise freeze the card a frame
+         after any impulse. */
+      const moving =
+        Math.abs(angle) > 0.0005 || Math.abs(omega) > 0.002 || motor;
       if (moving || held) {
         raf = requestAnimationFrame(tick);
       } else {
@@ -176,27 +208,48 @@ export function CaseTag({ className = "" }: { className?: string }) {
 
     const clamp = (v: number) => Math.max(-PULL_LIMIT, Math.min(PULL_LIMIT, v));
 
+    /* The pointer's horizontal offset from the hole becomes the lean the
+       motor aims for. The offset is measured from the hole, not from the
+       pointer's grab point, so the card always hangs from the hole and the
+       pointer never teleports the card. */
+    const readLean = (clientX: number) => {
+      const r = el.getBoundingClientRect();
+      const pivotX = r.left + r.width / 2;
+      const asked = (clamp(clientX - pivotX) / PULL_LIMIT) * MAX_SWING;
+      return asked * DEG;
+    };
+
+    /* A tap pushes the card down on the side that was hit, so the card
+       rotates away from the finger. The magnitude grows with how far from
+       the centre the tap landed, but never drops to nothing, so a centred
+       tap still moves it. */
+    const kick = (clientX: number) => {
+      const r = el.getBoundingClientRect();
+      const pivotX = r.left + r.width / 2;
+      const off = clientX - pivotX;
+      const side = off >= 0 ? 1 : -1;
+      const reach = Math.min(1, Math.abs(off) / (r.width / 2));
+      omega += side * IMPULSE_DEG_S * DEG * (0.55 + 0.45 * reach);
+      wake();
+    };
+
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       id = e.pointerId;
-      dx = e.clientX;
+      downX = e.clientX;
+      downT = e.timeStamp;
+      dragged = false;
       held = true;
       setLive(true);
       el.setPointerCapture(e.pointerId);
-      if (calm) pull.target = 0;
     };
 
     const onMove = (e: PointerEvent) => {
-      if (!held || e.pointerId !== id) return;
-      pull.target = calm ? 0 : clamp(e.clientX - dx);
-      if (calm) {
-        pull.value = 0;
-        pull.velocity = 0;
-        swing.value = 0;
-        swing.velocity = 0;
-        paint();
-        return;
-      }
+      if (calm || !held || e.pointerId !== id) return;
+      if (Math.abs(e.clientX - downX) > TAP_SLOP) dragged = true;
+      if (!dragged) return;
+      motor = true;
+      target = readLean(e.clientX);
       wake();
     };
 
@@ -204,7 +257,35 @@ export function CaseTag({ className = "" }: { className?: string }) {
       if (!held || e.pointerId !== id) return;
       held = false;
       setLive(false);
-      pull.target = 0;
+      const wasTap = !dragged && e.timeStamp - downT < TAP_MS;
+      if (calm) {
+        motor = false;
+        target = 0;
+        return;
+      }
+      if (wasTap) {
+        /* A tap ends the grip before it gives the kick, so the card starts
+           its swing from rest rather than from the pointer's lean. */
+        motor = false;
+        target = 0;
+        kick(e.clientX);
+      } else {
+        /* A drag hands the card's own velocity to the free swing. */
+        motor = false;
+        target = 0;
+      }
+      wake();
+    };
+
+    /* Keyboard users get the same impulse as a pointer tap. The card is
+       decorative, but it is interactive, so it needs a reachable control
+       that produces the same response. */
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (calm) return;
+      /* A keyboard impulse has no hit side, so it kicks to the right. */
+      omega += IMPULSE_DEG_S * DEG * 0.7;
       wake();
     };
 
@@ -212,6 +293,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onUp);
+    el.addEventListener("keydown", onKey);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -219,6 +301,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
+      el.removeEventListener("keydown", onKey);
     };
   }, [calm]);
 
@@ -234,8 +317,6 @@ export function CaseTag({ className = "" }: { className?: string }) {
         zIndex: 20,
         pointerEvents: "none",
         transition: "none",
-        touchAction: "none",
-        cursor: live ? "grabbing" : "grab",
       }}
     >
       {/* The split ring, hooked over the ledger's bottom border. Its middle
@@ -394,9 +475,16 @@ export function CaseTag({ className = "" }: { className?: string }) {
       {/* The card's face. It carries the pointer, so the light tracks only
           over the card and not over the ring or the strap. Selection is
           off, because a drag on the card is a pull, and a pull that selects
-          the card's own print paints a blue highlight over the artwork. */}
-      <div
+          the card's own print paints a blue highlight over the artwork.
+
+          It is a button, because it takes a tap and a drag. A button gives
+          keyboard users the same impulse as a pointer tap, plus a focus
+          ring that names where they are on the page. */}
+      <button
         ref={faceRef}
+        type="button"
+        aria-label="Swing the Hinaing access card"
+        className="rounded-[9px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
         style={{
           position: "absolute",
           top: CARD_TOP,
@@ -406,7 +494,15 @@ export function CaseTag({ className = "" }: { className?: string }) {
           WebkitUserSelect: "none",
           width: W,
           height: H,
+          padding: 0,
+          border: 0,
+          background: "transparent",
           pointerEvents: "auto",
+          cursor: live ? "grabbing" : "grab",
+          /* The pull is horizontal, so vertical panning must stay with the
+             page. Pan-x hands the browser the vertical axis and gives this
+             element the horizontal one. */
+          touchAction: "pan-x",
           zIndex: 3,
         }}
       >
@@ -526,7 +622,7 @@ export function CaseTag({ className = "" }: { className?: string }) {
             If found, return to hinaing.app - HNG-0142
           </div>
         </div>
-      </div>
+      </button>
       </div>
     </div>
   );
