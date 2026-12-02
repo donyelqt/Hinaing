@@ -9,9 +9,6 @@ export function HowItWorksSection() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 max-w-2xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-slate-200 bg-white p-1 shadow-sm">
-            <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">Agentic AI Workflow</span>
-          </div>
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             How it <span className="brand-gradient bg-clip-text text-transparent">works</span>
           </h2>

@@ -123,9 +123,6 @@ export function TechniquesSection() {
     <section id="techniques" className="relative bg-slate-50 py-24 border-t border-slate-200">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         <div className="mb-20 max-w-2xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center justify-center -space-x-px rounded-md border border-slate-200 bg-white p-1 shadow-sm">
-            <span className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-widest text-brand-from">System Architecture</span>
-          </div>
           <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             <span className="brand-gradient bg-clip-text text-transparent">Agentic AI Engineering</span> for Civic Intelligence
           </h2>
