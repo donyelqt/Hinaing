@@ -1,0 +1,42 @@
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* html:root outranks globals.css's "html, body" regardless of import order, so the reserved gutter stays off this route. */
+html:root {
+  scrollbar-gutter: auto;
+}
+
+.scroll-progress-rail {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-progress-rail {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 2px;
+    z-index: 40;
+    pointer-events: none;
+    background: transparent;
+  }
+}
+
+.scroll-progress-thumb {
+  height: 100%;
+  width: 100%;
+  transform-origin: top;
+  background: rgb(var(--brand-from-rgb));
+}
+
+@media (prefers-reduced-motion: reduce) {
+}

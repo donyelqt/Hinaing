@@ -10,6 +10,7 @@ import { UseCasesSection } from "./components/UseCasesSection";
 import { FAQSection } from "./components/FAQSection";
 import { FinalCTASection } from "./components/FinalCTASection";
 import { ScrollReveal } from "./components/ScrollReveal";
+import { ScrollProgressRail } from "./components/ScrollProgressRail";
 
 export function LandingPage() {
   return (
@@ -47,6 +48,7 @@ export function LandingPage() {
           <FinalCTASection />
         </ScrollReveal>
       </main>
+      <ScrollProgressRail />
     </div>
   );
 }
