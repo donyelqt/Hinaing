@@ -28,7 +28,11 @@ html:root body {
   display: none;
 }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 64rem) {
+/* Width gate only. A hover or pointer test hides the rail on Windows laptops
+   with touchscreens, which report coarse pointers in tablet mode no matter how
+   wide the window is. The reference site gates on width alone for the same
+   reason. Below 64rem a phone keeps the OS scrollbar. */
+@media (min-width: 64rem) {
   .scrollbar-rail {
     position: fixed;
     top: 6rem;
