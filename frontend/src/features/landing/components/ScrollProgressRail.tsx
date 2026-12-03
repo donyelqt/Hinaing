@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const clamp = (value: number, min: number, max: number) =>
   value < min ? min : value > max ? max : value;
 
-const THUMB_MIN_HEIGHT = 44;
+const ISLAND_MIN_HEIGHT = 44;
 const ARROW_KEY_STEP = 64;
 const PAGE_KEY_VIEWPORT_RATIO = 0.9;
 
@@ -16,10 +16,14 @@ const CLOCK_SPAN_MINUTES = 480;
 
 const pad = (value: number) => value.toString().padStart(2, "0");
 
+// One element owns the whole rail, as the reference site ships it. The island is
+// the drag handle, the dial, the readout, and the gauge. A second, smaller
+// handle at the same anchor stacked two pointer targets on top of each other,
+// which is both a visual chip and a 2.5.8 target-crowding failure.
 export function ScrollProgressRail() {
   const railRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const thumbRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
   const islandRef = useRef<HTMLDivElement>(null);
   const hourRef = useRef<HTMLDivElement>(null);
   const minuteRef = useRef<HTMLDivElement>(null);
@@ -29,13 +33,13 @@ export function ScrollProgressRail() {
   useEffect(() => {
     const rail = railRef.current;
     const track = trackRef.current;
-    const thumb = thumbRef.current;
+    const fill = fillRef.current;
     const island = islandRef.current;
     const hour = hourRef.current;
     const minute = minuteRef.current;
     const time = timeRef.current;
     const period = periodRef.current;
-    if (!rail || !track || !thumb || !island || !hour || !minute || !time || !period) return;
+    if (!rail || !track || !fill || !island || !hour || !minute || !time || !period) return;
 
     // Tailwind's base pins `html, body { height: 100% }` and this route sets
     // `overflow-x: hidden` on both, which makes body the scroll container.
@@ -48,12 +52,10 @@ export function ScrollProgressRail() {
 
     let maxScroll = 1;
     let trackH = 0;
-    let thumbH = 0;
     let islandH = 0;
     let travel = 0;
 
     let dragging = false;
-    let capturedNode: HTMLElement = thumb;
     let capturedPointerId: number | null = null;
     let grabOffset = 0;
     let pendingClientY = 0;
@@ -63,19 +65,22 @@ export function ScrollProgressRail() {
       const doc = getScroller();
       const contentH = Math.max(doc.scrollHeight, document.body.scrollHeight);
       trackH = track.clientHeight;
-      thumbH = Math.min(Math.max((trackH * window.innerHeight) / contentH, THUMB_MIN_HEIGHT), trackH);
-      thumb.style.height = thumbH + "px";
-      islandH = island.offsetHeight;
+      islandH = Math.min(
+        Math.max((trackH * window.innerHeight) / contentH, ISLAND_MIN_HEIGHT),
+        trackH,
+      );
+      island.style.height = islandH + "px";
+      travel = Math.max(trackH - islandH, 0);
     };
 
     const update = () => {
       const doc = getScroller();
       const scrollPos = doc === document.documentElement ? window.scrollY : doc.scrollTop;
       const progress = clamp(scrollPos / maxScroll, 0, 1);
+      const offset = progress * travel;
 
-      const thumbTop = progress * Math.max(trackH - thumbH, 0);
-      thumb.style.transform = "translateY(" + thumbTop + "px)";
-      island.style.transform = "translateY(" + progress * Math.max(trackH - islandH, 0) + "px)";
+      island.style.transform = "translateY(" + offset + "px)";
+      fill.style.height = (progress * 100).toFixed(3) + "%";
 
       const minutes = CLOCK_START_MINUTES + CLOCK_SPAN_MINUTES * progress;
       const hours24 = Math.floor(minutes / 60);
@@ -85,7 +90,7 @@ export function ScrollProgressRail() {
       minute.style.transform = "rotate(" + (progress * CLOCK_SPAN_MINUTES) * 360 / 60 + "deg)";
       hour.style.transform = "rotate(" + (300 + 240 * progress) + "deg)";
 
-      thumb.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+      island.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     };
 
     const measureAndUpdate = () => {
@@ -110,8 +115,8 @@ export function ScrollProgressRail() {
     };
 
     const releaseCapture = () => {
-      if (capturedPointerId !== null && capturedNode.hasPointerCapture(capturedPointerId)) {
-        capturedNode.releasePointerCapture(capturedPointerId);
+      if (capturedPointerId !== null && island.hasPointerCapture(capturedPointerId)) {
+        island.releasePointerCapture(capturedPointerId);
       }
       capturedPointerId = null;
     };
@@ -129,11 +134,9 @@ export function ScrollProgressRail() {
 
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0) return;
-      capturedNode = event.currentTarget as HTMLElement;
       capturedPointerId = event.pointerId;
-      capturedNode.setPointerCapture(event.pointerId);
-      grabOffset = event.clientY - capturedNode.getBoundingClientRect().top;
-      travel = Math.max(trackH - capturedNode.offsetHeight, 0);
+      island.setPointerCapture(event.pointerId);
+      grabOffset = event.clientY - island.getBoundingClientRect().top;
       dragging = true;
       rail.dataset.dragging = "true";
     };
@@ -147,8 +150,8 @@ export function ScrollProgressRail() {
         frameId = 0;
         if (!dragging) return;
         const trackRect = track.getBoundingClientRect();
-        const nodeTop = clamp(pendingClientY - grabOffset - trackRect.top, 0, travel);
-        scrollTo((nodeTop * maxScroll) / travel, false);
+        const top = clamp(pendingClientY - grabOffset - trackRect.top, 0, travel);
+        scrollTo((top * maxScroll) / travel, false);
       });
     };
 
@@ -166,12 +169,12 @@ export function ScrollProgressRail() {
 
     const onRailPointerDown = (event: PointerEvent) => {
       if (event.button !== 0) return;
-      if (event.target === thumb || event.target === island) return;
+      if (event.target === island || island.contains(event.target as Node)) return;
       const ratio = clamp((event.clientY - track.getBoundingClientRect().top) / trackH, 0, 1);
       scrollTo(ratio * maxScroll, true);
     };
 
-    const onThumbKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       const pageStep = window.innerHeight * PAGE_KEY_VIEWPORT_RATIO;
       const doc = getScroller();
       const current = doc === document.documentElement ? window.scrollY : doc.scrollTop;
@@ -202,15 +205,12 @@ export function ScrollProgressRail() {
       scrollTo(top, false);
     };
 
-    const handles: HTMLElement[] = [thumb, island];
-    for (const handle of handles) {
-      handle.addEventListener("pointerdown", onPointerDown);
-      handle.addEventListener("pointermove", onPointerMove);
-      handle.addEventListener("pointerup", onPointerUp);
-      handle.addEventListener("pointercancel", onPointerCancel);
-      handle.addEventListener("lostpointercapture", onLostPointerCapture);
-    }
-    thumb.addEventListener("keydown", onThumbKeyDown);
+    island.addEventListener("pointerdown", onPointerDown);
+    island.addEventListener("pointermove", onPointerMove);
+    island.addEventListener("pointerup", onPointerUp);
+    island.addEventListener("pointercancel", onPointerCancel);
+    island.addEventListener("lostpointercapture", onLostPointerCapture);
+    island.addEventListener("keydown", onKeyDown);
     rail.addEventListener("pointerdown", onRailPointerDown);
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -219,14 +219,12 @@ export function ScrollProgressRail() {
     measureAndUpdate();
 
     return () => {
-      for (const handle of handles) {
-        handle.removeEventListener("pointerdown", onPointerDown);
-        handle.removeEventListener("pointermove", onPointerMove);
-        handle.removeEventListener("pointerup", onPointerUp);
-        handle.removeEventListener("pointercancel", onPointerCancel);
-        handle.removeEventListener("lostpointercapture", onLostPointerCapture);
-      }
-      thumb.removeEventListener("keydown", onThumbKeyDown);
+      island.removeEventListener("pointerdown", onPointerDown);
+      island.removeEventListener("pointermove", onPointerMove);
+      island.removeEventListener("pointerup", onPointerUp);
+      island.removeEventListener("pointercancel", onPointerCancel);
+      island.removeEventListener("lostpointercapture", onLostPointerCapture);
+      island.removeEventListener("keydown", onKeyDown);
       rail.removeEventListener("pointerdown", onRailPointerDown);
 
       window.removeEventListener("scroll", onScroll);
@@ -241,8 +239,19 @@ export function ScrollProgressRail() {
 
   return (
     <div className="scrollbar-rail" ref={railRef}>
-      <div className="scrollbar-track" ref={trackRef} />
-      <div className="scrollbar-island" ref={islandRef} aria-hidden="true">
+      <div className="scrollbar-track" ref={trackRef}>
+        <div className="scrollbar-fill" ref={fillRef} />
+      </div>
+      <div
+        ref={islandRef}
+        className="scrollbar-island"
+        tabIndex={0}
+        role="slider"
+        aria-label="Page scroll"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={0}
+      >
         <div className="scrollbar-dial">
           <div className="scrollbar-dial-hour" ref={hourRef} />
           <div className="scrollbar-dial-minute" ref={minuteRef} />
@@ -256,16 +265,6 @@ export function ScrollProgressRail() {
           </span>
         </div>
       </div>
-      <div
-        ref={thumbRef}
-        className="scrollbar-thumb"
-        tabIndex={0}
-        role="slider"
-        aria-label="Page scroll"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={0}
-      />
     </div>
   );
 }
