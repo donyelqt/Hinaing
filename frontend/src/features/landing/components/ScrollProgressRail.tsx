@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const clamp = (value: number, min: number, max: number) =>
   value < min ? min : value > max ? max : value;
 
-const ISLAND_MIN_HEIGHT = 44;
+const ISLAND_HEIGHT = 72;
 const ARROW_KEY_STEP = 64;
 const PAGE_KEY_VIEWPORT_RATIO = 0.9;
 
@@ -62,14 +62,11 @@ export function ScrollProgressRail() {
     let frameId = 0;
 
     const measure = () => {
-      const doc = getScroller();
-      const contentH = Math.max(doc.scrollHeight, document.body.scrollHeight);
+      // The island keeps a fixed height, as the reference site ships it. It is a
+      // stylised island, not a scrollbar thumb, so it must not shrink with page
+      // length and crush the dial against the readout.
       trackH = track.clientHeight;
-      islandH = Math.min(
-        Math.max((trackH * window.innerHeight) / contentH, ISLAND_MIN_HEIGHT),
-        trackH,
-      );
-      island.style.height = islandH + "px";
+      islandH = Math.min(island.offsetHeight || ISLAND_HEIGHT, trackH);
       travel = Math.max(trackH - islandH, 0);
     };
 
