@@ -44,8 +44,9 @@ html:root body {
   }
 }
 
-/* The 2px line is a gauge, not a control. The pill and the clock are the two
-   things a pointer can grab, so the rail itself is inert. */
+/* The 2px line is the gauge, and one element sits on it. The reference site
+   puts the drag handle and the readout in the same rounded island rather than
+   stacking a second, smaller chip over it, so there is one target to grab. */
 .scrollbar-track {
   position: absolute;
   top: 0;
@@ -55,70 +56,49 @@ html:root body {
   width: 2px;
   border-radius: 9999px;
   background: rgb(15 23 42 / 0.06);
-  overflow: visible;
 }
 
-.scrollbar-thumb {
-  position: absolute;
-  left: 50%;
-  margin-left: -12px;
-  width: 24px;
-  height: 72px;
+/* Fills from the top as the page descends, same way the track reads. */
+.scrollbar-fill {
+  width: 100%;
+  height: 0;
   border-radius: 9999px;
   background: #0f172a;
-  border: 0;
-  padding: 0;
-  transform: translateY(0);
-  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.scrollbar-thumb::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 2px;
-  height: 1.5rem;
-  border-radius: 1px;
-  background: rgb(255 255 255 / 0.55);
-}
-
-.scrollbar-thumb:active {
-  background: #334155;
-}
-
-/* The clock rides the same gauge as the thumb, and drags the page with it.
-   Footnote: the hands move with the scroll position, like the reference site. */
 .scrollbar-island {
   position: absolute;
   top: 0;
   left: 50%;
   margin-left: -30px;
   display: flex;
-  width: 60px;
-  height: 224px;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   gap: 2px;
+  width: 60px;
+  height: 72px;
   padding: 12px;
-  border-radius: 28px;
+  border-radius: 9999px;
   background: rgba(15, 23, 42, 0.92);
   box-shadow: 0 24px 60px -32px rgb(2 6 23 / 85%);
   color: #fff;
   cursor: grab;
   overflow: hidden;
+  user-select: none;
+  touch-action: none;
 }
 
 .scrollbar-rail[data-dragging="true"] .scrollbar-island {
   cursor: grabbing;
+  border-radius: 28px;
 }
 
 .scrollbar-dial {
   position: relative;
   width: 2rem;
   height: 2rem;
+  flex: none;
 }
 
 .scrollbar-dial::before {
@@ -129,7 +109,7 @@ html:root body {
   background: #fff;
 }
 
-/* Minute hand. minutes/60 of a full turn. */
+/* Minute hand. One turn of the page. */
 .scrollbar-dial-minute {
   position: absolute;
   inset: 0;
@@ -169,9 +149,22 @@ html:root body {
   transform-origin: 50% 100%;
 }
 
+/* The centre pin the hands pivot on. */
+.scrollbar-dial::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  margin-top: -1.5px;
+  border-radius: 9999px;
+  background: #0f172a;
+}
+
 .scrollbar-time {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -193,18 +186,22 @@ html:root body {
   line-height: 1.25;
 }
 
-.scrollbar-thumb:hover,
-.scrollbar-rail[data-dragging="true"] .scrollbar-thumb {
-  background: #334155;
+.scrollbar-island:hover {
+  border-radius: 28px;
 }
 
-.scrollbar-thumb:focus-visible {
+.scrollbar-island:focus-visible {
   outline: 2px solid #0f172a;
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrollbar-thumb {
-    transition: none;
+  .scrollbar-island {
+    border-radius: 9999px;
+  }
+
+  .scrollbar-rail[data-dragging="true"] .scrollbar-island,
+  .scrollbar-island:hover {
+    border-radius: 9999px;
   }
 }
