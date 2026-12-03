@@ -14,29 +14,197 @@ html:root {
   scrollbar-gutter: auto;
 }
 
-.scroll-progress-rail {
+/*
+ * Tailwind's preflight pins `html, body { height: 100% }`, which makes body the
+ * scroll container on this route. A scrolling body reads window.scrollY = 0 and
+ * fires no window scroll event, so scroll-driven UI freezes.
+ * Unpinning makes the document itself scroll, which is what the rail measures.
+ */ html:root,
+html:root body {
+  height: auto;
+}
+
+.scrollbar-rail {
   display: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .scroll-progress-rail {
+@media (hover: hover) and (pointer: fine) and (min-width: 64rem) {
+  .scrollbar-rail {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 2px;
-    z-index: 40;
-    pointer-events: none;
+    top: 6rem;
+    right: 1rem;
+    bottom: 6rem;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    width: 44px;
+    touch-action: none;
     background: transparent;
+    pointer-events: auto;
   }
 }
 
-.scroll-progress-thumb {
-  height: 100%;
-  width: 100%;
-  transform-origin: top;
-  background: rgb(var(--brand-from-rgb));
+/* The 2px line is a gauge, not a control. The pill and the clock are the two
+   things a pointer can grab, so the rail itself is inert. */
+.scrollbar-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -1px;
+  width: 2px;
+  border-radius: 9999px;
+  background: rgb(15 23 42 / 0.06);
+  overflow: visible;
+}
+
+.scrollbar-thumb {
+  position: absolute;
+  left: 50%;
+  margin-left: -12px;
+  width: 24px;
+  height: 72px;
+  border-radius: 9999px;
+  background: #0f172a;
+  border: 0;
+  padding: 0;
+  transform: translateY(0);
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scrollbar-thumb::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 1.5rem;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.scrollbar-thumb:active {
+  background: #334155;
+}
+
+/* The clock rides the same gauge as the thumb, and drags the page with it.
+   Footnote: the hands move with the scroll position, like the reference site. */
+.scrollbar-island {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -30px;
+  display: flex;
+  width: 60px;
+  height: 224px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 24px 60px -32px rgb(2 6 23 / 85%);
+  color: #fff;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.scrollbar-rail[data-dragging="true"] .scrollbar-island {
+  cursor: grabbing;
+}
+
+.scrollbar-dial {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+}
+
+.scrollbar-dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #fff;
+}
+
+/* Minute hand. minutes/60 of a full turn. */
+.scrollbar-dial-minute {
+  position: absolute;
+  inset: 0;
+}
+
+.scrollbar-dial-minute::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  margin-top: -10px;
+  border-radius: 9999px 9999px 0 0;
+  background: #0f172a;
+  transform-origin: 50% 100%;
+}
+
+/* Hour hand. 300deg at 10:00 through 540deg at 18:00. */
+.scrollbar-dial-hour {
+  position: absolute;
+  inset: 0;
+}
+
+.scrollbar-dial-hour::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  margin-top: -14px;
+  border-radius: 9999px 9999px 0 0;
+  background: #0f172a;
+  transform-origin: 50% 100%;
+}
+
+.scrollbar-time {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.scrollbar-time-now {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-time-period {
+  font-family: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  font-size: 8px;
+  line-height: 1.25;
+}
+
+.scrollbar-thumb:hover,
+.scrollbar-rail[data-dragging="true"] .scrollbar-thumb {
+  background: #334155;
+}
+
+.scrollbar-thumb:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scrollbar-thumb {
+    transition: none;
+  }
 }
