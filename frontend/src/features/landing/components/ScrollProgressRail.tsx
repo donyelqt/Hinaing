@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const clamp = (value: number, min: number, max: number) =>
   value < min ? min : value > max ? max : value;
 
-const ISLAND_HEIGHT = 72;
+const ISLAND_HEIGHT = 88;
 const ARROW_KEY_STEP = 64;
 const PAGE_KEY_VIEWPORT_RATIO = 0.9;
 
