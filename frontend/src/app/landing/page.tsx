@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LandingPage } from "@/features/landing";
+import "./landing.css";
 
 export const metadata: Metadata = {
   title: "HinAIng – Public Sentiment Radar for Baguio City",
