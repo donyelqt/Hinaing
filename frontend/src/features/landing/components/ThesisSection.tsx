@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { GraduationCap, BookOpen, Award, Target, Network, ArrowDown, ArrowRight, Sparkles, GitBranch, Database, Cpu, Brain, Layers, Zap, ShieldCheck } from "lucide-react";
+import { SECTION_HEADING_CLASS } from "../typography";
 
 export function ThesisSection() {
   const contributions = [
@@ -18,7 +19,7 @@ export function ThesisSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         {/* Header Section */}
         <div className="mb-20 max-w-3xl mx-auto text-center space-y-6">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className={SECTION_HEADING_CLASS}>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">
               AgenticHinAIng
             </span>

@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Brain, Cpu, Database, Zap, Users, Wrench, Repeat, Search, Sparkles, Award, Quote, ShieldCheck } from "lucide-react";
+import { SECTION_HEADING_CLASS } from "../typography";
 
 export function TechniquesSection() {
 
@@ -123,7 +124,7 @@ export function TechniquesSection() {
     <section id="techniques" className="relative bg-slate-50 py-24 border-t border-slate-200">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 xl:px-8">
         <div className="mb-20 max-w-2xl mx-auto text-center space-y-4">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className={SECTION_HEADING_CLASS}>
             <span className="brand-gradient bg-clip-text text-transparent">Agentic AI Engineering</span> for Civic Intelligence
           </h2>
           <p className="text-pretty text-lg text-slate-600 leading-relaxed">

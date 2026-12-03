@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
+import { SECTION_HEADING_CLASS } from "../typography";
 
 /* The section head. Left on the left line, so every h1 and h2 starts on the
    container's edge. No eyebrow, no number. */
 export function SectionHead({ title, lead }: { title: ReactNode; lead: string }) {
   return (
     <header className="mb-10 max-w-2xl space-y-3">
-      <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-        {title}
-      </h2>
+      <h2 className={SECTION_HEADING_CLASS}>{title}</h2>
       <p className="text-pretty text-lg leading-relaxed text-slate-600">{lead}</p>
     </header>
   );
