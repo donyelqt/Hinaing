@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { USE_CASES } from "../constants";
 import { Building2, Siren, Megaphone } from "lucide-react";
+import { SECTION_HEADING_CLASS } from "../typography";
 
 export function UseCasesSection() {
   // Define consistent styling for each use case
@@ -24,7 +25,7 @@ export function UseCasesSection() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="mb-16 max-w-2xl mx-auto text-center space-y-4">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className={SECTION_HEADING_CLASS}>
             Where it helps <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">most</span>
           </h2>
           <p className="text-pretty text-lg text-slate-600 leading-relaxed">

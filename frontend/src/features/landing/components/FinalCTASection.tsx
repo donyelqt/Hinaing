@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { CLOSING_HEADING_CLASS } from "../typography";
 
 export function FinalCTASection() {
   return (
     <section className="relative overflow-hidden border-t border-slate-100 bg-gradient-to-b from-slate-50 to-white">
       <div className="relative mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 lg:py-16 xl:px-8">
-        <h2 className="text-balance text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+        <h2 className={CLOSING_HEADING_CLASS}>
           Start monitoring public sentiment in Baguio today
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm text-slate-600 sm:text-base">

@@ -1,4 +1,6 @@
 
+import { SECTION_HEADING_CLASS } from "../typography";
+
 /* The tear edge repeats every 3% across the width, so it stays even whatever
    the card measures. 6px is the tooth depth. */
 const TEAR = `polygon(
@@ -37,7 +39,7 @@ export function LivePreviewSection() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 xl:px-8">
         <div className="grid gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center">
           <div className="space-y-8">
-            <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl leading-tight">
+            <h2 className={SECTION_HEADING_CLASS}>
               A briefing that feels like a colleague, <br className="hidden lg:block" />
               <span className="brand-gradient bg-clip-text text-transparent">not a dashboard.</span>
             </h2>
