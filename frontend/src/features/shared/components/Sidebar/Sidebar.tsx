@@ -124,7 +124,7 @@ export function Sidebar({
           transform transition-[transform,width] duration-300 ease-in-out motion-reduce:transition-none
           ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
           lg:translate-x-0 lg:relative lg:z-auto lg:flex-shrink-0
-          lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:overflow-x-hidden lg:sticky lg:top-8
+          lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:overflow-x-hidden lg:sticky lg:top-8 lg:self-start
           lg:rounded-2xl lg:bg-white lg:border lg:border-slate-200/60
           lg:transition-[width,padding] lg:duration-[350ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)] lg:motion-reduce:transition-none
           ${collapsed ? 'lg:w-[5.5rem] lg:p-4 lg:items-center' : 'lg:w-[20rem]'}
