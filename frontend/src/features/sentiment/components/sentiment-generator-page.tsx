@@ -627,7 +627,7 @@ export function SentimentGeneratorPage({ activePage = 'sentiment', onNavigate }:
               </div>
 
               {/* Live Preview — equal height, flat premium */}
-              <div className="flex h-full min-h-[900px] w-full max-w-md flex-col space-y-6 rounded-xl border border-slate-200/60 bg-white p-6 sm:mx-0 sm:max-w-none md:min-h-[920px] md:rounded-xl xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto xl:scrollbar-thin xl:scrollbar-thumb-slate-300 xl:scrollbar-track-transparent" role="region" aria-labelledby="preview-heading">
+              <div className="flex h-full w-full max-w-md flex-col space-y-6 rounded-xl border border-slate-200/60 bg-white p-6 sm:mx-0 sm:max-w-none md:rounded-xl xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:self-start xl:overflow-y-auto xl:scrollbar-thin xl:scrollbar-thumb-slate-300 xl:scrollbar-track-transparent" role="region" aria-labelledby="preview-heading">
                 <header className="space-y-1.5">
                   <h2 id="preview-heading" className="text-lg font-semibold text-slate-900">Live Snapshot Preview</h2>
                   <p className="text-xs text-slate-500">
