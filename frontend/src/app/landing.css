@@ -48,26 +48,46 @@ html:root body {
   }
 }
 
-/* The 2px line is the gauge, and one element sits on it. The reference site
-   puts the drag handle and the readout in the same rounded island rather than
-   stacking a second, smaller chip over it, so there is one target to grab. */
+/* The rail is a strip of printed stock, not a control. The band carries a
+   hairline rule down its centre and a torn inner edge, the same 3% tooth the
+   dispatch card uses, so the edge of the page reads as part of the paper the
+   page is printed on. The thumb is a printed block that slides the band. */
 .scrollbar-track {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  margin-left: -1px;
-  width: 2px;
-  border-radius: 9999px;
-  background: rgb(15 23 42 / 0.08);
+  margin-left: -7px;
+  width: 14px;
+  background: #fff;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 5px),
+    94% 100%, 88% calc(100% - 5px), 82% 100%, 76% calc(100% - 5px),
+    70% 100%, 64% calc(100% - 5px), 58% 100%, 52% calc(100% - 5px),
+    46% 100%, 40% calc(100% - 5px), 34% 100%, 28% calc(100% - 5px),
+    22% 100%, 16% calc(100% - 5px), 10% 100%, 4% calc(100% - 5px),
+    0 100%
+  );
 }
 
-/* Fills from the top as the page descends, same way the track reads. */
+/* The printed rule the block rides. */
+.scrollbar-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -0.5px;
+  width: 1px;
+  background: rgb(15 23 42 / 0.18);
+}
+
+/* Fills from the top as the page descends, printed ink over the rule. */
 .scrollbar-fill {
   width: 100%;
   height: 0;
-  border-radius: 9999px;
-  background: #fff;
+  background: rgb(15 23 42 / 0.55);
 }
 
 .scrollbar-island {
@@ -83,19 +103,29 @@ html:root body {
   width: 72px;
   height: 88px;
   padding: 14px;
-  border-radius: 9999px;
-  background: #fff;
-  box-shadow: 0 12px 28px -18px rgb(2 6 23 / 20%);
-  color: #0f172a;
+  border: 0;
+  border-radius: 4px;
+  background: #0f172a;
+  box-shadow: 0 10px 22px -14px rgb(2 6 23 / 55%);
+  color: #fff;
   cursor: grab;
   overflow: hidden;
   user-select: none;
   touch-action: none;
 }
 
+/* The block is a printed stamp: a hairline inner keyline, like a stamped rule. */
+.scrollbar-island::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 .scrollbar-rail[data-dragging="true"] .scrollbar-island {
   cursor: grabbing;
-  border-radius: 28px;
 }
 
 .scrollbar-dial {
@@ -110,7 +140,7 @@ html:root body {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: #0f172a;
+  background: #fff;
 }
 
 /* Minute hand. One turn of the page. */
@@ -129,7 +159,7 @@ html:root body {
   margin-left: -1px;
   margin-top: -10px;
   border-radius: 9999px 9999px 0 0;
-  background: #fff;
+  background: #0f172a;
   transform-origin: 50% 100%;
 }
 
@@ -149,7 +179,7 @@ html:root body {
   margin-left: -1px;
   margin-top: -14px;
   border-radius: 9999px 9999px 0 0;
-  background: #fff;
+  background: #0f172a;
   transform-origin: 50% 100%;
 }
 
@@ -164,7 +194,7 @@ html:root body {
   margin-left: -1.5px;
   margin-top: -1.5px;
   border-radius: 9999px;
-  background: #fff;
+  background: #0f172a;
 }
 
 .scrollbar-time {
@@ -173,7 +203,7 @@ html:root body {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  color: rgb(15 23 42 / 0.62);
+  color: rgb(255 255 255 / 0.72);
 }
 
 .scrollbar-time-now {
@@ -191,21 +221,21 @@ html:root body {
 }
 
 .scrollbar-island:hover {
-  border-radius: 28px;
+  background: #1e293b;
 }
 
 .scrollbar-island:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #0f172a;
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scrollbar-island {
-    border-radius: 9999px;
+    border-radius: 4px;
   }
 
   .scrollbar-rail[data-dragging="true"] .scrollbar-island,
   .scrollbar-island:hover {
-    border-radius: 9999px;
+    border-radius: 4px;
   }
 }
