@@ -29,6 +29,11 @@ html:root body {
    the scroll position, so it reverses if the user scrolls back to the top. */
 .scrollbar-rail {
   display: none;
+}
+
+/* The stock band is what stays hidden until the page moves. The clock island
+   is exempt, so the time is readable from the first screen. */
+.scrollbar-track {
   opacity: 0;
   animation: rail-reveal linear both;
   animation-timeline: scroll(root block);
@@ -39,6 +44,12 @@ html:root body {
     opacity: 0;
   }
   12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
     opacity: 1;
   }
 }
@@ -244,10 +255,10 @@ html:root body {
   outline-offset: 3px;
 }
 
-/* Reduced motion keeps the rail visible at rest. The fade is movement, and the
+/* Reduced motion keeps the band visible at rest. The fade is movement, and the
    affordance matters more than the entrance. */
 @media (prefers-reduced-motion: reduce) {
-  .scrollbar-rail {
+  .scrollbar-track {
     opacity: 1;
     animation: none;
   }
