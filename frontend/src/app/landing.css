@@ -130,7 +130,7 @@ html:root body {
   height: 88px;
   padding: 14px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 0;
   background: #0f172a;
   box-shadow: 0 10px 22px -14px rgb(2 6 23 / 55%);
   color: #fff;
@@ -138,6 +138,15 @@ html:root body {
   overflow: hidden;
   user-select: none;
   touch-action: none;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 5px),
+    94% 100%, 88% calc(100% - 5px), 82% 100%, 76% calc(100% - 5px),
+    70% 100%, 64% calc(100% - 5px), 58% 100%, 52% calc(100% - 5px),
+    46% 100%, 40% calc(100% - 5px), 34% 100%, 28% calc(100% - 5px),
+    22% 100%, 16% calc(100% - 5px), 10% 100%, 4% calc(100% - 5px),
+    0 100%
+  );
 }
 
 /* The block is a printed stamp: a hairline inner keyline, like a stamped rule. */
@@ -146,7 +155,7 @@ html:root body {
   position: absolute;
   inset: 4px;
   border: 1px solid rgb(255 255 255 / 0.28);
-  border-radius: 2px;
+  border-radius: 0;
   pointer-events: none;
 }
 
@@ -264,11 +273,11 @@ html:root body {
   }
 
   .scrollbar-island {
-    border-radius: 4px;
+    border-radius: 0;
   }
 
   .scrollbar-rail[data-dragging="true"] .scrollbar-island,
   .scrollbar-island:hover {
-    border-radius: 4px;
+    border-radius: 0;
   }
 }
