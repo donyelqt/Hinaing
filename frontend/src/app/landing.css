@@ -24,15 +24,30 @@ html:root body {
   height: auto;
 }
 
+/* The rail is invisible at rest. It fades in only once the page starts moving,
+   so the hero's first screen carries no edge chrome. The animation is tied to
+   the scroll position, so it reverses if the user scrolls back to the top. */
 .scrollbar-rail {
   display: none;
+  opacity: 0;
+  animation: rail-reveal linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes rail-reveal {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
 }
 
 /* Width gate only. A hover or pointer test hides the rail on Windows laptops
    with touchscreens, which report coarse pointers in tablet mode no matter how
    wide the window is. The reference site gates on width alone for the same
    reason. Below 64rem a phone keeps the OS scrollbar. */
-@media (min-width: 64rem) {
+@media (hover: hover) and (pointer: fine) and (min-width: 64rem) {
   .scrollbar-rail {
     position: fixed;
     top: 6rem;
@@ -229,7 +244,14 @@ html:root body {
   outline-offset: 3px;
 }
 
+/* Reduced motion keeps the rail visible at rest. The fade is movement, and the
+   affordance matters more than the entrance. */
 @media (prefers-reduced-motion: reduce) {
+  .scrollbar-rail {
+    opacity: 1;
+    animation: none;
+  }
+
   .scrollbar-island {
     border-radius: 4px;
   }
