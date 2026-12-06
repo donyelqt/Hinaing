@@ -59,7 +59,7 @@ html:root body {
   margin-left: -1px;
   width: 2px;
   border-radius: 9999px;
-  background: rgb(15 23 42 / 0.05);
+  background: rgb(15 23 42 / 0.08);
 }
 
 /* Fills from the top as the page descends, same way the track reads. */
@@ -85,7 +85,7 @@ html:root body {
   padding: 14px;
   border-radius: 9999px;
   background: #fff;
-  box-shadow: 0 18px 44px -26px rgb(2 6 23 / 45%);
+  box-shadow: 0 12px 28px -18px rgb(2 6 23 / 20%);
   color: #0f172a;
   cursor: grab;
   overflow: hidden;
